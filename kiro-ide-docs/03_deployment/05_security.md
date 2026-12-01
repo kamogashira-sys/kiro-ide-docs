@@ -2,7 +2,7 @@
 
 **エージェントに何がどこまで許されるか・ネットワークで許可すべき URL・データがどこに保存されるかを扱います。**
 
-- **一次情報**: [Privacy and security](https://kiro.dev/docs/privacy-and-security/)・[Configuring a firewall, proxy server, or data perimeter](https://kiro.dev/docs/privacy-and-security/firewalls/)（公式ページ更新日: 2026-10-16。第4節）・[Data protection](https://kiro.dev/docs/privacy-and-security/data-protection/)・[Code references](https://kiro.dev/docs/privacy-and-security/code-references/)
+- **一次情報**: [Privacy and security](https://kiro.dev/docs/privacy-and-security/)・[Configuring a firewall, proxy server, or data perimeter](https://kiro.dev/docs/privacy-and-security/firewalls/)（公式ページ更新日: 2026-11-18。第4.2節の全製品で必須の URL の表は、この更新版で確認。ほかの節は 2026-10-16 の版で確認）・[Data protection](https://kiro.dev/docs/privacy-and-security/data-protection/)・[Code references](https://kiro.dev/docs/privacy-and-security/code-references/)
 - **追記分の一次情報**: [Web tools](https://kiro.dev/docs/tools/web/)（公式ページ更新日: 2026-10-09。第8節）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第7.2節）・公式 changelog [1.2.37](https://kiro.dev/changelog/ide/1-2/)・[1.2.56](https://kiro.dev/changelog/ide/1-2-56/)・[1.4.5](https://kiro.dev/changelog/ide/1-4/)（第5.6節・第8節）・[1.4.121](https://kiro.dev/changelog/ide/1-4-121/)・[1.4.154](https://kiro.dev/changelog/ide/1-4-154/)（第5.5節・第8.3節）
 
 > **本ページの範囲**: これらの公式ページは **IDE/CLI 共有**ですが、内容は URL ツリーごとに描画が変わります。
@@ -133,6 +133,7 @@ Kiro は特定のパスへの書き込みに明示的な承認を求めます。
 | URL | 用途 |
 |-----|------|
 | `app.kiro.dev` | サインインポータル |
+| `eu-central-1.app.kiro.dev` | Kiro のプロファイルが Europe (Frankfurt) の Cloud Sessions（[12_cloud-sessions.md](../01_features/12_cloud-sessions.md)・[1.4.215](../02_update/01_changelog.md#v1-4-215)） |
 | `assets.app.kiro.dev` | アプリケーションのアセット |
 
 ### 4.3 すべての Kiro インストールで必要な URL（IDE）

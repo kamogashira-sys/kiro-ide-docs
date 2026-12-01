@@ -2,7 +2,7 @@
 
 **MCP サーバ・Skills・ステアリングをバンドルし、会話の文脈に応じて動的に読み込む仕組みです。1.0.288 で導入されました。**
 
-- **一次情報**: [Powers](https://kiro.dev/docs/powers/)（公式ページ更新日: 2026-10-21）・[Install powers](https://kiro.dev/docs/powers/installation/)（公式ページ更新日: 2026-10-23）・[Create powers](https://kiro.dev/docs/powers/create/)（公式ページ更新日: 2026-10-08）
+- **一次情報**: [Powers](https://kiro.dev/docs/powers/)（公式ページ更新日: 2026-10-21）・[Install powers](https://kiro.dev/docs/powers/installation/)（公式ページ更新日: 2026-11-18。§6.0・§6.4 は、この更新版で確認）・[Create powers](https://kiro.dev/docs/powers/create/)（公式ページ更新日: 2026-10-08）
 - **導入バージョン**: **1.0.288**（2026-08-07 ※§4.1.1 参照）
 - **Kiro CLI 版の対応ページ**: Kiro CLI V3（early release）で対応（利用・作成とも `v3` 扱い）。[`docs/cli/v3/`](https://kiro.dev/docs/cli/v3/) 配下に個別の Powers ページはなく、共通ページ [`docs/powers/`](https://kiro.dev/docs/powers/) が正
 
@@ -107,7 +107,7 @@ my-power/
 
 ### 6.0 IDE からインストールする手順と、Available Powers の検索（1.2.56）
 
-公式 [Install powers](https://kiro.dev/docs/powers/installation/#from-the-ide)（2026-10-23）の IDE での手順です。
+公式 [Install powers](https://kiro.dev/docs/powers/installation/#from-the-ide)（2026-11-18）の IDE での手順です。
 
 | 順 | 操作 |
 |----|------|
@@ -117,6 +117,8 @@ my-power/
 | 4 | **+ Install** を選ぶ |
 
 インストール後は **Try** で Power のオンボーディングを試せます。その Power に関係する質問をすると、Kiro のエージェントが自動で有効にして使います。Available Powers の名前での絞り込みは、1.2.56 で追加されました（[1.2.56](../02_update/01_changelog.md#v1-2-56)）。
+
+> **Powers の設定画面（1.5.11）**: 1.5.11 の changelog は、インストール済みと利用できる Power が、Kiro Settings の下の1つの **Powers** セクションにまとまったと書いています（[1.5.11](../02_update/01_changelog.md#v1-5-11)）。公式 Install powers ページ（2026-11-18）は、この画面を「Ghosty のアイコンに稲妻が付いた Powers パネル」の操作として書いたままで、1つのセクションにまとまったことの記述は見つからないため、上の手順が 1.5.11 でどう変わったかは未確認です。
 
 ### 6.1 クラウドと同期された Powers を IDE で試す（1.0.437）
 
@@ -152,12 +154,12 @@ Power の MCP サーバが接続に失敗しても、**ターンはそのサー�
 
 ### 6.4 カスタム Power のインストールと更新
 
-公式 [Install powers](https://kiro.dev/docs/powers/installation/)（2026-10-23）の IDE での手順です。Kiro は Agent Plugins 形式（`plugin.json`）と旧形式（`POWER.md`）の両方に対応し、インストールの操作はどちらの形式でも同じです。公式は、Power がサードパーティのツールであり、別の規約が適用される場合があるため、信頼できる提供元からだけインストールし、ドキュメントとライセンスを確認するよう警告しています。
+公式 [Install powers](https://kiro.dev/docs/powers/installation/)（2026-11-18）の IDE での手順です。Kiro は Agent Plugins 形式（`plugin.json`）と旧形式（`POWER.md`）の両方に対応し、インストールの操作はどちらの形式でも同じです。公式は、Power がサードパーティのツールであり、別の規約が適用される場合があるため、信頼できる提供元からだけインストールし、ドキュメントとライセンスを確認するよう警告しています。
 
 | 方法 | 操作（公式） |
 |------|------------|
 | **kiro.dev から** | [kiro.dev/powers](https://kiro.dev/powers) で Power を選び、**Add to Kiro** を選ぶ。Kiro IDE が開き、ワンクリックでインストールを完了できる |
-| **公開 GitHub の URL から** | Powers パネルの **Add Custom Power** → **Import power from GitHub** → リポジトリの URL を入力 → **Install**。各 Power は、パッケージのルートに有効な `plugin.json` または `POWER.md` が必要。1つのリポジトリに、それぞれ別のディレクトリで複数の Power を置ける |
+| **公開 GitHub・GitLab の URL から**（GitLab は 1.4.236 で追加。[1.4.236](../02_update/01_changelog.md#v1-4-236)） | Powers パネルの **Add Custom Power** → **Import power from a repository URL**（1.4.236 より前は **Import power from GitHub** で、GitHub の URL だけを受け付けた）→ 公開 GitHub または GitLab のリポジトリの URL を入力 → **Install**。URL は、リポジトリか、リポジトリ内のディレクトリを指せる。ブランチを書かない URL は `main` ブランチからインストールする。既定のブランチが別の名前のときは、GitHub または GitLab でそのブランチのフォルダーを開き、ブラウザーの URL をコピーして、URL にブランチ名を含める。セルフホストの GitLab には、先にそのホストを `kiroAgent.powers.trustedGitLabHosts` の設定に追加する。各 Power は、パッケージのルートに有効な `plugin.json` または `POWER.md` が必要。1つのリポジトリに、それぞれ別のディレクトリで複数の Power を置ける |
 | **ローカルのパスから** | 非公開リポジトリで作成・管理する Power は、リポジトリをローカルにクローンしてインストールする。**Add Custom Power** → **Import power from a folder** → `plugin.json` または `POWER.md` を含む Power のディレクトリを選ぶ → **Install** |
 | **更新** | Powers パネルで Power を選び、**Check for updates** を選ぶ。更新があれば **Install updates** を選ぶ。Power はリモートのリポジトリから更新され、最新版が適用される |
 

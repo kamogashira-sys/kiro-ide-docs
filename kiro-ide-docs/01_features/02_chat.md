@@ -2,9 +2,9 @@
 
 **自然言語で Kiro に指示する、すべての入口になる機能です。**
 
-- **一次情報**: [Chat](https://kiro.dev/docs/ide/chat/)（公式ページ更新日: 2026-09-30）・[Setup & First Run（セッションの始め方。旧 Vibe vs Spec sessions ページはここに統合され、二択ピッカー自体も廃止）](https://kiro.dev/docs/ide/setup/)（更新日: 2026-09-30）・[Subagents](https://kiro.dev/docs/custom-agents/subagents/)・[Summarization](https://kiro.dev/docs/compaction/)・[Checkpoints](https://kiro.dev/docs/checkpoints/)・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-10-13）・[Slash commands](https://kiro.dev/docs/ide/chat/slash-commands/)（公式ページ更新日: 2026-10-13）
-- **1.1 以降の追加分の一次情報**: [Agent Artifacts](https://kiro.dev/docs/ide/chat/artifacts/)（公式ページ更新日: 2026-09-30）・[Workflows](https://kiro.dev/docs/workflows/)（公式ページ更新日: 2026-10-24）・[Run and manage workflows](https://kiro.dev/docs/workflows/manage/)（公式ページ更新日: 2026-11-13。§13.9 は、この更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Author workflows](https://kiro.dev/docs/workflows/authoring/)（公式ページ更新日: 2026-10-21）・[Terminal integration](https://kiro.dev/docs/ide/chat/terminal/)（公式ページ更新日: 2026-09-24）
-- **1.4 で追加された Memory の一次情報**: [Memory](https://kiro.dev/docs/memory/)（公式ページ更新日: 2026-11-17。§16.2 の並べ替えと絞り込み、§16.4 のサブエージェントからの参照は、この更新版で確認。§16.2 のバッジの説明は、2026-10-29 の更新版で確認）。モデルのフォールバック通知は [Models](https://kiro.dev/docs/models/)（公式ページ更新日: 2026-10-24）の該当節
+- **一次情報**: [Chat](https://kiro.dev/docs/ide/chat/)（公式ページ更新日: 2026-11-17。§9.2 の複数チャットの同時実行は、この更新版で確認。ほかの節は 2026-09-30 の版で確認）・[Setup & First Run（セッションの始め方。旧 Vibe vs Spec sessions ページはここに統合され、二択ピッカー自体も廃止）](https://kiro.dev/docs/ide/setup/)（更新日: 2026-09-30）・[Subagents](https://kiro.dev/docs/custom-agents/subagents/)・[Summarization](https://kiro.dev/docs/compaction/)・[Checkpoints](https://kiro.dev/docs/checkpoints/)（公式ページ更新日: 2026-11-17。§8.3 の Fork conversation は、この更新版で確認）・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-11-18。§11.1・§11.4 のチャットを移す操作は、この更新版で確認。ほかの節は 2026-10-13 の版で確認）・[Slash commands](https://kiro.dev/docs/ide/chat/slash-commands/)（公式ページ更新日: 2026-10-13）
+- **1.1 以降の追加分の一次情報**: [Agent Artifacts](https://kiro.dev/docs/ide/chat/artifacts/)（公式ページ更新日: 2026-09-30）・[Workflows](https://kiro.dev/docs/workflows/)（公式ページ更新日: 2026-10-24）・[Run and manage workflows](https://kiro.dev/docs/workflows/manage/)（公式ページ更新日: 2026-11-17。§13.4 の通知行と §13.9 は、この更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Author workflows](https://kiro.dev/docs/workflows/authoring/)（公式ページ更新日: 2026-10-21）・[Terminal integration](https://kiro.dev/docs/ide/chat/terminal/)（公式ページ更新日: 2026-09-24）
+- **1.4 で追加された Memory の一次情報**: [Memory](https://kiro.dev/docs/memory/)（公式ページ更新日: 2026-11-18。§16.1 のレベルの名前と設定の場所、§16.2 の自動更新は、この更新版で確認。§16.2 の並べ替えと絞り込み、§16.4 のサブエージェントからの参照は、2026-11-17 の更新版で確認。§16.2 のバッジの説明は、2026-10-29 の更新版で確認）。モデルのフォールバック通知は [Models](https://kiro.dev/docs/models/)（公式ページ更新日: 2026-10-24）の該当節
 
 > **これは何か**: コードについて質問する・複雑なロジックの説明を求める・新機能を生成する・厄介な問題をデバッグする・
 > 繰り返し作業を自動化する — これらを**プロジェクトの文脈を保ったまま**自然言語で行えます。
@@ -148,6 +148,8 @@ Kiro は会話中の**過去のメッセージすべて**をコンテキスト�
 >
 > **1.4.121 での変更（要約の前後のフック）**: 要約の前後にフックを実行できます（[05_hooks.md の §2.2](05_hooks.md#22-compaction-のフック14121-で追加)・[1.4.121](../02_update/01_changelog.md#v1-4-121)）。
 
+> **1.4.215 での変更（コンテキストウィンドウを超えたとき）**: 一部のモデルで、コンテキストウィンドウを超えたリクエストが、モデルを切り替えるまで、再試行のたびに生のエラーを表示していました。1.4.215 以降は、ほかのモデルと同じように、Kiro が会話を要約して再試行します（[1.4.215](../02_update/01_changelog.md#v1-4-215)。公式の機能ページに該当の記述は見つからない）。
+
 > **長い作業では要約が起きることを前提に**してください。重要な決定事項は spec やステアリングファイルに
 > 書き出しておくと、要約で失われません。
 
@@ -266,7 +268,7 @@ Kiro はサブエージェントを起動するとき、**`description` フィ�
 
 ## 8. チェックポイント（変更を巻き戻す）
 
-> **公式ドキュメント上の位置づけ**: チェックポイントは 2026-08 の公式サイト再構成で `/docs/chat/checkpoints/` から `/docs/checkpoints/` へ移転し、**IDE 固有機能から共通機能**として位置づけ直されています。CLI 版の `/rewind` コマンドも同じ仕組みです。
+> **公式ドキュメント上の位置づけ**: チェックポイントは 2026-08 の公式サイト再構成で `/docs/chat/checkpoints/` から `/docs/checkpoints/` へ移転し、**IDE 固有機能から共通機能**として位置づけ直されています。公式の Checkpoints ページは、チェックポイント（ファイルを前の時点へ戻す）と、会話を前のターンから分岐する操作を別の仕組みとして示しています。IDE の分岐は 1.4.215 から使える [§8.3](#83-fork-conversation-で会話を分岐する14215-で追加) の **Fork conversation**、CLI の分岐は `/rewind` で、CLI のチェックポイントは実験的（v2）と書かれています。
 
 **プロンプトを送るたびに Kiro は「チェックポイント」を作ります。** チャット履歴に目印として現れ、**Restore** を押すと**コードベースと Kiro のコンテキストの両方**をその時点まで巻き戻せます。
 
@@ -301,20 +303,53 @@ Kiro はサブエージェントを起動するとき、**`description` フィ�
 | 範囲 | **最新のターンのみ** | **複数のターンにまたがれる** |
 | 対象 | **ファイルの変更のみ** | ファイルの変更**＋コンテキストの破棄** |
 
+### 8.3 Fork conversation で会話を分岐する（1.4.215 で追加）
+
+**Fork conversation は、前のターンから新しいチャットを始めます。ファイルには触れません。** エージェントのファイル変更を元に戻したいときは、チェックポイントを復元します（公式 [Checkpoints](https://kiro.dev/docs/checkpoints/#fork-a-conversation)・[1.4.215](../02_update/01_changelog.md#v1-4-215)）。
+
+| | **チェックポイントの復元** | **Fork conversation** |
+|-|-----------------------|----------------------|
+| 使う場面（公式） | エージェントの作業を**元に戻す** | 会話の向きを**変える**。たとえば同じ地点から別のプロンプトを試す。ここまでのファイル変更は残る |
+| ファイル | 巻き戻す | 触れない |
+| 会話のコンテキスト | そのチェックポイント以降のやり取りが破棄される | 元のチャットは開いたまま、変わらない。選んだターンまでの会話が、新しいチャットに引き継がれる |
+
+| 順 | 操作（公式） |
+|----|------------|
+| 1 | チャットで、分岐したいターンを探す。最新のターンでも、前のターンでもよい |
+| 2 | そのターンのフッターで **Fork conversation** を選ぶ |
+
+- Kiro は、選んだターンまでの会話を引き継ぐ新しいチャットを作る。通常の IDE のウィンドウでは、Kiro がその分岐を開く。Agent Focus では元のチャットが選ばれたままなので、続ける前に新しい分岐を選ぶ
+- 確かめるには、新しいチャットが選んだターンで終わっていることを見てから、別のプロンプトを送る
+- **ローカルのチャットだけ**で使える。分岐は、元のチャットの [Artifacts](#12-agent-artifacts11-で追加) を引き継がない。**Fork conversation** は、Workflow のステップのチャット、Agent Focus の詳細パネル、1つのクラウドセッションにつながったウィンドウでは表示されない
+
+> Kiro CLI で同じ目的に使うのは `/rewind` コマンドです（公式 Checkpoints ページ。CLI 側の仕様は本サイトでは扱いません）。
+
 ---
 
 ## 9. セッションの管理
 
 | 操作 | 方法 |
 |------|------|
-| **新しいセッションを作る** | チャットパネルの `+` アイコン |
-| **セッションを切り替える** | タブスイッチャー |
-| **履歴を見る** | **History** ボタン |
-| **タスクの進捗を追う** | **Task list** ボタン |
+| **新しいセッションを作る**（公式の表記 **Create New Sessions**） | チャットパネルの `+` アイコン |
+| **セッションを切り替える**（公式の表記 **Switch between Sessions**） | タブスイッチャー |
+| **履歴を見る**（公式の表記 **View History**） | **History** ボタン |
+| **タスクの進捗を追う**（公式の表記 **Task Tracking**） | **Task list** ボタン |
 
 ### 9.1 実行履歴
 
 Kiro は**取られた操作を含む詳細な履歴**を保持します（コード変更・実行したコマンド・検索結果・ファイル操作など）。**特定のセッションを検索・復元・削除**できます。
+
+### 9.2 複数のチャットを同時に動かす（1.4.215 以降）
+
+1.4.215 以降、**Plan またはカスタムエージェントを使うチャットは、ほかのチャットと並行してターンを実行します**。1.4.215 より前は、ほかのチャットのターンが終わるまで待っていました（公式 [Chat](https://kiro.dev/docs/ide/chat/#managing-sessions)・[1.4.215](../02_update/01_changelog.md#v1-4-215)）。
+
+| 項目 | 内容（公式） |
+|------|------------|
+| 待つもの | **Spec・Quick Spec・Bug Fix** のターンは、ほかのチャットの spec のターンが終わるまで待つ。待っている間、そのチャットに **The agent is currently busy** と表示される |
+| 同じワークスペースの編集 | 並行して動くチャットは、同じワークスペースを同時に編集できる |
+| 公式の注意 | 2つのチャットが同じファイルを変える可能性があるときは、プロンプトを送る前に、それぞれ専用のワークスペースか git worktree を用意する。コミットの前に、各チャットのターンの **View changes** で変更を確認する |
+
+> 1.4.215 では、ターンの **View changes** が、エージェントが作ったファイルを追加、削除したファイルを削除として表示する修正も入っています（それまでは、空の差分か壊れた側が表示された）。
 
 ---
 
@@ -368,8 +403,8 @@ Kiro は**取られた操作を含む詳細な履歴**を保持します（コ�
 
 | 項目 | 内容 |
 |------|------|
-| 表示内容 | **エディタタブとサイドパネルは同じセッションを表示する** |
-| メッセージ送信 | **どちらから送ってもエージェントに届く** |
+| 表示内容 | **1.4.236 以降、1つのセッションは、エディタタブかチャットパネルのどちらか1か所にだけ表示される**。本サイトの 1.4.215 対応版までの本ページは、エディタタブとサイドパネルが同じセッションを表示し、どちらから送ってもエージェントに届くと書いていた（1.4.236 の公式 [Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/) の記述に合わせて改めた。[1.4.236](../02_update/01_changelog.md#v1-4-236)） |
+| 表示場所を移す（1.4.236 以降） | エディタタブの **Move Chat into Side Bar** で、セッションをチャットパネルに戻す。チャットパネルの **Move Chat into Editor Area** で、セッションをエディタタブとして開く（[§11.4](#114-チャットを側面バーとエディタ領域の間で移す14236-で追加)） |
 | エディタタブを閉じた場合 | **セッションはパネル側で継続する。何も失われない** |
 | セッション管理（作成・一覧・切り替え） | **チャットパネルが本拠** |
 
@@ -392,6 +427,17 @@ IDE 1.3 以降、エディタタブに開いたチャットまたは Workflow �
 | アイドルに戻ったとき | チャットはアイコンなしに、Workflow ステップは Workflow アイコンに戻る |
 
 タブのタイトルは変わりません。IDE の設定でエディタのアイコンを非表示にしている場合は、この点も表示されません。
+
+### 11.4 チャットを側面バーとエディタ領域の間で移す（1.4.236 で追加）
+
+**1.4.236 以降、チャットを側面バー（チャットパネル）とエディタ領域の間で移せます。** 各セッションは、一度に1つのチャット画面にだけ現れます（公式 [Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/#how-it-relates-to-the-chat-panel)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。
+
+| 移す向き | 操作（公式） |
+|---------|------------|
+| エディタ領域 → 側面バー | エディタタブで **Move Chat into Side Bar** を選ぶ |
+| 側面バー → エディタ領域 | チャットパネルで **Move Chat into Editor Area** を選ぶ |
+
+エディタタブを閉じても、セッションはパネルで続きます。セッションの作成・一覧・切り替えの本拠は、これまでどおりチャットパネルです。
 
 ---
 
@@ -472,7 +518,7 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 | 起動 | 親チャットで Kiro に頼む。1.3.0 以降は `/workflow-run` で保存済みレシピを選ぶこともできる（[§13.2](#132-始め方)） |
 | 実行の一覧 | 親チャットの上にある **Workflows** に、そのセッションの実行が並ぶ。実行を展開するとステップのツリーと状態が見える |
 | ステップを開く | ステップを選ぶと専用の **Workflow step** タブが開く。ステップ・エージェント・モデル・effort・アクティビティと、**Message this step's agent** 欄を持ち、実行中も親チャットの横に置いておける |
-| 親チャットへのステップ通知（1.3.11） | ステップからのメッセージは、親チャットで**まず1行の状態行**（**Info**・**Completed**・**Needs input**・**Failed**）として表示される。行を展開すると全文が読める。行には、ステップ名・（異なる場合は）エージェント名・実行名・時刻も表示される。行から操作できる場合がある（**Info**／**Completed** は、Kiro がソースのセッションを把握しているときに **Open step session**。**Needs input** は **Answer** に続けてステップ名、**Failed** は **Open** に続けてステップ名で、どちらも実行中のステップセッションがある行のみ）。完了や停止といった実行の結果の行は1行のままで、展開できない |
+| 親チャットへのステップ通知（1.3.11） | ステップからのメッセージは、親チャットで**まず1行の状態行**（**Info**・**Completed**・**Needs input**・**Failed**）として表示される。行を展開すると全文が読める。行には、ステップ名・（異なる場合は）エージェント名・実行名・時刻も表示される。行から操作できる場合がある（**Info**／**Completed** は、Kiro がソースのセッションを把握しているときに **Open step session**。**Needs input** は **Answer** に続けてステップ名、**Failed** は **Open** に続けてステップ名で、どちらも実行中のステップセッションがある行のみ）。**Workflow failed**・**Workflow stopped** の行は、1.4.215 以降、展開すると詳細が見える。実行の完了を示す行は1行のまま（公式 Run and manage workflows・[1.4.215](../02_update/01_changelog.md#v1-4-215)） |
 | 入力待ち | 入力が必要な実行は **Needs you** 状態になる。止まっているステップを選んで直接答えるか、通知行の **Answer** を選ぶか、親チャットのメインエージェントに答えを渡してもらう |
 | **操作** | **Pause**（次のノードの区切りで協調的に一時停止）・**Resume**（一時停止した実行を再開）・**Stop**（実行中の作業を中断し、実行を `aborted` にする）。ループが上限で止まったときは **Add loops** も使える（[§13.9](#139-workflow-タブと実行の管理1486-以降で追加)） |
 | Retry | **現在の IDE の UI には Retry がない**。完了・失敗した後にもう一度実行するときは、ワークスペースを確認したうえで新しい実行として始める |
@@ -484,7 +530,7 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 > ⚠️ **Stop はファイルの変更を元に戻しません**（公式）。中断した実行が残した編集は、自分で確認するか元に戻してください。
 > また、**Workflows は Git のブランチを分けたり worktree を作ったりしません**（公式の Operational limits）。
 >
-> ⚠ **公式の記述に食い違いがあります。** [Run and manage workflows](https://kiro.dev/docs/workflows/manage/)（2026-10-20）の Operational limits は、Workflows が Git のブランチを分けたり worktree を作ったりしないと書いています。一方、[Workflows](https://kiro.dev/docs/workflows/)（2026-10-24）は、IDE では Kiro がリポジトリのファイルを変更するワークフローに**実行開始時にチェックアウトされているブランチ**を使うよう指示し、ワークフローが worktree を使う場合はそのブランチから worktree を作り、最後に同じブランチへリベースするよう指示すると書いています（1.2.56 の修正に対応）。
+> ⚠ **公式の記述に食い違いがあります。** [Run and manage workflows](https://kiro.dev/docs/workflows/manage/)（2026-11-17）の Operational limits は、Workflows が Git のブランチを分けたり worktree を作ったりしないと書いています。一方、[Workflows](https://kiro.dev/docs/workflows/)（2026-10-24）は、IDE では Kiro がリポジトリのファイルを変更するワークフローに**実行開始時にチェックアウトされているブランチ**を使うよう指示し、ワークフローが worktree を使う場合はそのブランチから worktree を作り、最後に同じブランチへリベースするよう指示すると書いています（1.2.56 の修正に対応）。
 >
 > 更新日は Workflows ページ（2026-10-24）のほうが新しいため、ブランチの扱いはこちらを正とします。ただし、Run and manage workflows ページ（2026-10-20）の記述も残っており、どのように両立するかは公式に記述がなく、未確認です。
 
@@ -572,7 +618,7 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 
 ### 13.9 Workflow タブと実行の管理（1.4.86 以降で追加）
 
-**実行を専用のタブで開き、追跡し、一覧から探す操作が、1.4.86 から 1.4.178 にかけて加わりました。**（公式 [Run and manage workflows](https://kiro.dev/docs/workflows/manage/#find-and-inspect-a-run)・[1.4.86](../02_update/01_changelog.md#v1-4-86)・[1.4.121](../02_update/01_changelog.md#v1-4-121)・[1.4.154](../02_update/01_changelog.md#v1-4-154)・[1.4.178](../02_update/01_changelog.md#v1-4-178)）
+**実行を専用のタブで開き、追跡し、一覧から探す操作が、1.4.86 から 1.4.215 にかけて加わりました。**（公式 [Run and manage workflows](https://kiro.dev/docs/workflows/manage/#find-and-inspect-a-run)・[1.4.86](../02_update/01_changelog.md#v1-4-86)・[1.4.121](../02_update/01_changelog.md#v1-4-121)・[1.4.154](../02_update/01_changelog.md#v1-4-154)・[1.4.178](../02_update/01_changelog.md#v1-4-178)・[1.4.215](../02_update/01_changelog.md#v1-4-215)）
 
 **実行を Workflow タブで開く**（Workflows を有効にしているとき）:
 
@@ -593,6 +639,7 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 | 検索（1.4.121 以降。公式） | **Search workflows** 欄に入力すると、名前・状態・記録された所要時間で実行を絞り込める。**Clear search** を選ぶか Escape を押すと、全件に戻る |
 | 状態ごとのグループ（公式・1.4.154） | 一覧は状態ごとにグループ化され、**Needs you** が先頭に並ぶ。実行がある状態のグループだけが表示される。1.4.154 の changelog は、グループを **Needs you**・**Running**・**Paused**・**Failed**・**Stopped**・**Completed** と示し、一時停止中の実行のカードに進捗が表示されると書いている |
 | **Add loops**（公式・1.4.154） | ワークフローのループが上限で一時停止したとき、ステップのツリーと親チャットに **Add loops** が表示される。追加するループの回数を入力して確認すると、実行が続き、親チャットにはその操作があなたのメッセージとして表示される。**Resume** はループを追加しないため、同じ上限に達してまた一時停止する |
+| 実行カードのクレジット（1.4.215 以降。公式） | エージェントがステップのクレジットを報告したとき、実行カードは、完了したステップのクレジットを、経過時間の前に表示する（例 `0.62 credits · 32s`）。実行中または一時停止中の実行は、ステップが終わるたびに数値が更新される。親チャットのステップの通知行は、枠で囲まれた **Workflow report** にまとまり、各行にそのステップの報告されたクレジットが表示されることがある。失敗または停止した実行は、**Workflow failed** または **Workflow stopped** の行でレポートが終わる。実行の数値は、表示されているステップの数値の合計で、やり直したステップは前の試行のクレジットに加算されず置き換わる。**これらの数値はエージェントが実行について報告した値で、請求書ではない** |
 | 実行の状態 `paused` の3通り（公式） | 下の表のとおり、対応が異なる3通りがある。ノードには `pending`（未実行）と `skipped`（実行されなかった）の状態もある |
 
 **`paused` の3通り**（公式 [Understand run status](https://kiro.dev/docs/workflows/manage/#understand-run-status)）:
@@ -612,6 +659,7 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 | 一時停止した実行（1.4.121） | 一時停止した実行に **Needs you** が表示されず、止まったステップが **Waiting for you** と表示されない。承認や質問を待つステップは、これまでどおり表示される |
 | 計画の判断の表示（1.4.154） | ワークフローの設計中は、実行が **Creating your workflow** と表示される。計画を却下すると、チャットに **Workflow plan rejected**（または依頼した変更）が表示され、実行カードは、実行が再び始まるまで **Plan rejected** または **Changes requested** と表示される |
 | 独自のラベル（1.4.154） | 独自のラベルで起動した実行が、レシピ名ではなくそのラベルをすぐに表示する |
+| ステップの権限の確認（1.4.236。[1.4.236](../02_update/01_changelog.md#v1-4-236)） | ワークフローのステップの権限の確認は、そのワークフローを起動したチャットに表示される。そこで保存したルールは、そのチャットに適用される。公式 [Workflows](https://kiro.dev/docs/workflows/) の Security and trust は、各ステップのセッションが、ほかのセッションと同じ権限の確認と承認を通り、実行を起動したセッションのルールが各ステップに適用されると説明している。**起動したチャットに確認が表示されること**と、**保存したルールの適用先**は、公式の機能ページに記述が見つからない |
 
 > Agent Focus の実行の進捗バーからステップを開く動作は [09_agent-focus-mode.md](09_agent-focus-mode.md) を参照してください。
 
@@ -631,11 +679,15 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 | 優先順位 | **コマンド個別のタイムアウトがこの既定値より優先**される |
 | クラウドセッション | 組み込みの既定値を使う（この設定は効かない） |
 
+**1.4.215 での修正**: ターミナルが停止を確認しなかったコマンドが、ターンを開いたままにして、そのチャットの新しいプロンプトをすべて止めていました。1.4.215 以降は、コマンドのタイムアウトに **60 秒の猶予**を足した後、ツールが、コマンドがタイムアウトし、まだ動いているかもしれないと報告して、ターンが続きます（[1.4.215](../02_update/01_changelog.md#v1-4-215)。公式 Terminal integration ページに該当の記述は見つからない）。
+
 ---
 
 ## 15. ワークスペースのファイルへのリンク（1.1.70 で追加）
 
 エージェントの応答に含まれる Markdown リンクのうち、**リンク先がワークスペースのファイルであるものは、エディタで直接開けます。** `./src/index.ts` のような相対パスや、`package.json` のようなファイル名だけのリンクも対象です（[1.1.70](../02_update/01_changelog.md#v1-1-70)）。
+
+**1.5.49 以降**、チャットでリンクされたファイルを選ぶと、そのファイルの種類に Kiro が使うエディタで開きます。たとえば画像はプレビューで開きます（[1.5.49](../02_update/01_changelog.md#v1-5-49)。公式の機能ページに該当の記述は見つからない）。
 
 ---
 
@@ -651,24 +703,28 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 
 ### 16.1 設定と学習・参照のレベル
 
-IDE では**1つのユーザー設定**で Memory を制御します。**既定は Off** です（1.4.10 で既定が Off になりました。すでにレベルを選んでいる場合は、更新後もその選択が保たれます。1.4.26 では、レベルを選んでいないときに既定の Off が適用される修正が入りました。[1.4.26](../02_update/01_changelog.md#v1-4-26)）。
+IDE では **Memory のレベル**（アクセスレベル）で Memory を制御します。**既定は Don't use** です（1.4.215 より前の名前は **Off**。1.4.10 で既定が Off になりました。すでにレベルを選んでいる場合は、更新後もその選択が保たれます。1.4.26 では、レベルを選んでいないときに既定の Off が適用される修正が入りました。[1.4.10](../02_update/01_changelog.md#v1-4-10)・[1.4.26](../02_update/01_changelog.md#v1-4-26)）。
 
-| 順 | 操作 |
-|----|------|
+**1.4.215 で、4つのレベルの名前が、Kiro がいつメモリを作るかを表す名前に変わりました。** 各レベルの動作は変わらず、保存された設定も変わりません。以前の名前で選んだレベルは保たれます（公式 [Memory](https://kiro.dev/docs/memory/)・[1.4.215](../02_update/01_changelog.md#v1-4-215)）。
+
+| 順（1.4.236 以降） | 操作（公式） |
+|----|------------|
 | 1 | アクティビティバーの **Memories** アイコンを選び、Memory ビューを開く |
-| 2 | Memory settings の歯車を選ぶ（Settings が **Kiro Agent: Memory** の設定で開く） |
-| 3 | アクセスレベルを選ぶ |
+| 2 | ビューのタイトルバーの歯車を選び、アクセスレベルを選ぶ。エージェントはこの選択を保つ |
+| 3 | 確かめるには、歯車のメニューをもう一度開き、選んだレベルが選択されていることを見る |
 
-| アクセスレベル | 内容（公式） |
-|--------------|------------|
-| **Use and learn** | メモリを使い、権限の範囲で変更もできる。メモリの作成と改善も自動で行う |
-| **Use but don't learn** | メモリを使い、あなたが頼んだときに権限の範囲で変更できる。メモリを自動では作成・更新しない |
-| **Use only** | 既存のメモリを使うだけで、頼まれても作成・更新・削除をしない（読み取り専用） |
-| **Off** | メモリを使わず、変更もしない（既定） |
+1.4.236 より前は、Memory settings の歯車を選び、**Kiro Agent: Memory** 設定でアクセスレベルを選びました。1.4.236 では、この **Kiro Agent: Memory** 設定は非推奨で、上のメニューへ案内されます（[1.4.236](../02_update/01_changelog.md#v1-4-236)）。
 
-- Memory のオンとオフの切り替え、および **Use only** への出入りは、**新しいセッションから**適用されます。IDE は「Memory settings updated. The change applies to new sessions.」と **Start new session** の操作を表示します。**Use and learn** と **Use but don't learn** の間の切り替えは、開いているローカルセッションで即時に有効になります。
+| アクセスレベル（1.4.215 以降の名前） | 1.4.215 より前の名前 | 内容（公式） |
+|--------------|----------------|------------|
+| **Use and create automatically** | Use and learn | メモリを使い、権限の範囲で変更もできる。メモリの作成と改善も自動で行う |
+| **Use and create when asked** | Use but don't learn | メモリを使い、あなたが頼んだときに権限の範囲で変更できる。メモリを自動では作成・更新しない |
+| **Use but don't create** | Use only | 既存のメモリを使うだけで、頼まれても作成・更新・削除をしない（読み取り専用） |
+| **Don't use** | Off | メモリを使わず、変更もしない（既定） |
+
+- Memory のオンとオフの切り替え、および **Use but don't create** への出入りは、**新しいセッションから**適用されます。IDE は「Memory settings updated. The change applies to new sessions.」と **Start new session** の操作を表示します。**Use and create automatically** と **Use and create when asked** の間の切り替えは、開いているローカルセッションで即時に有効になります。
 - Memory は**ユーザー設定**です。ワークスペース設定に書いた値は効果がありません。
-- **信頼していないワークスペース**では、**Use and learn** または **Use but don't learn** でも、チャットからメモリを追加・変更・削除できません（読み取りはできます。[Workspace trust](https://kiro.dev/docs/permissions/#workspace-trust)）。
+- **信頼していないワークスペース**では、**Use and create automatically** または **Use and create when asked** でも、チャットからメモリを追加・変更・削除できません（読み取りはできます。[Workspace trust](https://kiro.dev/docs/permissions/#workspace-trust)）。
 - **設定キー名（`settings.json` に書く名前）は未確認です**（公式は設定の表示名 **Kiro Agent: Memory** だけを記載しており、キー名の記述はありません）。
 
 ### 16.2 Memory ビューで確認・削除する
@@ -681,13 +737,13 @@ IDE では**1つのユーザー設定**で Memory を制御します。**既定�
 | location | メモリが適用される場所。**Global** またはリポジトリ名 |
 | 行の内容 | タイトル・作成からの経過時間・1行の要約・type・location |
 | 検索・並べ替え・絞り込み | **Search memories...** にタイトルまたは要約を入力して絞り込む。**Sort** を選ぶと、作成日の新しい順または古い順に並べ替えられる。**Filter** を選ぶと、**Type** と **Applies to**（**Global** またはリポジトリ）で絞り込める。**Clear filters** を選ぶと、すべてのメモリが再び表示される。フッターに保存されているメモリの件数を表示する（絞り込み中は「3 of 12 memories」のように表示）。本サイトの 1.4.62 対応版までの本ページは、**All memories** から TYPE または LOCATION で絞り込めると書いていた（[1.4.154](../02_update/01_changelog.md#v1-4-154)） |
-| 開く | 行を選ぶと、メモリがエディタタブで開く。type・location・作成時刻・**Summary**・**Content** と、**Refresh**・**Delete** のボタンが表示される |
+| 開く | 行を選ぶと、メモリがエディタタブで開く。type・location・作成時刻・**Summary**・**Content** と、**Delete** のボタンが表示される（1.4.215 より前は **Refresh** のボタンも表示された） |
 | バッジの説明 | タブで type または location のバッジにカーソルを合わせる（またはフォーカスする）と、意味が表示される。type は **Preference**＝「How you like Kiro to work.」、**Fact**＝「Something true about this repository.」、**Other**＝「Not a preference or a fact.」。location は **Global**＝「Used in every workspace.」、リポジトリのメモリは「Used only in」に続けてリポジトリ名（1.4.51 以降。[1.4.51](../02_update/01_changelog.md#v1-4-51)） |
 | 削除 | 行を右クリックして **Delete** を選ぶか、タブの **Delete** を選ぶ。削除の前に確認が表示される |
-| 再読み込み | ビューのタイトルバーの **Refresh Memories** |
-| Memory の設定ボタン（1.4.154） | ビューのタイトルバーの **Refresh** の隣に移った（1.4.154 の changelog。公式 Memory ページには、この配置の記述がない） |
+| 更新（1.4.215 以降） | チャットがメモリを追加・編集・削除したとき、およびビューに戻ったときに、Memory ビューと開いているメモリのタブが**自動で更新される**。Refresh のボタンはない。1.4.215 より前は、ビューのタイトルバーの **Refresh Memories**、またはメモリのタブの **Refresh** で再読み込みした。ビューに **Memory is not available** と表示されたときは **Retry** を選ぶ（公式 [Memory](https://kiro.dev/docs/memory/)・[1.4.215](../02_update/01_changelog.md#v1-4-215)） |
+| Memory の設定ボタン（1.4.154・1.4.236） | 1.4.154 で、ビューのタイトルバーの **Refresh** の隣に移った（1.4.154 の changelog。公式 Memory ページには、この配置の記述がなかった）。1.4.215 以降は Refresh のボタンがなく、1.4.236 以降は、この歯車のメニューでレベルを選ぶ（[§16.1](#161-設定と学習参照のレベル)） |
 
-**Use only** のときでも、Memory ビューからメモリを削除できます。メモリの内容を直したいときはチャットで Kiro に頼みます。Kiro が変更できるのは、**Use and learn** または **Use but don't learn** で、信頼したワークスペースの場合だけです。
+**Use but don't create** のときでも、Memory ビューからメモリを削除できます。メモリの内容を直したいときはチャットで Kiro に頼みます。Kiro が変更できるのは、**Use and create automatically** または **Use and create when asked** で、信頼したワークスペースの場合だけです。
 
 ### 16.3 セッション中の表示
 

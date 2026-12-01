@@ -2,7 +2,7 @@
 
 **Kiro の設定ファイルがどこに置かれ、どんな形式なのかをまとめた辞書です。**
 
-- **一次情報**: [Specs](https://kiro.dev/docs/specs/)（公式ページ更新日: 2026-10-15）・[Hooks](https://kiro.dev/docs/hooks/)・[Steering](https://kiro.dev/docs/steering/)・[Custom agents](https://kiro.dev/docs/custom-agents/)・[MCP Configuration](https://kiro.dev/docs/mcp/configuration/)・[Permissions](https://kiro.dev/docs/permissions/)・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第12節）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Agent Skills](https://kiro.dev/docs/skills/)・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)
+- **一次情報**: [Specs](https://kiro.dev/docs/specs/)（公式ページ更新日: 2026-10-15）・[Hooks](https://kiro.dev/docs/hooks/)・[Steering](https://kiro.dev/docs/steering/)・[Custom agents](https://kiro.dev/docs/custom-agents/)・[MCP Configuration](https://kiro.dev/docs/mcp/configuration/)・[Permissions](https://kiro.dev/docs/permissions/)・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第12節）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Agent Skills](https://kiro.dev/docs/skills/)（公式ページ更新日: 2026-11-30。第7節のスキルのインポートは、この更新版で確認）・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)
 
 > **このページの方針**: 引くときにリンクを往復しなくて済むよう、**IDE 版で完結**して書いています。
 > 各項目には Kiro CLI 版の対応ページも併記します。
@@ -292,7 +292,17 @@ skills/<スキル名>/
 
 公式の推奨: **`SKILL.md` は要点に絞り、詳細は `references/` に置く**（有効化時に `SKILL.md` は全文が読み込まれるため）。
 
-GitHub の公開リポジトリからインポートもできます（**URL はリポジトリのルートではなくサブディレクトリを指す必要があります**）。インポートされたスキルは skills ディレクトリにコピーされます。
+公開の GitHub・GitLab のリポジトリや、フォルダーからインポートもできます（公式 [Agent Skills](https://kiro.dev/docs/skills/#importing-skills)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。インポートされたスキルは skills ディレクトリにコピーされ、すぐに使えます。
+
+| 順 | 操作（公式） |
+|----|------------|
+| 1 | Kiro パネルの **Agent Steering & Skills** を開く |
+| 2 | **+** を選び、**Import a skill** を選ぶ |
+| 3 | 取り込み元を選ぶ。**Import skill from a repository URL**（公開の GitHub・GitLab のリポジトリの URL。GitLab の URL は Kiro IDE 1.4.236 以降が必要で、これより前の版はこの項目を **Import skill from GitHub** と呼ぶ）、または **Import skill from a folder**（ファイルシステムから） |
+
+- URL は、スキルのフォルダー、または `SKILL.md` を直接指せます。**URL はリポジトリのルートではなくサブディレクトリを指す必要があります**
+- ブランチを書かない URL は、`main` ブランチから読み込みます。既定のブランチが別の名前のリポジトリでは、GitHub または GitLab でそのブランチのスキルのフォルダーを開き、ブラウザーの URL をコピーして、URL にブランチ名を含めます
+- セルフホストの GitLab から取り込むときは、先にそのホストを `kiroAgent.powers.trustedGitLabHosts` の設定に追加します
 
 ---
 

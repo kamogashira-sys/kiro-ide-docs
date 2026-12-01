@@ -2,7 +2,7 @@
 
 **チャットを画面の中心に据えた、エージェント前提のレイアウトです。1.0 で導入されました。**
 
-- **一次情報**: [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/)（公式ページ更新日: 2026-09-30）・[Cloud sessions](https://kiro.dev/docs/cloud-sessions/)（公式ページ更新日: 2026-10-20）・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-10-13）・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)
+- **一次情報**: [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/)（公式ページ更新日: 2026-11-18。§16 のセッションの要約と実験的機能の位置づけは、この更新版で確認。ほかの節は 2026-09-30 の版で確認）・[Cloud sessions](https://kiro.dev/docs/cloud-sessions/)（公式ページ更新日: 2026-11-20。§5.6 の Frankfurt と VPC は、この更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-11-18。§9.1 の移動の操作は、この更新版で確認。ほかの節は 2026-10-13 の版で確認）・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)
 - **導入バージョン**: **1.0**（2026-06-25）
 - **位置づけ**: **実験的機能**（公式の `Experimental features` セクションに分類）
 
@@ -140,6 +140,8 @@ Agent Focus は、開いたセッション・**Settings** ペイン・プロジ�
 
 Cloud Session もローカルセッションと同様に pin できます。コンテキストメニューには **Open in Kiro Web**・**Open with Kiro CLI** が追加され、ブラウザやターミナルで同じセッションを継続できます。**ファイルがサンドボックスにあるため**、ファイル・差分を開く操作・チェックポイント・ローカルのコンテキストピッカー・クリック可能な spec タスクのアクションは使えず、**Supervised モードも提供されません**。
 
+**1.5.11 以降**は、コンテキストメニューの **Open in IDE** で、Cloud Session を新しい Kiro ウィンドウに、ファイル・ターミナル・チャットとともに開けます（[12_cloud-sessions.md の §4.4](12_cloud-sessions.md#44-cloud-session-を-ide-のウィンドウで開く1511-で追加)）。Kiro のプロファイルが Europe (Frankfurt) のときは、Kiro IDE 1.4.215 以降で Cloud Session を作成・接続でき、サンドボックスが VPC 接続で動くときは、1.4.236 以降、コンポーザーの横に **VPC configuration** ボタンが表示されます（公式 Cloud sessions ページ・[1.4.215](../02_update/01_changelog.md#v1-4-215)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。
+
 詳細な仕組み・データの境界・クラウド設定の同期は [12_cloud-sessions.md](12_cloud-sessions.md) を参照してください。
 
 #### 1.0.437 での修正と、クラウド設定の表示
@@ -211,7 +213,7 @@ Agent Focus Mode は 1.0 で加わった UI 変更の1つです。関連する2�
 
 任意のチャットセッションを**ソースファイルと同じ幅のエディタタブ**として開けます。分割・ドッキング・自由な配置ができます。
 
-**エディタタブとサイドパネルは同じセッションを表示し**、どちらから送ってもエージェントに届きます。詳細は [02_chat.md](02_chat.md#11-dockable-chatチャットをエディタタブで開く) を参照してください。
+**1.4.236 以降、1つのセッションは、エディタタブかチャットパネルのどちらか1か所にだけ表示されます**（**Move Chat into Side Bar**・**Move Chat into Editor Area** で移します。公式 [Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。本サイトの 1.4.215 対応版までの本節は、エディタタブとサイドパネルが同じセッションを表示し、どちらから送ってもエージェントに届くと書いていました。詳細は [02_chat.md](02_chat.md#11-dockable-chatチャットをエディタタブで開く) を参照してください。
 
 ### 9.2 Export sessions（セッションの書き出し）
 
@@ -282,7 +284,7 @@ Artifact の対応形式・サイズ上限・保存先は [02_chat.md](02_chat.m
 
 ## 15. プロジェクトとセッションの扱いの修正（1.4.86 以降）
 
-**1.4.86 から 1.4.178 の changelog に、Agent Focus のプロジェクトとセッションの扱いの修正があります。** 公式の [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/) ページ（2026-09-30）には、これらの動作の記述が見つからず、**本節は各版の changelog だけが根拠です**。
+**1.4.86 から 1.4.178 の changelog に、Agent Focus のプロジェクトとセッションの扱いの修正があります。** 公式の [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/) ページ（2026-11-18）には、これらの動作の記述が見つからず、**本節は各版の changelog だけが根拠です**。
 
 | 版 | 内容（changelog） |
 |----|------------------|
@@ -293,6 +295,19 @@ Artifact の対応形式・サイズ上限・保存先は [02_chat.md](02_chat.m
 | [1.4.154](../02_update/01_changelog.md#v1-4-154) | 複数のワークスペースフォルダーを持つウィンドウのセッションを見つける。古い更新が届いても、クラウドセッションの新しい状態を保つ。セッションが再開または終了すると、承認カードを消す |
 | [1.4.154](../02_update/01_changelog.md#v1-4-154) | Agent Focus の背後に隠れたプロジェクトのウィンドウのワークスペースの信頼のプロンプトが、Agent Focus に表示される。回答できないプロンプトをエージェントのターミナルが待ち続けることがなくなった |
 | [1.4.178](../02_update/01_changelog.md#v1-4-178) | ワークフローの実行の進捗バーでステップを選ぶと、Agent Focus のウィンドウの背後の Workflow タブではなく、詳細パネルにそのステップのトランスクリプトが開く（Workflow タブは [02_chat.md の §13.9](02_chat.md#139-workflow-タブと実行の管理1486-以降で追加)） |
+
+---
+
+## 16. 1.4.236・1.5.11 での変更
+
+| 版 | 内容 | 出典 |
+|----|------|------|
+| [1.4.236](../02_update/01_changelog.md#v1-4-236) | **セッションの要約（Recap）**: セッションの行に、いまの作業の要約が表示されることがある。**Show more** で全文に広がる | 公式 [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/) と changelog |
+| [1.4.236](../02_update/01_changelog.md#v1-4-236) | **What's New の投稿**: What's New が、実行中のリリースの投稿を表示し、**Show More** で古い投稿を広げられる（[§14](#14-whats-new-の一覧1311-で追加)） | changelog だけ |
+| [1.4.236](../02_update/01_changelog.md#v1-4-236) | 隠れたセッションの詳細ビューが、タイトルバーのクリックを横取りしなくなった。IDE のウィンドウのエージェントのエンドポイントが変わったとき、Agent Focus のチャットが再接続する | changelog だけ |
+| [1.5.11](../02_update/01_changelog.md#v1-5-11) | Agent Focus に **Experimental**・**Preview** のバッジが表示されなくなり、タイトルバーのボタンは、アクセシブルなラベルを持つアイコンになった。What's New のウィンドウは1つの大きさを保ち、開いている間もズームのショートカットが使える | changelog だけ |
+
+> ⚠ **公式の記述に食い違いがあります。** 1.5.11 の changelog は、Agent Focus に Experimental・Preview のバッジが表示されなくなったと書いています。一方、公式 [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/) ページ（2026-11-18）は、冒頭で「Agent Focus Mode is experimental. Features and UI may change between releases.」と書き、`experimental` のパスに置かれたままです。更新日が新しい公式ページに従い、本サイトは引き続き**実験的機能**と書きます。バッジの表示をやめたことが、位置づけの変更を意味するかは、公式に記述がなく未確認です。
 
 ---
 
