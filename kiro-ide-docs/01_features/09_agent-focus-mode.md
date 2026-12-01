@@ -213,7 +213,7 @@ Agent Focus Mode は 1.0 で加わった UI 変更の1つです。関連する2�
 
 任意のチャットセッションを**ソースファイルと同じ幅のエディタタブ**として開けます。分割・ドッキング・自由な配置ができます。
 
-**1.4.236 以降、1つのセッションは、エディタタブかチャットパネルのどちらか1か所にだけ表示されます**（**Move Chat into Side Bar**・**Move Chat into Editor Area** で移します。公式 [Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。本サイトの 1.4.215 対応版までの本節は、エディタタブとサイドパネルが同じセッションを表示し、どちらから送ってもエージェントに届くと書いていました。詳細は [02_chat.md](02_chat.md#11-dockable-chatチャットをエディタタブで開く) を参照してください。
+**1.4.236 以降、1つのセッションは、エディタタブかチャットパネルのどちらか1か所にだけ表示されます**（**Move Chat into Side Bar**・**Move Chat into Editor Area** で移します。公式 [Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。本サイトの 1.4.178 対応版までの本節は、エディタタブとサイドパネルが同じセッションを表示し、どちらから送ってもエージェントに届くと書いていました。詳細は [02_chat.md](02_chat.md#11-dockable-chatチャットをエディタタブで開く) を参照してください。
 
 ### 9.2 Export sessions（セッションの書き出し）
 
@@ -307,7 +307,7 @@ Artifact の対応形式・サイズ上限・保存先は [02_chat.md](02_chat.m
 | [1.4.236](../02_update/01_changelog.md#v1-4-236) | 隠れたセッションの詳細ビューが、タイトルバーのクリックを横取りしなくなった。IDE のウィンドウのエージェントのエンドポイントが変わったとき、Agent Focus のチャットが再接続する | changelog だけ |
 | [1.5.11](../02_update/01_changelog.md#v1-5-11) | Agent Focus に **Experimental**・**Preview** のバッジが表示されなくなり、タイトルバーのボタンは、アクセシブルなラベルを持つアイコンになった。What's New のウィンドウは1つの大きさを保ち、開いている間もズームのショートカットが使える | changelog だけ |
 
-> ⚠ **公式の記述に食い違いがあります。** 1.5.11 の changelog は、Agent Focus に Experimental・Preview のバッジが表示されなくなったと書いています。一方、公式 [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/) ページ（2026-11-18）は、冒頭で「Agent Focus Mode is experimental. Features and UI may change between releases.」と書き、`experimental` のパスに置かれたままです。更新日が新しい公式ページに従い、本サイトは引き続き**実験的機能**と書きます。バッジの表示をやめたことが、位置づけの変更を意味するかは、公式に記述がなく未確認です。
+> ⚠ **公式の記述に食い違いがあります。** 1.5.11 の changelog は、Agent Focus に Experimental・Preview のバッジが表示されなくなったと書いています。一方、公式 [Agent Focus Mode](https://kiro.dev/docs/ide/experimental/focus-mode/) ページ（2026-11-18）は、冒頭で「Agent Focus Mode is experimental. Features and UI may change between releases.」と書き、`experimental` のパスに置かれたままです。公式ページの更新日（2026-11-18）は、1.5.11 の公開日（2026-11-20）より前です。公式ページは1.5.11 より前の時点で実験的と書いており、バッジの表示をやめたことが位置づけの変更を意味するかは、公式に記述がなく未確認です。本サイトは、公式ページが実験的と書いていることに沿って、引き続き**実験的機能**と書きます。
 
 ---
 

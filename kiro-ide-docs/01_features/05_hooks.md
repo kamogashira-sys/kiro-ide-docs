@@ -121,6 +121,8 @@
 >
 > **使えるツール名は Kiro に聞けます**（公式の案内）。
 
+**Pre Tool Use のフックによる入力の書き換え**（1.4.236 以降）: **Run Command** のフックは、`hookSpecificOutput.updatedInput` を返して、ツールの入力オブジェクト**全体**を置き換えられます。すべての引数を写し、変えたい値だけを変えて、完全なオブジェクトを返します。Kiro は置き換えを検証し、通常の権限の確認を保ちます。承認を求めるときは、最終的な引数を表示します（公式 Hook types の Pre Tool Use 節）。
+
 ### 2.2 Compaction のフック（1.4.121 で追加）
 
 **Kiro が会話を自動で要約（compaction）する前後に、フックを実行できます。** Hook エディタのトリガー一覧に、**Compaction Hooks** のグループが加わりました（公式 [Hook types](https://kiro.dev/docs/hooks/types/#pre-compaction)・[1.4.121](../02_update/01_changelog.md#v1-4-121)）。IDE の compaction は自動で、セッションがモデルのコンテキストの上限に近づいたときに実行されます（[02_chat.md の §6](02_chat.md#6-コンテキストウィンドウと自動要約)）。どちらのトリガーも `matcher` を取りません。
@@ -159,16 +161,14 @@
 
 - `decision.behavior` が受け付けるのは `allow` と `deny` だけです。ほかの `hookSpecificOutput` は、Pre Tool Use の `permissionDecision`・`permissionDecisionReason` を含めて、答えとして扱われず、確認が表示されます。
 - 複数のフックが走るとき、どれかの deny または終了コード `2` が、allow に勝ちます。
-- 確かめるには（公式）: `^read_file$` を `matcher` にして、allow の答えを出力するコマンドを実行する Permission Request のフックを保存し、`read_file` の allow ルールがない V3 のセッションで、ワークスペースの外のファイルを Kiro に読ませる。確認なしで読み込みが実行され、Hook のカードに決定が表示される
+- 確かめるには（公式）: `^read_file$` を `matcher` にして、allow の答えを出力するコマンドを実行する Permission Request のフックを保存し、`read_file` の allow ルールがない V3 のセッションで、ワークスペースの外のファイルを Kiro に読ませる。確認なしで読み込みが実行され、Hook のカードに決定が表示される。この手順の「V3 のセッション」は Kiro CLI V3 のセッションです。IDE で同じ手順が使えるかは、公式に記述がなく未確認です
 - 用途（公式）: 無人のセッションで定型の確認をスクリプトから承認する／チームの検査に通らない呼び出しを、エージェントが従える `message` 付きで拒否する／セッションが出したはずの確認をすべて記録する。
 
 **安全上の注意**（公式の Security and trust）: 答えが効くのは**その1回のツール呼び出しだけ**で、Kiro はルールとして保存しません。フックは、ポリシーの deny を上書きできず、ツールの入力を変えられず、保護されたパス・組織・管理の確認、そのほか人を必要とする確認には答えられません。それらの確認は、これまでどおりあなたを待ちます。フックの答えをやめさせるには、フックの定義を無効にするか削除します。答える範囲を狭めるには、`matcher` を絞ります。
 
 > ⚠ **v1 JSON の `trigger` の値は未確認です。** 公式 Hook types ページは、IDE については Hook エディタの **Permission Request** の選択と、Hook Event の `hook_event_name` だけを示し、`.kiro/hooks/*.json` に書く `trigger` の値を示していません。IDE ではエディタの一覧から選んでください。
->
-> **Pre Tool Use のフックによる入力の書き換え**（1.4.236 以降）: **Run Command** のフックは、`hookSpecificOutput.updatedInput` を返して、ツールの入力オブジェクト**全体**を置き換えられます。すべての引数を写し、変えたい値だけを変えて、完全なオブジェクトを返します。Kiro は置き換えを検証し、通常の権限の確認を保ちます。承認を求めるときは、最終的な引数を表示します（公式 Hook types の Pre Tool Use 節）。
 
-> **SubagentStop について**: 1.5.11（[1.5.11](../02_update/01_changelog.md#v1-5-11)）の changelog は、「SubagentStop hooks now run when a dispatched subagent stops」（SubagentStop のフックが、起動したサブエージェントが止まったときに実行されるようになった）と書いています。一方、公式 Hook types ページ（2026-11-30）の「Availability by surface」の表は、Subagent Stop の IDE を「—」（対応なし）、Kiro CLI を V3 としています。**IDE のトリガーとしては載せません。** 食い違いの存在を、ここに記録します（原則6）。
+> **SubagentStop について**: 1.5.11（[1.5.11](../02_update/01_changelog.md#v1-5-11)）の changelog は、「SubagentStop hooks now run when a dispatched subagent stops」（SubagentStop のフックが、起動したサブエージェントが止まったときに実行されるようになった）と書いています。一方、公式 Hook types ページ（2026-11-30）の「Availability by surface」の表は、Subagent Stop の IDE を「—」（対応なし）、Kiro CLI を V3 としています。**IDE のトリガーとしては載せません。** 食い違いの存在を、ここに記録します。
 
 ---
 

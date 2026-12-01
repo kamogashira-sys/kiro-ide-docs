@@ -226,7 +226,7 @@
 
 チャットタブを右クリック → **Open in Editor** で、**全幅のエディタタブ**として開けます。分割・ドラッグ・マルチモニタに対応します。
 
-**パネルとエディタタブのどちらから送っても同じセッションに届きます。** 詳細は [01_features/02_chat.md](../01_features/02_chat.md#11-dockable-chatチャットをエディタタブで開く)。
+**1.4.236 より前は、パネルとエディタタブのどちらから送っても同じセッションに届きました。1.4.236 以降は、1つのセッションはエディタタブかチャットパネルのどちらか1か所にだけ表示されます**（公式 [Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)・[1.4.236](01_changelog.md#v1-4-236)）。詳細は [01_features/02_chat.md](../01_features/02_chat.md#11-dockable-chatチャットをエディタタブで開く)。
 
 ### 5.4 Export sessions
 

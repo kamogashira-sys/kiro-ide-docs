@@ -2,7 +2,7 @@
 
 **MCP サーバ・Skills・ステアリングをバンドルし、会話の文脈に応じて動的に読み込む仕組みです。1.0.288 で導入されました。**
 
-- **一次情報**: [Powers](https://kiro.dev/docs/powers/)（公式ページ更新日: 2026-10-21）・[Install powers](https://kiro.dev/docs/powers/installation/)（公式ページ更新日: 2026-11-18。§6.0・§6.4 は、この更新版で確認）・[Create powers](https://kiro.dev/docs/powers/create/)（公式ページ更新日: 2026-10-08）
+- **一次情報**: [Powers](https://kiro.dev/docs/powers/)（公式ページ更新日: 2026-11-12。本文の確認は 2026-10-21 の版で、2026-11-12 の更新版との差分は未確認）・[Install powers](https://kiro.dev/docs/powers/installation/)（公式ページ更新日: 2026-11-18。§6.0・§6.4 は、この更新版で確認）・[Create powers](https://kiro.dev/docs/powers/create/)（公式ページ更新日: 2026-10-08）
 - **導入バージョン**: **1.0.288**（2026-08-07 ※§4.1.1 参照）
 - **Kiro CLI 版の対応ページ**: Kiro CLI V3（early release）で対応（利用・作成とも `v3` 扱い）。[`docs/cli/v3/`](https://kiro.dev/docs/cli/v3/) 配下に個別の Powers ページはなく、共通ページ [`docs/powers/`](https://kiro.dev/docs/powers/) が正
 

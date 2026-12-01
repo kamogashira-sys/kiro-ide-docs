@@ -217,7 +217,7 @@ Kiro プロファイルで管理者が制御できる設定です。
 >
 > | 公式ページ | 更新日 | Windows のレジストリパス |
 > |-----------|-------|----------------------|
-> | [Custom extension registry](https://kiro.dev/docs/ide/editor/extension-registry/)（`.admx` サンプルの `key`） | 2026-11-27（**1.1 より後**。本サイトの 1.4.236 対応版までの本節は、2026-08-04 の1.1 より前の更新と書いていた） | `Software\Policies\Microsoft\Kiro` |
+> | [Custom extension registry](https://kiro.dev/docs/ide/editor/extension-registry/)（`.admx` サンプルの `key`） | 2026-11-27（**1.1 より後**。本サイトの 1.4.178 対応版までの本節は、2026-08-04 の1.1 より前の更新と書いていた） | `Software\Policies\Microsoft\Kiro` |
 > | [Managed updates](https://kiro.dev/docs/enterprise/managed-updates/)（`UpdateUrl`） | 2026-09-04（1.1 より前） | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Kiro` |
 >
 > Managed updates ページは 1.1 より前の更新です。Custom extension registry ページは 1.1 より後の 2026-11-27 に更新され、サンプルのキーは `Software\Policies\Microsoft\Kiro` のままです。**1.1 以降に `ExtensionGalleryServiceUrl` を Kiro が実際にどのキーから読むかは、公式のどちらのページにも記載がなく、未確認です。** Windows で拡張機能レジストリのポリシーを配っている場合は、1.1 以降に更新したあとで設定が効いているか確認してください。
