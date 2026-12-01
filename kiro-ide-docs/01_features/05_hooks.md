@@ -2,11 +2,11 @@
 
 **ファイル保存やツール呼び出しなどのイベントで、自動的に処理を走らせる仕組みです。**
 
-- **一次情報**: [Hooks](https://kiro.dev/docs/hooks/)（公式ページ更新日: 2026-10-10）・[Hook types](https://kiro.dev/docs/hooks/types/)（公式ページ更新日: 2026-11-17。§2 の Pre Compaction・Post Compaction とトリガーの対応表は、この更新版で確認。ほかの節は 2026-10-10 の版で確認）・[Hook actions](https://kiro.dev/docs/hooks/actions/)・[Hook management](https://kiro.dev/docs/hooks/management/)（公式ページ更新日: 2026-08-21）・[What's new in IDE 1.0: Hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/)（公式ページ更新日: 2026-08-21）
+- **一次情報**: [Hooks](https://kiro.dev/docs/hooks/)（公式ページ更新日: 2026-10-10）・[Hook types](https://kiro.dev/docs/hooks/types/)（公式ページ更新日: 2026-11-30。§2.3 の Permission Request と、§2 の IDE の対応の数は、この更新版で確認。§2 の Pre Compaction・Post Compaction は 2026-11-17 の版で確認。ほかの節は 2026-10-10 の版で確認）・[Hook actions](https://kiro.dev/docs/hooks/actions/)・[Hook management](https://kiro.dev/docs/hooks/management/)（公式ページ更新日: 2026-08-21）・[What's new in IDE 1.0: Hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/)（公式ページ更新日: 2026-08-21）
 - **ファイル形式**: [04_reference/01_kiro-directory.md](../04_reference/01_kiro-directory.md#5-フック--kirohooksjson)
 - **1.0 で形式が変わりました**（`.hook` → **v1 JSON**）。移行は [02_update/03_migration-to-1.0.md](../02_update/03_migration-to-1.0.md)
 
-> ⚠️ **公式の記述に食い違いがあります。** [IDE 0.x reference](https://kiro.dev/docs/ide/0x-reference/)（2026-08-21）が載せる 0.x のトリガー一覧（11種）と `when`／`then` のスキーマは、[Hook types](https://kiro.dev/docs/hooks/types/)（2026-10-10）の IDE 対応10種、および [Hooks](https://kiro.dev/docs/hooks/)（2026-10-10）の `trigger`／`matcher`／`action` を使う形式と異なります。以前は他の3ページの間にも食い違いがありましたが、現行では整合しています（本サイトの再確認結果。公式ページの更新日付き）:
+> ⚠️ **公式の記述に食い違いがあります。** [IDE 0.x reference](https://kiro.dev/docs/ide/0x-reference/)（2026-08-21）が載せる 0.x のトリガー一覧（11種）と `when`／`then` のスキーマは、[Hook types](https://kiro.dev/docs/hooks/types/)（2026-11-30）の IDE 対応13種、および [Hooks](https://kiro.dev/docs/hooks/)（2026-10-10）の `trigger`／`matcher`／`action` を使う形式と異なります。以前は他の3ページの間にも食い違いがありましたが、現行では整合しています（本サイトの再確認結果。公式ページの更新日付き）:
 >
 > **以前は、[Hooks](https://kiro.dev/docs/hooks/) ページがトリガー一覧を10種で示して manual フックが manual ステアリングファイルに置き換わったと書き、[Hook types](https://kiro.dev/docs/hooks/types/)・[Hook management](https://kiro.dev/docs/hooks/management/)・[IDE 0.x reference](https://kiro.dev/docs/ide/0x-reference/) が「Manual Trigger」を IDE のトリガーとして載せていたため、公式ページ間で食い違っていました。**
 >
@@ -15,7 +15,7 @@
 > | 公式ページ（更新日） | 現行の記述 |
 > |-------------------|-----------|
 > | [Hooks](https://kiro.dev/docs/hooks/)（2026-10-10） | トリガーの一覧は載せず、[Hook types](https://kiro.dev/docs/hooks/types/) を「the authoritative trigger list」（権威ある一覧）と案内している。以前の版にあった「Manual hooks from earlier IDE versions have been replaced by manual steering files.」の文は、現行ページに見当たらない |
-> | [Hook types](https://kiro.dev/docs/hooks/types/)（2026-11-17） | 「Availability by surface」の表で、IDE の対応は Prompt Submit・Agent Stop・Session Start・Pre Compaction・Post Compaction・Pre Tool Use・Post Tool Use・File Create・File Save・File Delete・Pre Task Execution・Post Task Execution の**12種**（Pre Compaction・Post Compaction は 1.4.121 で加わった。2026-10-10 の版は、この2種を除く10種）。Manual は CLI V3 が一覧に載せるだけ（`/hooks` に実行の操作なし）で、IDE は「Legacy manual Hooks (IDE only)」として別に扱う |
+> | [Hook types](https://kiro.dev/docs/hooks/types/)（2026-11-30） | 「Availability by surface」の表で、IDE の対応は Prompt Submit・Agent Stop・Session Start・Pre Compaction・Post Compaction・Pre Tool Use・Permission Request・Post Tool Use・File Create・File Save・File Delete・Pre Task Execution・Post Task Execution の**13種**（Pre Compaction・Post Compaction は 1.4.121、Permission Request は 1.4.236 で加わった。2026-10-10 の版は、この3種を除く10種）。Manual は CLI V3 が一覧に載せるだけ（`/hooks` に実行の操作なし）で、IDE は「Legacy manual Hooks (IDE only)」として別に扱う |
 > | [Hook management](https://kiro.dev/docs/hooks/management/)（2026-08-21） | 「Run legacy manual hooks」節。IDE 0.x で作った manual フックは legacy ラベル付きで Agent Hooks パネルに残り、有効なら `▷`（Quick run）または Hook view の `Start Hook` で実行できる |
 >
 > **この3ページと [What's new in IDE 1.0: Hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/)（2026-08-21）は一致して、`userTriggered` に v1 のトリガー相当がなく、IDE では manual トリガーのフックを新規作成できない（新しいオンデマンドの作業には manual ステアリングファイルを使う）と説明しています。**
@@ -28,7 +28,7 @@
 > | 「Current format (1.0)」 | `when`／`then` を使う JSON 例を v1 形式として掲載。Hooks ページと What's new in IDE 1.0 の `trigger`／`matcher`／`action`（PascalCase）とは、スキーマの記述が異なる |
 > | 「Legacy manual Hooks in 1.0」 | 既存の `userTriggered` フックは legacy ラベル付きで残り実行できる。1.0 では新規作成できない（上の3ページと一致） |
 >
-> **本ページのトリガー一覧（第2節）は、Hook types の IDE 対応（12種）と What's new in IDE 1.0 の表に従っています。表に載せるのは、v1 JSON の `trigger` フィールドの値が確認できる10種です。Compaction の2種は、公式が v1 JSON の値を示していないため、§2.2 に分けて書いています。**
+> **本ページのトリガー一覧（第2節）は、Hook types の IDE 対応（13種）と What's new in IDE 1.0 の表に従っています。表に載せるのは、v1 JSON の `trigger` フィールドの値が確認できる10種です。Compaction の2種と Permission Request は、公式が v1 JSON の値を示していないため、§2.2・§2.3 に分けて書いています。**
 > **manual トリガーは v1 JSON にありません。** 新規のオンデマンド実行には manual ステアリングファイルを使います（[06_steering.md](06_steering.md)）。
 > IDE 0.x で作った manual フックは、legacy として残り、有効なものは実行できます（第5節）。
 
@@ -61,9 +61,9 @@
 
 ---
 
-## 2. トリガーの一覧（12種）
+## 2. トリガーの一覧（13種）
 
-**v1 JSON の `trigger` フィールドに書く値**です（下の表の10種）。IDE の対応は、これに [§2.2 の Compaction の2種](#22-compaction-のフック14121-で追加)を加えた12種です。
+**v1 JSON の `trigger` フィールドに書く値**です（下の表の10種）。IDE の対応は、これに [§2.2 の Compaction の2種](#22-compaction-のフック14121-で追加)と [§2.3 の Permission Request](#23-permission-request-のフックで権限の確認に答える14236-で追加)を加えた13種です。
 
 | トリガー | 発火するとき | `matcher` の対象 | **ブロックできるか** |
 |---------|------------|---------------|-----------------|
@@ -121,6 +121,8 @@
 >
 > **使えるツール名は Kiro に聞けます**（公式の案内）。
 
+**Pre Tool Use のフックによる入力の書き換え**（1.4.236 以降）: **Run Command** のフックは、`hookSpecificOutput.updatedInput` を返して、ツールの入力オブジェクト**全体**を置き換えられます。すべての引数を写し、変えたい値だけを変えて、完全なオブジェクトを返します。Kiro は置き換えを検証し、通常の権限の確認を保ちます。承認を求めるときは、最終的な引数を表示します（公式 Hook types の Pre Tool Use 節）。
+
 ### 2.2 Compaction のフック（1.4.121 で追加）
 
 **Kiro が会話を自動で要約（compaction）する前後に、フックを実行できます。** Hook エディタのトリガー一覧に、**Compaction Hooks** のグループが加わりました（公式 [Hook types](https://kiro.dev/docs/hooks/types/#pre-compaction)・[1.4.121](../02_update/01_changelog.md#v1-4-121)）。IDE の compaction は自動で、セッションがモデルのコンテキストの上限に近づいたときに実行されます（[02_chat.md の §6](02_chat.md#6-コンテキストウィンドウと自動要約)）。どちらのトリガーも `matcher` を取りません。
@@ -135,6 +137,38 @@
 **用途の例**（公式）: Pre Compaction は、古い履歴が要約される前に作業のスナップショットを保存する、Kiro の外で管理しているタスクが未完了のうちは compaction を断る。Post Compaction は、compaction の後にタスク固有の指針を戻す、要約を保管してレビューできるようにする、長いセッションをいつ compaction したか・要約が何を残したかを記録する。
 
 > ⚠ **v1 JSON の `trigger` の値は未確認です。** 公式 Hook types ページは、IDE については Hook エディタのトリガー一覧のグループ名（**Compaction Hooks**）と表示名（**Pre Compaction**・**Post Compaction**）だけを示し、`.kiro/hooks/*.json` に書く値を示していません。`PreCompact`・`PostCompact` は、同ページが Kiro CLI 3.1.0 以降の V3 のトリガー名として示すものです。IDE の JSON の値として使えるかは確認できていないため、IDE ではエディタの一覧から選んでください。
+
+### 2.3 Permission Request のフックで権限の確認に答える（1.4.236 で追加）
+
+**Permission Request のフックは、Kiro がツール呼び出しの承認をあなたに尋ねる直前に、コマンドを実行します。** 誰も見ていないセッションで、定型の確認にスクリプトが答えられます。Hook エディタで **Tool Hooks** の下の **Permission Request** を選び、**Run Command** を選びます（公式 [Hook types](https://kiro.dev/docs/hooks/types/#permission-request)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。
+
+| 項目 | 内容（公式） |
+|------|------------|
+| 発火するとき | Kiro が権限のポリシーを評価した**後**で、ツール呼び出しが確認を出す**直前**。ポリシーがすでに許可または拒否している呼び出し、または Pre Tool Use のフックがすでに許可した呼び出しでは**実行されない** |
+| 使えるアクション | **コマンドのアクションだけ**。`matcher` の欄は Pre Tool Use と同じように働く |
+| 対応するバージョン | Kiro IDE 1.4.236 以降と Kiro CLI 3.4.0 以降。Kiro CLI 2.x に同等のものはない |
+| 入力（公式の **Hook Event:**） | `hook_event_name`（`PermissionRequest`。小文字始まりの別名 `permissionRequest` も受け付ける）・`cwd`・`session_id`・`tool_name`・`tool_input`・`permission`。`tool_input` は、Pre Tool Use による書き換えの後の**実効の入力**。`permission` には、その呼び出しに当てはまる `capability`・`resource`・`command`・`paths` が入る |
+| 答え方 | 標準出力に JSON を1つ返す。許可は `{"hookSpecificOutput": {"decision": {"behavior": "allow"}}}`、拒否は `{"hookSpecificOutput": {"decision": {"behavior": "deny", "message": "…"}}}` |
+
+**終了コードと出力**（公式）:
+
+| 結果 | 動作 |
+|------|------|
+| `0` で allow の答え | 確認なしでツール呼び出しが実行される |
+| `0` で deny の答え | ツール呼び出しはブロックされ、`message` がエージェントに返る |
+| `2` | ツール呼び出しを拒否する |
+| `0` で有効な答えがない、または公式が **Other** と書く、それ以外の終了コード | Kiro は、これまでどおり確認を表示する |
+
+- `decision.behavior` が受け付けるのは `allow` と `deny` だけです。ほかの `hookSpecificOutput` は、Pre Tool Use の `permissionDecision`・`permissionDecisionReason` を含めて、答えとして扱われず、確認が表示されます。
+- 複数のフックが走るとき、どれかの deny または終了コード `2` が、allow に勝ちます。
+- 確かめるには（公式）: `^read_file$` を `matcher` にして、allow の答えを出力するコマンドを実行する Permission Request のフックを保存し、`read_file` の allow ルールがない V3 のセッションで、ワークスペースの外のファイルを Kiro に読ませる。確認なしで読み込みが実行され、Hook のカードに決定が表示される。この手順の「V3 のセッション」は Kiro CLI V3 のセッションです。IDE で同じ手順が使えるかは、公式に記述がなく未確認です
+- 用途（公式）: 無人のセッションで定型の確認をスクリプトから承認する／チームの検査に通らない呼び出しを、エージェントが従える `message` 付きで拒否する／セッションが出したはずの確認をすべて記録する。
+
+**安全上の注意**（公式の Security and trust）: 答えが効くのは**その1回のツール呼び出しだけ**で、Kiro はルールとして保存しません。フックは、ポリシーの deny を上書きできず、ツールの入力を変えられず、保護されたパス・組織・管理の確認、そのほか人を必要とする確認には答えられません。それらの確認は、これまでどおりあなたを待ちます。フックの答えをやめさせるには、フックの定義を無効にするか削除します。答える範囲を狭めるには、`matcher` を絞ります。
+
+> ⚠ **v1 JSON の `trigger` の値は未確認です。** 公式 Hook types ページは、IDE については Hook エディタの **Permission Request** の選択と、Hook Event の `hook_event_name` だけを示し、`.kiro/hooks/*.json` に書く `trigger` の値を示していません。IDE ではエディタの一覧から選んでください。
+
+> **SubagentStop について**: 1.5.11（[1.5.11](../02_update/01_changelog.md#v1-5-11)）の changelog は、「SubagentStop hooks now run when a dispatched subagent stops」（SubagentStop のフックが、起動したサブエージェントが止まったときに実行されるようになった）と書いています。一方、公式 Hook types ページ（2026-11-30）の「Availability by surface」の表は、Subagent Stop の IDE を「—」（対応なし）、Kiro CLI を V3 としています。**IDE のトリガーとしては載せません。** 食い違いの存在を、ここに記録します。
 
 ---
 

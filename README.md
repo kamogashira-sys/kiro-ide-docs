@@ -34,11 +34,11 @@ Kiro IDE と Kiro CLI の比較は CLI 版サイトの [Kiro IDE 版との比較
 |-----------|------|
 | [00_information](kiro-ide-docs/00_information/) | **基本情報・公式情報源**。公式サイトの構造マップ・`llms.txt` や changelog の性質と使い分け |
 | [01_features](kiro-ide-docs/01_features/) | **機能詳細ガイド（12機能）**: Specs / Chat / Permissions / Autopilot・Supervised / Hooks / Steering / Custom Agents / MCP / Agent Focus Mode / エディタ基盤 / Powers / Cloud Sessions |
-| [02_update](kiro-ide-docs/02_update/) | **アップデート情報**。[1.x 系](kiro-ide-docs/02_update/01_changelog.md)・[0.x 系](kiro-ide-docs/02_update/02_changelog-0x.md)の**全85バージョン**＋[1.0 移行ガイド](kiro-ide-docs/02_update/03_migration-to-1.0.md) |
+| [02_update](kiro-ide-docs/02_update/) | **アップデート情報**。[1.x 系](kiro-ide-docs/02_update/01_changelog.md)・[0.x 系](kiro-ide-docs/02_update/02_changelog-0x.md)の**全91バージョン**＋[1.0 移行ガイド](kiro-ide-docs/02_update/03_migration-to-1.0.md) |
 | [03_deployment](kiro-ide-docs/03_deployment/) | **インストール・認証・VS Code 移行・エンタープライズ配布・セキュリティ** |
 | [04_reference](kiro-ide-docs/04_reference/) | **リファレンス**: `.kiro/` ファイル仕様・キーボードショートカット（30件）・権限（capability 15種）・チャットの `#` コンテキストプロバイダ（14種）・モデル・起動オプション |
 
-**カバー範囲**: 0.1（2025-07-14）〜 **1.4.178**（2026-11-12）の**全85バージョン**。公式が説明を公開しているものは省略せず掲載しています。
+**カバー範囲**: 0.1（2025-07-14）〜 **1.5.49**（2026-11-25）の**全91バージョン**。公式が説明を公開しているものは省略せず掲載しています。
 
 ## 📢 Kiro IDE とは
 
@@ -61,6 +61,8 @@ Kiro IDE と Kiro CLI の比較は CLI 版サイトの [Kiro IDE 版との比較
 **1.3・1.4 で加わった主なもの**: [ローカルコマンドのサンドボックス](kiro-ide-docs/01_features/03_permissions.md#10-ローカルコマンドのサンドボックス13-で追加)・[Markdown Review](kiro-ide-docs/01_features/10_editor.md#9-markdown-review1311-で追加)（1.3）、[Memory](kiro-ide-docs/01_features/02_chat.md#16-memory140-で追加)（1.4）、チャットでワークフローを使う頻度を選ぶ [Use workflows](kiro-ide-docs/01_features/02_chat.md#138-use-workflows1426-で追加)（1.4.26）。
 
 **1.4.86〜1.4.178 で加わった主なもの**: ルールで決まらない操作を Kiro が代わりに承認する [Approve for me](kiro-ide-docs/01_features/03_permissions.md#11-approve-for-me14154-で追加)（1.4.154）、Kiro が会話を要約する前後に実行する [Compaction のフック](kiro-ide-docs/01_features/05_hooks.md#22-compaction-のフック14121-で追加)（1.4.121）、ワークフローの実行を専用タブで開いて追う [Workflow タブ](kiro-ide-docs/01_features/02_chat.md#139-workflow-タブと実行の管理1486-以降で追加)（1.4.86〜1.4.178）。
+
+**1.4.215〜1.5.49 で加わった主なもの**: 自分の Linux マシンに SSH でつなぐ、プロジェクトの Dev Container で開く、Cloud Session を IDE のウィンドウで開く[リモート開発](kiro-ide-docs/01_features/10_editor.md#10-リモート開発1511-で追加)（1.5.11）、任意のターンからチャットを分岐する [Fork conversation](kiro-ide-docs/01_features/02_chat.md#83-fork-conversation-で会話を分岐する14215-で追加)（1.4.215）、権限の確認にスクリプトで答える [Permission Request のフック](kiro-ide-docs/01_features/05_hooks.md#23-permission-request-のフックで権限の確認に答える14236-で追加)（1.4.236）、組織の ID プロバイダーで MCP サーバに1回サインインする [組織のサインイン](kiro-ide-docs/01_features/08_mcp.md#28-組織のサインインを-mcp-サーバで共有する14236-で追加)（1.4.236）。
 
 **公式情報源**:
 

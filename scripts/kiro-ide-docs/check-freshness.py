@@ -98,6 +98,7 @@ SERIES_WITHOUT_INDEX = {"0.1", "0.2", "0.4", "1.3"}
 SERIES_RELEASE_LABEL = {
     "1.1": "1.1.14",
     "1.2": "1.2.4",
+    "1.5": "1.5.11",
 }
 
 warnings = []

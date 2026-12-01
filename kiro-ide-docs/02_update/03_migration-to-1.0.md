@@ -112,7 +112,7 @@
 | **Manual Trigger** | **v1 に相当なし**（新規作成は不可。既存は legacy として実行可。§2.4） |
 | （なし） | `SessionStart`（**1.0 で追加**） |
 
-> ⚠️ **公式ドキュメントの [Hook types](https://kiro.dev/docs/hooks/types/) ページ（更新日 2026-10-10）は、トリガーを表示名（Prompt Submit など）の見出しで載せています。**
+> ⚠️ **公式ドキュメントの [Hook types](https://kiro.dev/docs/hooks/types/) ページ（更新日 2026-11-30）は、トリガーを表示名（Prompt Submit など）の見出しで載せています。**
 > v1 JSON の値（`UserPromptSubmit` など）との対応は、上の表と
 > [What's new in IDE 1.0: Hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/)（更新日 2026-08-21）の「Migrating from 0.x trigger names」で確認できます。
 > 公式ページ間の記述の差（Hook types は IDE の manual を legacy のみとするのに対し、[IDE 0.x reference](https://kiro.dev/docs/ide/0x-reference/) は 0.x の `when.type` を使う11種の一覧を載せる点など）と、現行の整理は
@@ -226,7 +226,7 @@
 
 チャットタブを右クリック → **Open in Editor** で、**全幅のエディタタブ**として開けます。分割・ドラッグ・マルチモニタに対応します。
 
-**パネルとエディタタブのどちらから送っても同じセッションに届きます。** 詳細は [01_features/02_chat.md](../01_features/02_chat.md#11-dockable-chatチャットをエディタタブで開く)。
+**1.4.236 より前は、パネルとエディタタブのどちらから送っても同じセッションに届きました。1.4.236 以降は、1つのセッションはエディタタブかチャットパネルのどちらか1か所にだけ表示されます**（公式 [Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)・[1.4.236](01_changelog.md#v1-4-236)）。詳細は [01_features/02_chat.md](../01_features/02_chat.md#11-dockable-chatチャットをエディタタブで開く)。
 
 ### 5.4 Export sessions
 

@@ -2,7 +2,7 @@
 
 **外部のサーバに接続して、ツール・プロンプト・リソースを Kiro に追加する仕組みです。**
 
-- **一次情報**: [MCP](https://kiro.dev/docs/mcp/)（公式ページ更新日: 2026-10-02）・[Tool Search](https://kiro.dev/docs/mcp/tool-search/)（公式ページ更新日: 2026-10-15）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15）・[Configuration](https://kiro.dev/docs/mcp/configuration/)（公式ページ更新日: 2026-11-17。§2.7 は、この更新版で確認）・[Tools](https://kiro.dev/docs/mcp/usage/)・[Best practices（security）](https://kiro.dev/docs/mcp/security/)
+- **一次情報**: [MCP](https://kiro.dev/docs/mcp/)（公式ページ更新日: 2026-11-27。§1.3 のインストールリンクと §8 の 6 は、この更新版で確認。ほかの節は 2026-10-02 の版で確認）・[Tool Search](https://kiro.dev/docs/mcp/tool-search/)（公式ページ更新日: 2026-10-15）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15）・[Configuration](https://kiro.dev/docs/mcp/configuration/)（公式ページ更新日: 2026-11-27。§2.4 の `oauth.redirectUri`・`oauth.oauthScopes`・`oauth.mode`・スコープの優先順位・セッション中のトークン期限切れ、§2.7・§2.8 は、この更新版で確認）・[Tools](https://kiro.dev/docs/mcp/usage/)・[Best practices（security）](https://kiro.dev/docs/mcp/security/)
 - **設定ファイル**: [04_reference/01_kiro-directory.md](../04_reference/01_kiro-directory.md#8-mcp-サーバ定義--kirosettingsmcpjson)
 
 > **これは何か**: MCP は Kiro が外部サーバと通信して、専門的なツール・プロンプト・リソースにアクセスするためのプロトコルです。
@@ -37,6 +37,20 @@
 | 1 | 設定を開く（`Cmd+,` / `Ctrl+,`） |
 | 2 | **"MCP"** を検索する |
 | 3 | **MCP サポートの設定を有効にする** |
+
+### 1.3 インストールリンクから追加する（1.5.49 で追加）
+
+サーバのディレクトリや Web サイトには、`kiro://` の URL スキームを使う、ワンクリックのインストールリンクを出すものがあります。**リンクを開いても、すぐには設定が変わりません。** 設定に何かを書き込む前に、Kiro が確認ダイアログを表示します（公式 [MCP](https://kiro.dev/docs/mcp/#installing-from-an-install-link)・[1.5.49](../02_update/01_changelog.md#v1-5-49)）。
+
+| 項目 | 内容（公式） |
+|------|------------|
+| ローカルサーバのダイアログ | 実行されるコマンド・その引数・環境変数とその**値**・作業ディレクトリを一覧する |
+| リモートサーバのダイアログ | URL と、ヘッダーの**名前**を一覧する |
+| 設定の全体が収まるとき（1.5.49 以降） | **Install** を選ぶ |
+| 設定が長すぎてダイアログに収まらない、またはヘッダーの値を持つとき（1.5.49 以降） | ダイアログには **Review Full Config** だけが出る。これを選ぶと、すべての値を省略せずに示す、読み取り専用のエディタが開く。値には API キーやトークンが含まれることがあるので、ほかの人から画面が見えない場所で確認する。そこから追加するには、エディタのツールバーの **Install MCP Server** を選んで確認する |
+| やめるとき | どの段階でも **Cancel** を選べば、設定は変わらない |
+
+> ⚠ 公式の **Warning** は、**信頼できる提供元の MCP サーバだけをインストールする**よう求めています（公式の Security best practices を参照するよう案内）。
 
 ---
 
@@ -112,12 +126,26 @@
 | `env` | Object | 任意 | サーバプロセスの環境変数 |
 | `oauth` | Object | 任意 | 事前登録クライアントが必要なサーバ向けの OAuth 設定 |
 | `oauth.clientId` | String | 任意 | **動的クライアント登録（DCR）に対応しないサービス**向けの、事前登録された OAuth クライアント ID |
-| `oauth.redirectUri` | String | 任意 | OAuthコールバック用のカスタムloopback redirect URI。hostは`127.0.0.1`または`localhost`、schemeは`http`。完全URL（例: `"http://localhost:7778/oauth/callback"`）・hostとport・portのみを指定でき、省略時はOSが空きportを割り当てる |
+| `oauth.redirectUri` | String | 任意 | OAuthコールバック用のカスタムloopback redirect URI。hostは`127.0.0.1`または`localhost`、schemeは`http`。完全URL（例: `"http://localhost:7778/oauth/callback"`）・hostとport（`127.0.0.1:7778`）・portのみ（`:7778`）を指定でき、省略時はOSが空きportを割り当てる。pathは、完全URLで指定しないとき `/oauth/callback`。**Kiro が代わりにサインインするとき**のpathは、1.4.215〜1.5.37 では `/kiro-mcp/oauth/callback`、1.5.44 以降は `/oauth/callback`（[§2.7](#27-oauth-ブロックなしのサインイン14178-で追加)） |
 | `oauth.clientMetadataUrl` | String | 任意 | ホストされたClient ID Metadata Documentの**HTTPS URL**。設定すると、Kiroはクライアントを登録する代わりにそのURLをクライアントIDとして認証する |
-| `oauthScopes` | Array | 任意 | 認可時に要求する OAuth スコープ |
+| `oauth.oauthScopes` | Array | 任意 | 認可サーバに要求する OAuth スコープ。最上位の `oauthScopes` も設定したときにどちらが使われるかは、下の「スコープの優先順位」を参照 |
+| `oauth.mode` | String | 任意 | IDE（1.4.236 以降）がサーバのトークンを得る方法。`browser`（既定）・`enterprise`・`auto`（[§2.8](#28-組織のサインインを-mcp-サーバで共有する14236-で追加)） |
+| `oauthScopes` | Array | 任意 | 認可時に要求する OAuth スコープ。`oauth.oauthScopes` との優先順位は下の「スコープの優先順位」を参照 |
 | `disabled` | Boolean | 任意 | サーバを無効にするか（既定 `false`） |
 | `autoApprove` | Array | 任意 | 自動承認するツール名 |
 | `disabledTools` | Array | 任意 | 除外するツール名 |
+
+**スコープの優先順位**（公式 [MCP Configuration](https://kiro.dev/docs/mcp/configuration/#scopes)・[1.4.215](../02_update/01_changelog.md#v1-4-215)）: 最上位の `oauthScopes` と `oauth.oauthScopes` の両方を設定したとき、どちらが使われるかはクライアントによって違います。
+
+| クライアント | 優先されるもの |
+|------------|--------------|
+| Kiro IDE 1.4.215 以降 | 最上位の `oauthScopes` |
+| Kiro CLI V3 3.4.0 以降 | 最上位の `oauthScopes` |
+| Kiro CLI V2 | `oauth.oauthScopes` |
+
+最上位の `oauthScopes` を設定していないときだけ、`oauth.oauthScopes`、次に `oauth.scopes` の順に読みます。Kiro CLI V3 の 3.4.0 より前は、入れ子の値を無視していました。どのクライアントでも同じスコープを要求したいときは、2つのうち1つだけを設定します（公式の説明）。どちらも指定しないときは、既定のスコープ（`openid`・`email`・`profile`・`offline_access`）を要求します。どの値が使われたかは、Kiro が開く認可 URL の `scope` パラメータで確かめます。
+
+**セッション中にトークンが期限切れになったとき**（公式 Configuration の Mid-session token refresh の節）: 更新トークンがない状態で OAuth のトークンが期限切れになると、Kiro が新しいブラウザの認証フローを自動で始めます。セッションを再起動する必要はなく、MCP サーバは新しいトークンで再接続します。IDE では、トークンの期限切れ時に MCP パネルへ警告のインジケーターと **Re-authenticate** ボタンが表示されます。
 
 ### 2.5 エンタープライズで固定したOAuthクライアントIDを使う（1.0.395）
 
@@ -193,9 +221,88 @@ Dynamic Client Registrationを使えない環境では、ホストしたClient I
 - 認可サーバが登録エンドポイントを提供していない（DCR を提供するサーバは、これまでどおり DCR を使い続ける）
 - 認可サーバが `localhost` のコールバックの**任意のポート**を受け付ける
 
-このとき Kiro は、自分でホストする文書 `https://kiro.dev/oauth/client-metadata.json` でサインインします。文書のリダイレクト URI は、ポートなしの `http://localhost/oauth/callback` と `http://127.0.0.1/oauth/callback` です。ポートを厳密に照合するサーバは、Kiro のコールバックが使うランダムなポートを拒否します。設定した `clientId` または `clientMetadataUrl` は、これまでどおり優先されます。公式は例として Tableau のホスト型 MCP を挙げています。
+このとき Kiro は、自分でホストする文書 `https://kiro.dev/oauth/client-metadata.json` でサインインします。コールバックは `/oauth/callback` を使います。文書のリダイレクト URI は、ポートなしで、`localhost` と `127.0.0.1` それぞれの `/oauth/callback` と、古い `/kiro-mcp/oauth/callback` の4つです（公式 Configuration の Client ID Metadata Documents の節。本サイトの 1.4.178 対応版までの本節は、`/oauth/callback` の2つだけを書いていた）。ポートを厳密に照合するサーバは、Kiro のコールバックが使うランダムなポートを拒否します。設定した `clientId` または `clientMetadataUrl` は、これまでどおり優先されます。公式は例として Tableau のホスト型 MCP を挙げています。
+
+**コールバックの path（1.4.215〜1.5.44）**（公式 [MCP Configuration](https://kiro.dev/docs/mcp/configuration/#redirect-uri-formats)・[1.4.215](../02_update/01_changelog.md#v1-4-215)・[1.5.44](../02_update/01_changelog.md#v1-5-44)）:
+
+| 版 | Kiro が代わりにサインインするときのコールバックの path |
+|----|--------------------------------------------------|
+| 1.4.215〜1.5.37 | `/kiro-mcp/oauth/callback` |
+| **1.5.44 以降** | `/oauth/callback`。**`/oauth/callback` だけを許可する ID プロバイダーを使うサーバも、サインインを完了できる**（1.5.44 の修正） |
+
+- 設定した値は、Kiro が送る `redirect_uri` とそのとおりで、Kiro のローカルサーバーが答える唯一のエンドポイントです。同じ値をプロバイダーに登録します（`localhost` と `127.0.0.1` は、多くの認可サーバーで同じ扱いになりません）
+- `clientId`・`clientMetadataUrl`・`redirectUri` のどれも設定しないとき、Kiro は Dynamic Client Registration か、自分でホストする Client ID Metadata Document でサインインを手配します。コールバックは `/oauth/callback` を使い、Kiro のローカルサーバーはその path にだけ答えます
+- **1.4.215 以降**は、以前の版が Dynamic Client Registration で登録したクライアントは、次に必要になるブラウザでのサインインで登録し直されます。その間も、トークンの更新は動き続けます
+- 設定した `redirectUri` が Kiro で扱えないときは、無視されず、サーバの構成エラーとして示されます。ポートがあり 1〜65535 であること、host が `127.0.0.1` か `localhost` であること、scheme が `http` であること、クエリ文字列とフラグメントを含まないことが条件です
+- 1.4.215 では、トークンのエンドポイントからの**同一オリジンの HTTP 307・308 のリダイレクト**に従って、MCP のサインインのトークンを更新します（以前は、以降の更新がすべて失敗した）。そのほかのリダイレクトの応答は、これまでどおり失敗します。1.5.11 では、サインイン中により広いアクセスを求める MCP サーバでも、認可を完了できるようになりました（[1.5.11](../02_update/01_changelog.md#v1-5-11)。どちらも changelog の記述で、公式の機能ページに該当の記述は見つからない）
 
 **自前の ID プロバイダー（IdP）を使う場合**（公式の同じ節）: MCP サーバは、RFC 8414 の well-known URL で認可サーバのメタデータを提供し、IdP の JWKS に照らして Bearer トークンを検証する必要があります。パスのない発行者 `https://auth.example.com` のメタデータは `https://auth.example.com/.well-known/oauth-authorization-server` にあります。パスを含む発行者 `https://auth.example.com/tenant1` では、well-known のサフィックスがパスの前に入り、`https://auth.example.com/.well-known/oauth-authorization-server/tenant1` になります。
+
+### 2.8 組織のサインインを MCP サーバで共有する（1.4.236 で追加）
+
+**1.4.236 以降、条件を満たす HTTP の MCP サーバは、サーバごとにサインインする代わりに、組織の ID プロバイダー（IdP）を通した1回のサインインを共有できます**（公式 [MCP Configuration](https://kiro.dev/docs/mcp/configuration/#organization-sign-in)・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。Kiro CLI 3.5.0 以降も使えます（本サイトは IDE を扱うため、CLI の操作は書きません）。Kiro CLI V2 のセッションは、`identityProvider` と `oauth.mode` を無視します。
+
+| 役割 | すること（公式） |
+|------|--------------|
+| 管理者（公式の **Administrator:**） | ID プロバイダーに Kiro を登録する。利用者に、発行者（issuer）の URL とクライアント ID を伝え、組織の MCP レジストリがそのサーバを管理しているかも伝える |
+| 利用者（公式の **User:**） | 渡されたプロバイダーの情報を保存し、使うサーバごとに印を付けて、Kiro IDE の MCP Servers ビューでサインインする（Kiro CLI では `/mcp` の **org sign-in** の行） |
+| レジストリが管理するサーバ（公式の **Registry-managed server:**） | `oauth.mode` を設定しない。OAuth の構成はレジストリが与える |
+
+**サインインのモード**（サーバごとに `oauth.mode` で選ぶ）:
+
+| モード | 動作（公式） | ブラウザを開くか |
+|--------|------------|----------------|
+| `browser`（既定） | そのサーバに、ブラウザでサインインする | 開く |
+| `enterprise` | 組織のサインインだけを使う。`identityProvider` を設定するまで失敗する | 開かない |
+| `auto` | サーバが対応していれば組織のサインインを使い、対応していなければそのサーバにブラウザでサインインする | フォールバックのときだけ |
+
+公式の使い分けは、サーバが組織のサインインを受け付けると管理者が確かめ、サーバごとのブラウザの確認を出したくないなら `enterprise`、受け付けるか分からない、または受け付けるサーバと受け付けないサーバを1つの設定で持つなら `auto`、組織の外のサーバなら `browser` です。
+
+**設定の手順**（IDE。ユーザーレベルの `~/.kiro/settings/mcp.json` を使う。Kiro CLI も同じファイルを読む）:
+
+| 順 | 操作（公式） |
+|----|------------|
+| 1 | コマンドパレットで **Open User MCP Config (JSON)** を実行する。設定の前にサインインが必要なサーバは、MCP Servers ビューに **No organization sign-in set up** と表示され、同じファイルを開く **Open MCP Config** ボタンが出る |
+| 2 | 最上位に `identityProvider` のブロックを加え、管理者から渡された発行者の URL とクライアント ID を書く。印を付けるサーバに `oauth.mode` を設定する |
+| 3 | 保存する。Kiro は再起動せずに読み込み直す |
+| 4 | Kiro パネルの MCP Servers ビューで、**Organization sign-in** の行の **Sign in** を選び、ブラウザでサインインを終える。`enterprise` か `auto` のモードのサーバは、サインインするまで接続されない |
+| 5 | 確かめる。サインインの後、**Organization sign-in** の行が `<name> · Signed in` と読め、それを使う各サーバが、ツールの数とともに `Connected · via <name>` と読める。`identityProvider` のブロックが無効なら、行は **Invalid setting** と読み、カーソルを合わせると理由が、選ぶとファイルが開く |
+
+```json
+{
+  "identityProvider": {
+    "issuer": "https://idp.example.com",
+    "clientId": "<client-id>"
+  },
+  "mcpServers": {
+    "<server>": {
+      "url": "https://mcp.example.com/mcp",
+      "oauth": {
+        "mode": "enterprise"
+      }
+    }
+  }
+}
+```
+
+サインアウトするには、**Organization sign-in** の行を右クリックして **Sign out of organization for MCP** を選びます。組織のサインインをやめるには、`~/.kiro/settings/mcp.json` から `identityProvider` のブロックを削除します（`enterprise` のサーバは、設定し直すまで失敗します）。
+
+| `identityProvider` のプロパティ | 型 | 必須 | 内容（公式） |
+|-------------------------------|----|-----|------------|
+| `issuer` | String | 必須 | ID プロバイダーの発行者の URL。`https`、またはループバックの URL（`localhost`・`127.0.0.1`・`[::1]`）に限って `http` |
+| `clientId` | String | 必須 | 管理者がそのプロバイダーに Kiro のために登録したクライアント ID |
+| `name` | String | 任意 | MCP Servers ビューに表示する名前。既定は発行者のホスト |
+| `authorizationEndpoint` | String | 任意 | ディスカバリのメタデータを持たないプロバイダー向けの認可エンドポイント。URL の規則は `issuer` と同じ |
+| `tokenEndpoint` | String | 任意 | ディスカバリのメタデータを持たないプロバイダー向けのトークンエンドポイント。URL の規則は `issuer` と同じ |
+
+**安全上の注意**（公式の Security and trust）:
+
+- Kiro は `identityProvider` を、**ユーザーレベルの `~/.kiro/settings/mcp.json` からだけ**読む。ワークスペースの `mcp.json` にある写しは無視される
+- 組織のサインインは、ID トークンとプロバイダーの更新トークンを、設定した発行者とエンドポイントに送る。そのため、すべての URL は `https` でなければならない（自分のマシンへの `http` だけが例外）
+- `enterprise` のサーバはブラウザを開かない。`identityProvider` を設定するまで、`No identity provider is available for enterprise sign-in.` で失敗する
+- 設定しただけでは何も許可されない。アクセスは組織とサーバが決め、Kiro は自分では再確認しない。組織が許可していないサーバは **Not granted by your organization** と表示される。管理者が許可した後は、その行の **Check access again** を選ぶ
+- **Organization sign-in** の行からサインアウトすると、それを使うすべてのサーバが再接続し、もう一度尋ねる
+- 組織の MCP レジストリがサーバを管理しているとき、レジストリの項目がそのサーバの OAuth を決め、`--oauth-mode` と `--oauth-client-id` は拒否される
 
 ---
 
@@ -406,7 +513,7 @@ project-b/
 | 3 | **カスタムエージェントのプロファイルに MCP サーバをインラインで書けます**（[07_custom-agents.md](07_custom-agents.md#5-mcp-サーバをインラインで定義する)） |
 | 4 | **1.0.116（2026-07-09）で MCP の遅延認証が入りました**（認証が必要なサーバは使うまで認証を求めない） |
 | 5 | ファイアウォール環境では `github.com` と `raw.githubusercontent.com` の許可が必要な場合があります（[03_deployment/05_security.md](../03_deployment/05_security.md#45-機能を使う場合だけ必要な-url)） |
-| 6 | **`kiro://` リンクからの MCP 導入は書き込み前に確認ダイアログが表示されます（1.0.288）**。コマンド・引数・環境変数またはヘッダ名を表示し、**値は隠されます** |
+| 6 | **`kiro://` リンクからの MCP 導入は書き込み前に確認ダイアログが表示されます（1.0.288）**。本サイトの 1.4.178 対応版までの本ページは、このダイアログが**値を隠す**と書いていた。公式 [MCP](https://kiro.dev/docs/mcp/#installing-from-an-install-link)（2026-11-27）は、ローカルサーバのダイアログが環境変数を**値とともに**一覧し、リモートサーバのダイアログが URL とヘッダーの**名前**を一覧すると書いている。1.5.49 以降の確認の流れは [§1.3](#13-インストールリンクから追加する1549-で追加) |
 | 7 | **MCP サーバの接続に失敗した場合、具体的な理由が MCP 出力チャンネルとサーバのツールチップに表示されます（1.0.288）**。以前は単に「Connection Failed」とだけ表示されていました |
 | 8 | **User-Agent ヘッダーを要求する CDN・ファイアウォールの背後にあるエンタープライズ MCP レジストリで HTTP 403 が発生する問題は 1.0.309 で修正されました** |
 | 9 | **1.0.395はMCP protocol revision `2026-07-28`に対応し、OAuthまたはenterprise registry経由で提供される資格情報を使うサーバーのサインイン・接続の信頼性を改善しました** |
@@ -421,6 +528,8 @@ project-b/
 | 18 | **1.4.5 で、macOS と Linux では、サーバの資格情報を含み得る MCP 構成ファイルが、利用者の OS アカウントだけに限定される**ようになりました。以前の版のファイルは、次の起動時に保護されます（[1.4.5](../02_update/01_changelog.md#v1-4-5)） |
 | 19 | **1.4.10 で、固定した `oauth.redirectUri` のポートを使う MCP サーバに、2つ目の Kiro セッションがアドレス使用中のエラーで接続できない問題が修正されました。** サインインが必要でない場合も発生していました（[1.4.10](../02_update/01_changelog.md#v1-4-10)） |
 | 20 | **1.4.10 で、Power の MCP サーバが接続できなくても、ターンはそのサーバなしで実行され、チャットはエラーカードではなく警告を表示する**ようになりました。サインインが必要なサーバは、従来どおり確認します（[11_powers.md](11_powers.md)） |
+| 21 | **1.4.215 で、レジストリからインストールしたコンテナベースの MCP サーバが Kiro に接続できる**ようになりました（[1.4.215](../02_update/01_changelog.md#v1-4-215)。公式の機能ページに該当の記述は見つからない） |
+| 22 | **1.5.49 で、MCP の JSON の構文エラーが、行と列を示し、ファイルの内容を表示しなくなりました**（[1.5.49](../02_update/01_changelog.md#v1-5-49)。公式の機能ページに該当の記述は見つからない） |
 
 ---
 

@@ -39,6 +39,8 @@
 
 > **1.4.154 以降、Approve for me を使えるチャットでは、スイッチが権限モードのメニューに替わります。** メニューは **Supervised**・**Accept file changes**・**Approve for me** の3つで、**Accept file changes** は以前の **Autopilot** と同じ動作です（公式 [Permission modes](https://kiro.dev/docs/ide/chat/autopilot/)・[Permissions](https://kiro.dev/docs/permissions/#permission-modes)）。Approve for me を使えないチャットと、1.4.154 より前の版には、これまでどおり Autopilot のスイッチが表示され、**Supervised** と **Accept file changes**（Autopilot）を切り替えます。新しいチャットの開始時のモードは **Settings → Agent → Agent Autonomy**（設定キー `kiroAgent.agentAutonomy`）で決めます。使い方は [03_permissions.md の §11](03_permissions.md#11-approve-for-me14154-で追加)（[1.4.154](../02_update/01_changelog.md#v1-4-154)）を参照してください。本ページの「Autopilot」は、このメニューの **Accept file changes** を指します。
 
+> **各チャットの権限モード（1.4.215）**: Kiro の起動中に別のチャットのプロンプトが届いても、Supervised のターンが **Accept file changes** として実行されることはなくなりました。各チャットの権限モードは、そのチャットだけについて読まれます（[1.4.215](../02_update/01_changelog.md#v1-4-215)。公式の機能ページに該当の記述は見つからない）。
+
 ---
 
 ## 3. どちらを使うか（公式の指針）
