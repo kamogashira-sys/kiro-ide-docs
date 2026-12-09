@@ -148,7 +148,7 @@
 - Kiro reviewer を有効にしているとき、読み込みに失敗したレビューも、そのカードをチャットに表示するようになった
 - Kiro reviewer の実行中に、リポジトリの git の設定が、サンドボックスの外でプログラムを実行できなくなった
 
-> 要約と分岐は [Fork conversation](../01_features/02_chat.md#83-fork-conversation-で会話を分岐する14215-で追加)、Run All Tasks と spec のターンは [Specs の並列実行](../01_features/01_specs.md#61-並列実行ウェーブ)、リポジトリのメモリは [Memory ビュー](../01_features/02_chat.md#162-memory-ビューで確認削除する)、MCP の OAuth のサインインは [MCP の §2.10](../01_features/08_mcp.md#210-サーバの宣言ごとの-oauth-のサインイン172-以降)、サンドボックスの MCP サーバは [stdio MCP サーバのラップ](../01_features/03_permissions.md#105-stdio-mcp-サーバのラップ)、リモートの環境のメモリの同期は [Memory の同期](../01_features/02_chat.md#165-メモリを端末間で同期する162-で追加)、dev container の Approve for me は [Dev Containers](../01_features/10_editor.md#102-dev-containers-でコンテナの環境を使う)、VPC のターミナルは [Cloud Sessions](../01_features/12_cloud-sessions.md#41-cloud-session-を開始する)、JavaScript デバッガーは [信頼していないワークスペース](../04_reference/03_permissions.md#72-信頼していないワークスペースworkspace-trust) を参照してください。
+> 要約と分岐は [Fork conversation](../01_features/02_chat.md#83-fork-conversation-で会話を分岐する14215-で追加)、Run All Tasks と spec のターンは [Specs の並列実行](../01_features/01_specs.md#61-並列実行ウェーブ)、リポジトリのメモリは [Memory ビュー](../01_features/02_chat.md#162-memory-ビューで確認削除する)、MCP の OAuth のサインインは [MCP の §2.10](../01_features/08_mcp.md#210-サーバの宣言ごとの-oauth-のサインイン172-以降)、サンドボックスの MCP サーバは [stdio MCP サーバのラップ](../01_features/03_permissions.md#105-stdio-mcp-サーバのラップ)、リモートの環境のメモリの同期は [Memory の同期](../01_features/02_chat.md#165-メモリを端末間で同期する162-で追加)、dev container の Approve for me は [Dev Containers](../01_features/10_editor.md#102-dev-containers-でコンテナの環境を使う)、ワークフローのステップの承認のカードは [Workflow タブと実行の管理](../01_features/02_chat.md#139-workflow-タブと実行の管理1486-以降で追加)、VPC のターミナルは [Cloud Sessions](../01_features/12_cloud-sessions.md#41-cloud-session-を開始する)、JavaScript デバッガーは [信頼していないワークスペース](../04_reference/03_permissions.md#72-信頼していないワークスペースworkspace-trust) を参照してください。
 
 ---
 
@@ -194,7 +194,7 @@ Workspace Trust の保護を強め、MCP のインストールリンクと正し
 - ワークフローの実行のチャットのカードが、実行が始まったらすぐに実行のラベルを表示するようになった
 - Memory Manager の Export と Import の一覧で、速くスクロールすると行が遅れて表示されたり跳んだりする問題
 
-> `#File` と `#Folder` は [コンテキストの渡し方](../01_features/02_chat.md#5-コンテキストの渡し方)、Workspace Trust は [信頼していないワークスペース](../04_reference/03_permissions.md#72-信頼していないワークスペースworkspace-trust)、インストールリンクは [MCP のインストールリンク](../01_features/08_mcp.md#13-インストールリンクから追加する1549-で追加)、MCP サーバの URL のエラーは [MCP の覚えておくべき点](../01_features/08_mcp.md#8-覚えておくべき点)、Export と Import の一覧は [Memory の取り込みと書き出し](../01_features/02_chat.md#166-メモリを取り込む書き出す162-で追加) を参照してください。
+> `#File` と `#Folder` は [コンテキストの渡し方](../01_features/02_chat.md#5-コンテキストの渡し方)、Workspace Trust は [信頼していないワークスペース](../04_reference/03_permissions.md#72-信頼していないワークスペースworkspace-trust)、インストールリンクは [MCP のインストールリンク](../01_features/08_mcp.md#13-インストールリンクから追加する1549-で追加)、MCP サーバの URL のエラーは [MCP の覚えておくべき点](../01_features/08_mcp.md#8-覚えておくべき点)、Export と Import の一覧は [Memory の取り込みと書き出し](../01_features/02_chat.md#166-メモリを取り込む書き出す162-で追加)、ワークフローの実行のラベルは [Workflow タブと実行の管理](../01_features/02_chat.md#139-workflow-タブと実行の管理1486-以降で追加) を参照してください。
 
 ---
 

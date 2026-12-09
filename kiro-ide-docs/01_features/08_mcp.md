@@ -2,7 +2,7 @@
 
 **外部のサーバに接続して、ツール・プロンプト・リソースを Kiro に追加する仕組みです。**
 
-- **一次情報**: [MCP](https://kiro.dev/docs/mcp/)（公式ページ更新日: 2026-11-27。§1.3 のインストールリンクと §8 の 6 は、この更新版で確認。ほかの節は 2026-10-02 の版で確認）・[Tool Search](https://kiro.dev/docs/mcp/tool-search/)（公式ページ更新日: 2026-10-15）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15）・[Configuration](https://kiro.dev/docs/mcp/configuration/)（公式ページ更新日: 2026-12-09。§2.4 の `oauth.clientSecret`、§2.9 のクライアントシークレット、§2.10 のサーバの宣言ごとのサインインは、この更新版で確認。§2.4 の `oauth.redirectUri`・`oauth.oauthScopes`・`oauth.mode`・スコープの優先順位・セッション中のトークン期限切れ、§2.7・§2.8 は、2026-11-27 の更新版で確認）・[Tools](https://kiro.dev/docs/mcp/usage/)・[Best practices（security）](https://kiro.dev/docs/mcp/security/)
+- **一次情報**: [MCP](https://kiro.dev/docs/mcp/)（公式ページ更新日: 2026-11-27。§1.3 のインストールリンクと §8 の 6 は、この更新版で確認。ほかの節は 2026-10-02 の版で確認）・[Tool Search](https://kiro.dev/docs/mcp/tool-search/)（公式ページ更新日: 2026-10-15）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15）・[Configuration](https://kiro.dev/docs/mcp/configuration/)（公式ページ更新日: 2026-12-09。§2.4 の `oauth.clientSecret`、§2.9 のクライアントシークレット、§2.10 のサーバの宣言ごとのサインイン、§2.7 の IDE で入力したシークレットの行は、この更新版で確認。§2.4 の `oauth.redirectUri`・`oauth.oauthScopes`・`oauth.mode`・スコープの優先順位・セッション中のトークン期限切れ、§2.7 のほかの行・§2.8 は、2026-11-27 の更新版で確認）・[Tools](https://kiro.dev/docs/mcp/usage/)・[Best practices（security）](https://kiro.dev/docs/mcp/security/)
 - **設定ファイル**: [04_reference/01_kiro-directory.md](../04_reference/01_kiro-directory.md#8-mcp-サーバ定義--kirosettingsmcpjson)
 
 > **これは何か**: MCP は Kiro が外部サーバと通信して、専門的なツール・プロンプト・リソースにアクセスするためのプロトコルです。
@@ -215,7 +215,8 @@ Dynamic Client Registrationを使えない環境では、ホストしたClient I
 |----------------------|------------------|
 | **No clientId or clientMetadataUrl set** | サーバに Dynamic Client Registration（DCR）を試みる。DCR が失敗したら、既定のクライアント構成に切り替える。**1.4.178 以降**は、認可サーバが Client ID Metadata Documents に対応し、登録エンドポイントを提供しないとき、Kiro が自分でホストする文書でサインインする |
 | **clientId set (without clientSecret)** | DCR を省き、登録済みのクライアント ID を使う公開 OAuth クライアントとして認証する |
-| **clientId and clientSecret both set (CLI only)** | 公式は CLI のみと書いている。DCR を省き、シークレットをトークンエンドポイントに送る機密クライアントとして認証する。本ページの §2.4 の表に `clientSecret` の項目はない |
+| **clientId and clientSecret both set (CLI only)** | 公式は CLI のみと書いている。DCR を省き、シークレットをトークンエンドポイントに送る機密クライアントとして認証する。同じページの OAuth の注記は、IDE では `clientId` を設定し、シークレットを **Set OAuth Client Secret...** で入力すると書いている（次の行と §2.4 の `oauth.clientSecret` の行） |
+| **clientId set and a secret entered in the IDE** | **Set OAuth Client Secret...** で入力したシークレットで、機密クライアントとして認証する（1.7.2 以降。[§2.9](#29-ide-でクライアントシークレットを入力する172-で追加)・[1.7.2](../02_update/01_changelog.md#v1-7-2)） |
 | **clientMetadataUrl set (without clientId)** | DCR を省き、メタデータ文書の URL をクライアントの識別として示す（認可サーバが対応するとき）。§2.5 を参照 |
 
 **oauth ブロックなしでサインインできる条件**（1.4.178 以降。公式 Client ID Metadata Documents の節）は、次の3つがすべて成り立つことです。
