@@ -2,7 +2,7 @@
 
 **外部のサーバに接続して、ツール・プロンプト・リソースを Kiro に追加する仕組みです。**
 
-- **一次情報**: [MCP](https://kiro.dev/docs/mcp/)（公式ページ更新日: 2026-11-27。§1.3 のインストールリンクと §8 の 6 は、この更新版で確認。ほかの節は 2026-10-02 の版で確認）・[Tool Search](https://kiro.dev/docs/mcp/tool-search/)（公式ページ更新日: 2026-10-15）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15）・[Configuration](https://kiro.dev/docs/mcp/configuration/)（公式ページ更新日: 2026-11-27。§2.4 の `oauth.redirectUri`・`oauth.oauthScopes`・`oauth.mode`・スコープの優先順位・セッション中のトークン期限切れ、§2.7・§2.8 は、この更新版で確認）・[Tools](https://kiro.dev/docs/mcp/usage/)・[Best practices（security）](https://kiro.dev/docs/mcp/security/)
+- **一次情報**: [MCP](https://kiro.dev/docs/mcp/)（公式ページ更新日: 2026-11-27。§1.3 のインストールリンクと §8 の 6 は、この更新版で確認。ほかの節は 2026-10-02 の版で確認）・[Tool Search](https://kiro.dev/docs/mcp/tool-search/)（公式ページ更新日: 2026-10-15）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15）・[Configuration](https://kiro.dev/docs/mcp/configuration/)（公式ページ更新日: 2026-12-09。§2.4 の `oauth.clientSecret`、§2.9 のクライアントシークレット、§2.10 のサーバの宣言ごとのサインイン、§2.7 の IDE で入力したシークレットの行は、この更新版で確認。§2.4 の `oauth.redirectUri`・`oauth.oauthScopes`・`oauth.mode`・スコープの優先順位・セッション中のトークン期限切れ、§2.7 のほかの行・§2.8 は、2026-11-27 の更新版で確認）・[Tools](https://kiro.dev/docs/mcp/usage/)・[Best practices（security）](https://kiro.dev/docs/mcp/security/)
 - **設定ファイル**: [04_reference/01_kiro-directory.md](../04_reference/01_kiro-directory.md#8-mcp-サーバ定義--kirosettingsmcpjson)
 
 > **これは何か**: MCP は Kiro が外部サーバと通信して、専門的なツール・プロンプト・リソースにアクセスするためのプロトコルです。
@@ -51,6 +51,8 @@
 | やめるとき | どの段階でも **Cancel** を選べば、設定は変わらない |
 
 > ⚠ 公式の **Warning** は、**信頼できる提供元の MCP サーバだけをインストールする**よう求めています（公式の Security best practices を参照するよう案内）。
+
+> **1.6.32・1.6.42 のインストールリンクの修正**（changelog の記述）: 1.6.32 で、設定が正しい JSON オブジェクトではないインストールリンクを、Kiro が拒否するようになりました（[1.6.32](../02_update/01_changelog.md#v1-6-32)）。1.6.42 で、確認するには大きすぎる設定を持つインストールリンクも拒否するようになりました（[1.6.42](../02_update/01_changelog.md#v1-6-42)）。公式 MCP ページ（2026-11-27 更新）には、この2点の記述がありません。
 
 ---
 
@@ -126,6 +128,7 @@
 | `env` | Object | 任意 | サーバプロセスの環境変数 |
 | `oauth` | Object | 任意 | 事前登録クライアントが必要なサーバ向けの OAuth 設定 |
 | `oauth.clientId` | String | 任意 | **動的クライアント登録（DCR）に対応しないサービス**向けの、事前登録された OAuth クライアント ID |
+| `oauth.clientSecret` | String | 任意 | シークレットを求めるサーバ向けのクライアントシークレット。`clientId` と組み合わせたときだけ意味を持つ。公式は、CLI では `oauth` オブジェクトに両方を書き、IDE では `clientId` を書いてからシークレットを **Set OAuth Client Secret...** で入力すると書いている。IDE での入力は 1.7.2 で加わった（[§2.9](#29-ide-でクライアントシークレットを入力する172-で追加)・[1.7.2](../02_update/01_changelog.md#v1-7-2)） |
 | `oauth.redirectUri` | String | 任意 | OAuthコールバック用のカスタムloopback redirect URI。hostは`127.0.0.1`または`localhost`、schemeは`http`。完全URL（例: `"http://localhost:7778/oauth/callback"`）・hostとport（`127.0.0.1:7778`）・portのみ（`:7778`）を指定でき、省略時はOSが空きportを割り当てる。pathは、完全URLで指定しないとき `/oauth/callback`。**Kiro が代わりにサインインするとき**のpathは、1.4.215〜1.5.37 では `/kiro-mcp/oauth/callback`、1.5.44 以降は `/oauth/callback`（[§2.7](#27-oauth-ブロックなしのサインイン14178-で追加)） |
 | `oauth.clientMetadataUrl` | String | 任意 | ホストされたClient ID Metadata Documentの**HTTPS URL**。設定すると、Kiroはクライアントを登録する代わりにそのURLをクライアントIDとして認証する |
 | `oauth.oauthScopes` | Array | 任意 | 認可サーバに要求する OAuth スコープ。最上位の `oauthScopes` も設定したときにどちらが使われるかは、下の「スコープの優先順位」を参照 |
@@ -212,7 +215,8 @@ Dynamic Client Registrationを使えない環境では、ホストしたClient I
 |----------------------|------------------|
 | **No clientId or clientMetadataUrl set** | サーバに Dynamic Client Registration（DCR）を試みる。DCR が失敗したら、既定のクライアント構成に切り替える。**1.4.178 以降**は、認可サーバが Client ID Metadata Documents に対応し、登録エンドポイントを提供しないとき、Kiro が自分でホストする文書でサインインする |
 | **clientId set (without clientSecret)** | DCR を省き、登録済みのクライアント ID を使う公開 OAuth クライアントとして認証する |
-| **clientId and clientSecret both set (CLI only)** | 公式は CLI のみと書いている。DCR を省き、シークレットをトークンエンドポイントに送る機密クライアントとして認証する。本ページの §2.4 の表に `clientSecret` の項目はない |
+| **clientId and clientSecret both set (CLI only)** | 公式は CLI のみと書いている。DCR を省き、シークレットをトークンエンドポイントに送る機密クライアントとして認証する。同じページの OAuth の注記は、IDE では `clientId` を設定し、シークレットを **Set OAuth Client Secret...** で入力すると書いている（次の行と §2.4 の `oauth.clientSecret` の行） |
+| **clientId set and a secret entered in the IDE** | **Set OAuth Client Secret...** で入力したシークレットで、機密クライアントとして認証する（1.7.2 以降。[§2.9](#29-ide-でクライアントシークレットを入力する172-で追加)・[1.7.2](../02_update/01_changelog.md#v1-7-2)） |
 | **clientMetadataUrl set (without clientId)** | DCR を省き、メタデータ文書の URL をクライアントの識別として示す（認可サーバが対応するとき）。§2.5 を参照 |
 
 **oauth ブロックなしでサインインできる条件**（1.4.178 以降。公式 Client ID Metadata Documents の節）は、次の3つがすべて成り立つことです。
@@ -303,6 +307,29 @@ Dynamic Client Registrationを使えない環境では、ホストしたClient I
 - 設定しただけでは何も許可されない。アクセスは組織とサーバが決め、Kiro は自分では再確認しない。組織が許可していないサーバは **Not granted by your organization** と表示される。管理者が許可した後は、その行の **Check access again** を選ぶ
 - **Organization sign-in** の行からサインアウトすると、それを使うすべてのサーバが再接続し、もう一度尋ねる
 - 組織の MCP レジストリがサーバを管理しているとき、レジストリの項目がそのサーバの OAuth を決め、`--oauth-mode` と `--oauth-client-id` は拒否される
+
+### 2.9 IDE でクライアントシークレットを入力する（1.7.2 で追加）
+
+**`oauth.clientId` を設定したリモートサーバには、IDE からクライアントシークレットを渡せます。** IDE がシークレットを保存し、Kiro はそれを1つの認可サーバにだけ送ります。Figma のように、機密クライアント（`clientId` と `clientSecret`）にだけトークンを出すサーバで使います（公式 [MCP Configuration](https://kiro.dev/docs/mcp/configuration/#enter-a-client-secret-in-the-ide)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+
+| 順 | 操作（公式） |
+|----|------------|
+| 1 | Kiro パネルの MCP Servers ビューで、サーバを右クリックして **Set OAuth Client Secret...** を選ぶ。シークレットが要るためにサインインがすでに失敗しているときは、サーバの行の **Set OAuth Client Secret...** も選べる |
+| 2 | Kiro が示す認可サーバを読む。知っているサーバのときだけ **Enter Secret** を選ぶ |
+| 3 | パスワードの入力欄にシークレットを入力して Enter を押す。Kiro はそれを保存し、サインインを始める |
+
+シークレットがすでに保存されているときは、**Set OAuth Client Secret...** が **Replace client secret…** と **Remove client secret** を出します。削除すると、そのシークレットでサインインしたサーバはサインアウトします。
+
+### 2.10 サーバの宣言ごとの OAuth のサインイン（1.7.2 以降）
+
+**Kiro IDE 1.7.2 以降と Kiro CLI V3 のセッション（3.10.0 以降）では、サーバの宣言ごとに OAuth のサインインを持ちます。** 宣言は、サーバの名前と、それを宣言している場所の組です。同じ URL を使うほかのサーバは、そのサインインを使ったり、置き換えたり、消したりできません（公式 [MCP Configuration](https://kiro.dev/docs/mcp/configuration/#oauth-authentication)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+
+| サーバを宣言している場所 | 更新の後（公式） |
+|----------------------|----------------|
+| `~/.kiro/settings/mcp.json`、またはホームフォルダーのエージェント | サインインしたまま |
+| ワークスペースの `.kiro/settings/mcp.json`、ワークスペースのエージェント、Power | もう一度サインインを求める。ワークスペースのサーバは、同じ URL のホームのサーバのサインインを使わなくなるため、自分のサインインが要る |
+
+サーバの名前を変えたときも、もう一度サインインを求めます。
 
 ---
 
@@ -530,6 +557,7 @@ project-b/
 | 20 | **1.4.10 で、Power の MCP サーバが接続できなくても、ターンはそのサーバなしで実行され、チャットはエラーカードではなく警告を表示する**ようになりました。サインインが必要なサーバは、従来どおり確認します（[11_powers.md](11_powers.md)） |
 | 21 | **1.4.215 で、レジストリからインストールしたコンテナベースの MCP サーバが Kiro に接続できる**ようになりました（[1.4.215](../02_update/01_changelog.md#v1-4-215)。公式の機能ページに該当の記述は見つからない） |
 | 22 | **1.5.49 で、MCP の JSON の構文エラーが、行と列を示し、ファイルの内容を表示しなくなりました**（[1.5.49](../02_update/01_changelog.md#v1-5-49)。公式の機能ページに該当の記述は見つからない） |
+| 23 | **1.6.32 で、正しくない MCP サーバの URL のエラーが URL を含まなくなりました。** URL に含まれる資格情報が、MCP のログ・通知・Ask Kiro のプロンプトに出ません（[1.6.32](../02_update/01_changelog.md#v1-6-32)。公式の機能ページに該当の記述は見つからない） |
 
 ---
 

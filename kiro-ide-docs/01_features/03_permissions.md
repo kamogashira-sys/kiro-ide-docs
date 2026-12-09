@@ -2,7 +2,7 @@
 
 **エージェントに何を許すかを、1つのルールで全ツールに効かせる仕組みです。1.0 の中核機能です。**
 
-- **一次情報**: [Permissions](https://kiro.dev/docs/permissions/)（公式ページ更新日: 2026-11-13。§11 の Approve for me は、この更新版で確認。§6 の Kiro スコープと信頼していないワークスペースの記述は、2026-10-20 の版で確認）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-29。§10.2 のステータスバー表記は、この更新版で確認）
+- **一次情報**: [Permissions](https://kiro.dev/docs/permissions/)（公式ページ更新日: 2026-12-09。§5.2 のシェルコマンドの解析と §11 の Approve for me は、この更新版で確認。§6 の Kiro スコープと信頼していないワークスペースの記述は、2026-10-20 の版で確認）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-12-09。§10.5 の stdio MCP サーバのラップと、冒頭の組織が管理するファイルモードの適用範囲は、この更新版で確認。§10.2 のステータスバー表記は、2026-10-29 の更新版で確認）
 - **辞書的な一覧**: [04_reference/03_permissions.md](../04_reference/03_permissions.md)（capability 15種・書式・既定の挙動）
 - **導入バージョン**: **1.0**（2026-06-25）
 
@@ -155,6 +155,8 @@ rules:
 シェルコマンドは**パターン照合の前に解析**され、`;`・`&&`・`||`・`|` で分割されて**サブコマンドごとに評価**されます。
 
 これにより `npm test *` のルールが `npm test ; curl attacker.com` にうっかり一致することを防ぎます。
+
+**1.7.2 以降**は、`export` や代入のように**変数を設定する文もサブコマンド**として評価されます。これを許可する既定のルールはないため、`export A=1; ls` のような行は承認を求めます（公式 [Permissions](https://kiro.dev/docs/permissions/#shell-command-parsing)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。対象の文と、解析できないコマンドの扱いは [04_reference/03_permissions.md の §6](../04_reference/03_permissions.md#6-シェルコマンド固有の挙動重要) にまとめています。
 
 > **「信頼するコマンド」（Trusted Commands）とは別の仕組みです。** 設定の **Kiro Agent: Trusted Commands** は
 > **単純な前方一致で構造を解析しません**。そちらは分割しないため、`npm *` を信頼すると連結コマンドも通ります。
@@ -347,7 +349,7 @@ rules:
 }
 ```
 
-リモートの HTTP／SSE MCP サーバは影響を受けません。`mcpSandboxing` を変更するとローカルの MCP サーバが再起動し、約1分かかることがあります。あるサーバでラップに失敗した場合も、コマンドのサンドボックスは有効なままで、Kiro はそのサーバが対象外であることを報告します。プロジェクトは、グローバルで有効な MCP のラップを無効にできません。MCP 全般は [08_mcp.md](08_mcp.md) を参照してください。
+リモートの HTTP／SSE MCP サーバは影響を受けません。ラップしたローカルの stdio MCP サーバは、Kiro の保護されたパスに書き込めません。**1.7.2 以降**は、macOS と Linux で `fsMode` を `block` にしているとき、`/home/*/project/secret.txt` のように、パスのシンボリックリンクの所にワイルドカードがある読み取りの `deny` ルールが覆うファイルを、サンドボックスの stdio MCP サーバは、シンボリックリンクのパスをたどって読めません。このようなルールは、サーバの開始フォルダーを読み取り専用で開く代わりに隠したままにするため、そのフォルダーからコードを読み込むサーバは起動しません（公式 [Local command sandbox](https://kiro.dev/docs/sandbox/#wrap-stdio-mcp-servers)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。ワイルドカードのない読み取りの `deny` ルールでのシンボリックリンクの扱いを、公式は Kiro CLI 3.9.0 以降の Linux についてだけ書いており、Kiro IDE での動作は未確認です。組織が Enterprise Management の `sandbox.fs_mode`（`allow`・`block`）でファイルモードを設定する場合、その設定は Kiro IDE 1.6.2 以降に適用され、開発者は変更できません（公式 [Local command sandbox](https://kiro.dev/docs/sandbox/) の冒頭・[Enterprise Management enforcement and limits](https://kiro.dev/docs/enterprise/enterprise-management/reference/#sandbox)）。公式の Keys の節は、`sandbox.json` の `fsMode`（`allow`・`block`、既定 `allow`）を Kiro CLI 3.7 以降のローカル V3 セッションの説明として書いており、開発者が `sandbox.json` の `fsMode` を Kiro IDE で設定できるかは、公式に記述がなく未確認です。`mcpSandboxing` を変更するとローカルの MCP サーバが再起動し、約1分かかることがあります。あるサーバでラップに失敗した場合も、コマンドのサンドボックスは有効なままで、Kiro はそのサーバが対象外であることを報告します。組織がサンドボックスを必須にしていて、それに対応するクライアントのときは、ラップされていないローカルの stdio サーバは、代わりに拒否されます。プロジェクトは、グローバルで有効な MCP のラップを無効にできません。プロジェクトをまたいで使うときはグローバルに、1つのリポジトリだけで要るときはそのプロジェクトのファイルに設定します。MCP 全般は [08_mcp.md](08_mcp.md) を参照してください。
 
 ### 10.6 うまくいかないとき（IDE に関係するもの）
 
@@ -396,7 +398,7 @@ Approve for me を使えるチャットでは、チャット入力欄の Autopil
 - 設定を確認するには、同じコマンドをもう一度実行します。新しいチャットで Approve for me がオンのときは **Turn off (currently on)** が表示されます。
 - オフにするには、1.4.178 以降は **Kiro: Approve For Me (User)...** または **Kiro: Approve For Me (Workspace)...** を実行し、**Turn off (currently on)**（開いているフォルダーの設定が異なるときは **Turn off for all folders (currently mixed)**）を選びます。**What's new** のスイッチをオフにしてもかまいません。1.4.154 では **Kiro: Disable Approve For Me (User)** または **Kiro: Disable Approve For Me (Workspace)** を実行します。クラウドセッションに接続したウィンドウには、これらのコマンドは表示されません。
 - この選択が及ぶ新しいチャットは、Approve for me で始まります。すでにモードを選んだチャットは、その選択のままです。
-- **信頼していないワークスペース**は、Approve for me がオフの Supervised で始まります。
+- **信頼していないワークスペース**は、Approve for me がオフの Supervised で始まります。1.6.42 以降は、信頼していないワークスペースで復元したセッションも、保存した Approve for me の設定を適用しません（[1.6.42](../02_update/01_changelog.md#v1-6-42) の changelog の記述）。
 - 組織が Approve for me を管理しているときは、**What's new** のスイッチにその旨が表示され、変更できません。組織が Approve for me を必須にしているときは、コマンドが「常にオン」と表示し、変更を提供しません。
 
 ### 11.3 ルールとの関係と注意点

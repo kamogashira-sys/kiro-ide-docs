@@ -74,6 +74,8 @@ Cloud Session を作成すると、Kiro は分離されたサンドボックス�
 
 **VPC の接続の詳細（1.4.236 以降）**: Cloud Session のサンドボックスが VPC 接続で動いているとき、コンポーザーの横に、地球儀のアイコンの **VPC configuration** ボタンが表示されます。カーソルを合わせると、接続の名前・VPC ID・リージョン・接続 ID が見えます。この情報は読み取り専用です。管理者は Cloud Session を VPC に接続し、プロファイル全体の既定を Controls で設定できます（公式 Cloud sessions ページ・[1.4.236](../02_update/01_changelog.md#v1-4-236)）。
 
+> **1.6.42・1.7.2 の修正**（changelog の記述）: 1.6.42 で、cloud session と cloud configuration は、HTTPS の Kiro のアドレスにだけ接続するようになりました（[1.6.42](../02_update/01_changelog.md#v1-6-42)）。1.7.2 で、VPC に接続した cloud session のターミナルが、シェルのプロファイルが遅いときや終了したときも、プライベートなホストに届き続けるようになりました（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。公式 Cloud sessions ページ（2026-11-20 更新）には、この2点の記述がありません。
+
 ### 4.2 Cloud Session の管理
 
 セッションのコンテキストメニューから:

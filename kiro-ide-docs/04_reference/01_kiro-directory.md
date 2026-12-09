@@ -2,7 +2,7 @@
 
 **Kiro の設定ファイルがどこに置かれ、どんな形式なのかをまとめた辞書です。**
 
-- **一次情報**: [Specs](https://kiro.dev/docs/specs/)（公式ページ更新日: 2026-10-15）・[Hooks](https://kiro.dev/docs/hooks/)・[Steering](https://kiro.dev/docs/steering/)・[Custom agents](https://kiro.dev/docs/custom-agents/)・[MCP Configuration](https://kiro.dev/docs/mcp/configuration/)・[Permissions](https://kiro.dev/docs/permissions/)・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第12節）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Agent Skills](https://kiro.dev/docs/skills/)（公式ページ更新日: 2026-11-30。第7節のスキルのインポートは、この更新版で確認）・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)
+- **一次情報**: [Specs](https://kiro.dev/docs/specs/)（公式ページ更新日: 2026-10-15）・[Hooks](https://kiro.dev/docs/hooks/)・[Steering](https://kiro.dev/docs/steering/)・[Custom agents](https://kiro.dev/docs/custom-agents/)・[MCP Configuration](https://kiro.dev/docs/mcp/configuration/)・[Permissions](https://kiro.dev/docs/permissions/)・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第12節）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Agent Skills](https://kiro.dev/docs/skills/)（公式ページ更新日: 2026-12-09。第7節のスキルの使い方・MCP サーバのスキル・インポートは、この更新版で確認）・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)
 
 > **このページの方針**: 引くときにリンクを往復しなくて済むよう、**IDE 版で完結**して書いています。
 > 各項目には Kiro CLI 版の対応ページも併記します。
@@ -303,6 +303,17 @@ skills/<スキル名>/
 - URL は、スキルのフォルダー、または `SKILL.md` を直接指せます。**URL はリポジトリのルートではなくサブディレクトリを指す必要があります**
 - ブランチを書かない URL は、`main` ブランチから読み込みます。既定のブランチが別の名前のリポジトリでは、GitHub または GitLab でそのブランチのスキルのフォルダーを開き、ブラウザーの URL をコピーして、URL にブランチ名を含めます
 - セルフホストの GitLab から取り込むときは、先にそのホストを `kiroAgent.powers.trustedGitLabHosts` の設定に追加します
+
+**スキルが有効になる2つの方法**（公式 [Agent Skills](https://kiro.dev/docs/skills/#using-skills)）:
+
+| 方法（公式の表記） | 内容 |
+|------------------|------|
+| **Automatically** | リクエストがスキルの説明に一致すると、Kiro が関係するスキルを読み込む |
+| **As slash commands** | チャットの入力欄で `/` に続けてスキル名を打ち、直接呼び出す。スラッシュコマンドを選ぶと、スキルの指示の全文が読み込まれる |
+
+スキル名の後に文字を足すと（例: `/explain-file src/api/client.ts`）、追加のコンテキストとしてエージェントに渡されます。スキルの本文への `$ARGUMENTS` と `${N}` のプレースホルダの置き換えは、いまは CLI だけです。スキルは、Kiro パネルの **Agent Steering & Skills** で確認・管理します。
+
+**MCP サーバが提供するスキル（1.7.2 以降）**: MCP サーバが提供するスキルも **Agent Steering & Skills** に表示されます。各スキルには、サーバの名前、または Power がそのサーバを届けているときは Power の名前に続けて **(Power)** が表示されます。スキルにカーソルを合わせると、どのサーバが提供しているかが見えます。MCP のスキルにはローカルのファイルがないため、選ぶとファイルを開く代わりにサーバの名前を示すメッセージが出て、**Delete Skill** も表示されません（公式 [Agent Skills](https://kiro.dev/docs/skills/#using-skills)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Code OSS 由来の画面と、Kiro が加えたエディタ側の機能をまとめます。**
 
-- **一次情報**: [Kiro Interface](https://kiro.dev/docs/ide/editor/interface/)（公式ページ更新日: 2026-09-30）・[Codebase indexing（単独ページは廃止。IDE概要ページの Editor 項目内で言及）](https://kiro.dev/docs/ide/)・[Source Control](https://kiro.dev/docs/ide/editor/source-control/)（公式ページ更新日: 2026-10-29。コミットメッセージ生成の読む変更の節は 1.4.51 に関わる箇所のみ再照合）・[Markdown Review](https://kiro.dev/docs/ide/editor/markdown-review/)（公式ページ更新日: 2026-10-29。§9.2 のコメントの流れとキーボード操作は、この更新版で確認）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)・[Remote development](https://kiro.dev/docs/ide/remote-development/)・[Connect with Remote SSH](https://kiro.dev/docs/ide/remote-development/ssh/)（公式ページ更新日: 2026-11-27）・[Develop in Dev Containers](https://kiro.dev/docs/ide/remote-development/dev-containers/)（公式ページ更新日: 2026-11-20）・[Open Cloud Sessions in the IDE](https://kiro.dev/docs/ide/remote-development/cloud-sessions/)（公式ページ更新日: 2026-11-20）（§6.1・§10 のリモート開発は、この3ページで確認）
+- **一次情報**: [Kiro Interface](https://kiro.dev/docs/ide/editor/interface/)（公式ページ更新日: 2026-09-30）・[Codebase indexing（単独ページは廃止。IDE概要ページの Editor 項目内で言及）](https://kiro.dev/docs/ide/)・[Source Control](https://kiro.dev/docs/ide/editor/source-control/)（公式ページ更新日: 2026-10-29。コミットメッセージ生成の読む変更の節は 1.4.51 に関わる箇所のみ再照合）・[Markdown Review](https://kiro.dev/docs/ide/editor/markdown-review/)（公式ページ更新日: 2026-10-29。§9.2 のコメントの流れとキーボード操作は、この更新版で確認）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)・[Remote development](https://kiro.dev/docs/ide/remote-development/)・[Connect with Remote SSH](https://kiro.dev/docs/ide/remote-development/ssh/)（公式ページ更新日: 2026-12-09。§10.1 は、この更新版で確認）・[Develop in Dev Containers](https://kiro.dev/docs/ide/remote-development/dev-containers/)（公式ページ更新日: 2026-12-09。§10.2 は、この更新版で確認）・[Open Cloud Sessions in the IDE](https://kiro.dev/docs/ide/remote-development/cloud-sessions/)（公式ページ更新日: 2026-11-20）（§6.1・§10 のリモート開発は、この3ページで確認）
 
 > **前提**: Kiro IDE は **VS Code の基盤（Code OSS）のフォーク**です。エディタの基本操作は VS Code と同じで、
 > **AI 機能が全体に統合されている**点が違います。VS Code からの移行は
@@ -576,10 +576,25 @@ Kiro を使う前に、いつもの SSH クライアントでつなげること�
 Kiro は、対応するリモートのコンポーネントをホストに入れます。そのホストに Kiro CLI や Node.js を入れる必要はありません。
 
 - **確かめる**: 統合ターミナルで `hostname` と `pwd` を実行し、ホスト名とパスがリモートのコンピューターのものであることを見る。テストのファイルを作って保存し、Kiro に読ませて、エディタ・ターミナル・エージェントが同じリモートのワークスペースを使っていることを確かめる
-- **SSH と Kiro のサインインは別**: SSH の認証はホストへのアクセスを与え、Kiro のサインインは、そのホストからエージェントが Kiro のサービスを使えるようにする。Remote SSH は、鍵・証明書・SSH エージェント・パスワード・キーボードインタラクティブ認証に対応する。秘密情報は、それを求めるプロンプトにだけ入力する
+- **SSH と Kiro のサインインは別**: SSH の認証はホストへのアクセスを与え、Kiro のサインインは、そのホストからエージェントが Kiro のサービスを使えるようにする。Remote SSH は、鍵・証明書・SSH エージェント・パスワード・キーボードインタラクティブ認証に対応する。秘密情報は、それを求めるプロンプトにだけ入力する。Kiro は SSH のホストキーを検証する。ホストキーが思いがけず変わったら止め、つなぎ直す前に、新しいフィンガープリントをホストの持ち主に確かめる
 - **ジャンプホストとプロキシ**: `ProxyJump` のチェーンは最大 8 ホップ、最初のホップの `ProxyCommand` に対応する。`ProxyJump` のあとの `ProxyCommand`・証明書を混ぜた `ProxyJump` のチェーン・`Match exec`・`ProxyUseFdpass` には対応しない。信頼したローカルの SSH 設定は、自分のコンピューターで `ProxyCommand` を実行することがあるので、つなぐ前にそのコマンドを確認する
 - **切断と戻り**: **Kiro: Close Remote Connection** でエディタを切断する。もう一度つなぐには **Kiro: Connect to Host…**、または **File > Open Recent** のリモートのフォルダーを使う。プロジェクトのファイルはホストに残る。リモートの Kiro ウィンドウには、独自のサインインとチャット履歴があり、ローカルの Kiro ウィンドウのチャットは表示されない。保存したリモートのチャットと承認済みのエージェントの作業は、ホストとリモートのエージェントが動き続ける間は残りうる。ホストのシャットダウンやリモートのエージェントが使えなくなると、その作業が中断されることがある
-- **うまくいかないとき**: ホストが見えないときは **Kiro: Add New SSH Host…** を選んで一覧を更新する。インストールに失敗したときは、ホストの前提と空き容量を確かめる。プロキシがインストールを妨げるときは、`kiroRemote.httpProxy` または `kiroRemote.httpsProxy` を設定してリモート環境を再起動する。Kiro がサポート外の SSH 設定を報告したら、そのホストに対応した設定を使う。TLS の検査が Kiro のサービスへの接続をリセットするときは、公式の TLS inspection compatibility に従う
+- **リモートのエージェントが切れたとき（1.7.2 以降）**: 編集を続けられることと、ホストでのエージェントの作業がまだ動いているかもしれないことを示す警告が出る。その作業を確かめるには、警告の **Reconnect** を選ぶか、コマンドパレットで **Kiro: Reconnect Remote Agent** を実行する（公式 [Connect with Remote SSH](https://kiro.dev/docs/ide/remote-development/ssh/#disconnect-and-return)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）
+
+**うまくいかないとき**: 1.7.2 以降、接続に失敗すると、通知がその原因を示します。原因の例は、接続を拒否した・届かなかったホスト、タイムアウト、2.28 より古い glibc、足りない必須のコマンド、足りない空き容量です。通知には次の操作があります（公式 [Troubleshoot Remote SSH](https://kiro.dev/docs/ide/remote-development/ssh/#troubleshoot-remote-ssh)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+
+| 操作（公式） | 内容 |
+|------------|------|
+| **Reconnect Window** | ウィンドウを再読み込みして、もう一度つなぐ |
+| **Show Details** | **Kiro Remote** の出力を開く |
+| **Copy Diagnostics** | 失敗の要約をクリップボードにコピーする |
+| **Open SSH Configuration** | SSH の認証に失敗したときに出る。SSH の設定ファイルを開く |
+| **Verify or Repair** | SSH ではつながったが、Kiro がリモートのサーバを用意または起動できなかったときに出る。ホストに入っているファイルを検証済みの写しと比べて直す。ホストから Kiro のダウンロードサービスに届く必要がある。作業中のエージェントを止めず、資格情報とセッションの履歴を変えない |
+
+- Kiro にサインインしている間にリモートの拡張機能の接続が閉じると、Kiro はサインインのページを隠し、サインインが中断されたことを通知する。**Reconnect Window** を選んで、もう一度サインインする
+- ホストが見えないときは **Kiro: Add New SSH Host…** を選んで一覧を更新する。インストールに失敗したときは、ホストの前提と空き容量を確かめる。プロキシがインストールを妨げるときは、`kiroRemote.httpProxy` または `kiroRemote.httpsProxy` を設定してリモート環境を再起動する。Kiro がサポート外の SSH 設定を報告したら、そのホストに対応した設定を使う。TLS の検査が Kiro のサービスへの接続をリセットするときは、公式の TLS inspection compatibility に従う
+
+> 1.7.2 では、Remote SSH のウィンドウと SSH ホストの dev container で、メモリの同期（[02_chat.md の §16.5](02_chat.md#165-メモリを端末間で同期する162-で追加)）・クラウドのステアリング・クラウドのスキルが動くようになりました（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
 
 ### 10.2 Dev Containers でコンテナの環境を使う
 
@@ -601,13 +616,16 @@ Kiro は、対応するリモートのコンポーネントをホストに入れ
 | 4 | ワークスペースの信頼を承認する。Kiro が `initializeCommand` を示したら、承認の前に確認する（自分のコンピューターか SSH ホストの、コンテナの外で動くため） |
 | 5 | Kiro がコンテナを構築または起動するのを待つ。進み具合は **Dev Containers: Show Container Log** で見る |
 
+**Kiro パネルから開く（1.7.2 以降）**: Kiro パネルの **Remote Environments** の節を開きます。開いているフォルダーに Dev Container の設定があると、この節に **Dev Containers** のグループが現れ、設定ごとに1行が並びます。各行は `.devcontainer/<name>` のフォルダー名かプロジェクトのフォルダー名で呼ばれ、設定ファイルのパスを示します。使いたい行にカーソルを合わせ、**Open in Current Window** か **Open in New Window** を選びます。Kiro は、**Dev Containers: Reopen in Container** と同じ信頼の承認を求め、同じ Docker の確認をします。設定を加えたり消したりすると、グループが更新されます（公式 [Develop in Dev Containers](https://kiro.dev/docs/ide/remote-development/dev-containers/#open-a-local-project-in-a-container)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。1.7.2 の changelog は、これでコマンドパレットで正しい設定を探す必要がなくなったと説明しています。
+
 - **SSH ホストのコンテナ**: Remote SSH でホストにつなぎ、ホストのプロジェクトのフォルダーを開き、Docker が動くことを確かめて、**Dev Containers: Reopen in Container** を選ぶ。コンテナは SSH ホストで構築・起動される。ローカルのフォルダーに戻らずにコンテナを出るには、**Dev Containers: Reopen Folder on the Remote Machine** を選ぶ
 - **`initializeCommand`**: フォルダーがすでに信頼されているときも、`initializeCommand` が自分のコンピューターか SSH ホストで動く前に、Kiro が尋ねる。初めてフォルダーを信頼するときは、ワークスペースの信頼のプロンプトがそのコマンドを示す。コマンドが変わると、Kiro はもう一度尋ねる
 - **確かめる**: 統合ターミナルで `uname -s`・`uname -m`・`pwd` を実行し、期待したコンテナとプロジェクトのパスで動いていることを確かめる。テストのファイルを作って保存し、Kiro に読ませる
 - **ポートの転送**: Kiro は、宣言されたコンテナのポートと検出したポートを、既定で `127.0.0.1` に転送する。ローカルのアドレスは **Ports** パネルから開く。⚠ `remote.localPortHost` を変えると、転送したサービスがほかのマシンから届くようになることがある。サービスとネットワークの方針が許すときだけ変える
 - **開き直しと再構築**: 現在のコンテナの環境に戻るには **Dev Containers: Reopen in Container**。イメージや設定を変えたあとは **Dev Containers: Rebuild Container**。再構築は、コンテナの中で動いている Kiro のエージェントの作業を止め、コンテナの書き込み可能なレイヤー（そこに保存されたセッション履歴を含む）を置き換える。マウントしたプロジェクトのファイルは残る。再構築の前に、作業を保存かコミットする。残したいデータは、書き込み可能なレイヤーの外に置く
 - Dev Container のウィンドウには、独自の Kiro サインインとチャット履歴があり、ローカルや SSH のウィンドウのチャットは表示されない
-- **うまくいかないとき**: 設定が見つからないときは、`.devcontainer/devcontainer.json` か `.devcontainer.json` のあるプロジェクトを開く。コンテナが起動しないときは、エンジン・イメージのアーキテクチャ・glibc・ホームディレクトリ・`tar` を確かめる。SSH ホストのプロジェクトでは、リモートの Docker・`/bin/sh`・Remote SSH を確かめる。セットアップに失敗したときは **Dev Containers: Show Container Log** を見る
+- **うまくいかないとき**: 設定が見つからないときは、`.devcontainer/devcontainer.json` か `.devcontainer.json` のあるプロジェクトを開く。コンテナが起動しないときは、エンジン・イメージのアーキテクチャ・glibc・ホームディレクトリ・`tar` を確かめる。SSH ホストのプロジェクトでは、リモートの Docker・`/bin/sh`・Remote SSH を確かめる。セットアップに失敗したときは **Dev Containers: Show Container Log** を見る。TLS の検査が Kiro のサービスへの接続をリセットするときは、公式の TLS inspection compatibility に従う
+- **SSH ホストの dev container の権限メニュー（1.7.2）**: Remote SSH のホストの dev container で、権限のメニューに **Approve for me** が出るようになった（[1.7.2](../02_update/01_changelog.md#v1-7-2)。Approve for me は [03_permissions.md の §11](03_permissions.md#11-approve-for-me14154-で追加)）
 
 > 1.5.11 の changelog は、**Reopen in Container** が、リポジトリの Dev Container を Docker で構築して、プロジェクトをその中で開くと説明しています（[1.5.11](../02_update/01_changelog.md#v1-5-11)）。
 

@@ -2,7 +2,7 @@
 
 **チャットで `#` から呼び出せる参照元の一覧です。**
 
-- **一次情報**: [Chat（Context management）](https://kiro.dev/docs/ide/chat/#context-providers)（公式ページ更新日: 2026-06-25）
+- **一次情報**: [Chat（Context management）](https://kiro.dev/docs/ide/chat/#context-providers)（公式ページ更新日: 2026-12-09。一覧の14種と使用例は、この更新版で確認）
 - **収録件数**: **14種**
 
 > **これは何か**: Kiro はエディタで開いているファイルとその依存関係・構造を自動的に解析しますが、
