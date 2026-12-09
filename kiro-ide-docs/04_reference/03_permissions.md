@@ -2,7 +2,7 @@
 
 **エージェントに何を許すかを決める仕組みの辞書です。**
 
-- **一次情報**: [Permissions](https://kiro.dev/docs/permissions/)（公式ページ更新日: 2026-11-13。§1.1 の `evaluate` は、この更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。`sandbox_network` の項目）
+- **一次情報**: [Permissions](https://kiro.dev/docs/permissions/)（公式ページ更新日: 2026-12-09。§6 のシェルコマンドの解析と §8.2 の変数を設定するコマンドの提案は、この更新版で確認。§1.1 の `evaluate` は 2026-11-13 の更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。`sandbox_network` の項目）
 - **収録件数**: capability **15種**
 - **導入バージョン**: **1.0**（0.x から更新する場合は [02_update/03_migration-to-1.0.md](../02_update/03_migration-to-1.0.md) を参照）
 
@@ -210,7 +210,20 @@ rules:
 
 これにより、`npm test *` のルールが `npm test ; curl attacker.com` にうっかり一致することを防ぎます。
 
-パーサーは、まとめて書いた短いオプションの中のフラグも評価します。たとえば `grep -iP` のようなコマンドは、フラグの1つが承認を必要とするなら、確認が出ます。**別のプログラムを起動できるオプションは、読み取り専用として扱われません**。`tar --use-compress-program` と `tar --to-command` は、基本の `tar` コマンドを信頼していても承認が必要です（公式 [Permissions](https://kiro.dev/docs/permissions/)・公式ページ更新日: 2026-10-20）。
+パーサーは、まとめて書いた短いオプションの中のフラグも評価します。たとえば `grep -iP` のようなコマンドは、フラグの1つが承認を必要とするなら、確認が出ます。**別のプログラムを起動できるオプションは、読み取り専用として扱われません**。`tar --use-compress-program` と `tar --to-command` は、基本の `tar` コマンドを信頼していても承認が必要です（公式 [Permissions](https://kiro.dev/docs/permissions/#shell-command-parsing)・公式ページ更新日: 2026-12-09）。
+
+**変数を設定する文もサブコマンドです（Kiro IDE 1.7.2 以降・Kiro CLI 3.10.0 以降）。** 行のどこにあっても同じです（公式 [Permissions](https://kiro.dev/docs/permissions/#shell-command-parsing)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+
+| シェル | 対象（公式） |
+|-------|------------|
+| bash | `export`・`declare`・`typeset`・`readonly`・`local`、`A=1` のような単独の代入、`for` と `select` のループの見出し |
+| PowerShell | `$env:X = "1"` や `$x = 1` のような代入、`foreach` のループの見出し |
+
+これらの文を許可する既定のルールはないため、`export A=1; ls` のような行は承認を求めます。`FOO=1 cmd` のように、コマンドの前に付けた代入は、そのコマンドの一部のままで、これまでどおり照合されます。
+
+**解析できないコマンドはブロックされます（1.4.51 以降）。** Kiro は、権限ルールと照合できるほど解析できない bash または PowerShell のコマンドをブロックし、確かめていないコマンドの承認をあなたに求める代わりに、エージェントに書き直させます。`cmd.exe` のコマンドは、これまでどおり承認を求めます。すべてのシェルコマンドについて尋ねるルールは、シェルの `deny` ルールが当てはまらないとき、いつもの確認を表示します。条件のない `allow` か `deny` のルールは、解析せずに決めます。正しいコマンドが何度か書き直してもブロックされるときは、エージェントが、コマンドを確かめられなかったと伝えます（公式 [Permissions](https://kiro.dev/docs/permissions/#shell-command-parsing)・[1.4.51](../02_update/01_changelog.md#v1-4-51)）。
+
+**1.7.2 以降**は、引用符を bash の書き方（`\"`）でエスケープした PowerShell のコマンドも、`allow` ルールに一致していても拒否し、内側の引用符を `""` と書くか、展開する変数のない外側の文字列を単一引用符で囲むよう、エージェントに書き直させます（公式 [Permissions](https://kiro.dev/docs/permissions/#shell-command-parsing)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
 
 > **「信頼するコマンド」（Trusted Commands）とは別の仕組みです。**
 > 設定の **Kiro Agent: Trusted Commands** は**単純な前方一致で、構造を解析しません**。
@@ -269,6 +282,10 @@ rules:
 
 > **ワークスペースを信頼する IDE の操作手順**は、公式 Permissions ページに記載がありません（**未確認**）。
 
+> **1.6.32 の修正**（changelog の記述）: ワークスペースの設定が、信頼の確認に答える前に Workspace Trust の保護をオフにできなくなりました。また、Workspace Trust の設定が不正な値のときも、Workspace Trust はオンのままになります（[1.6.32](../02_update/01_changelog.md#v1-6-32)）。公式 Permissions ページの Workspace trust の節には、この2点の記述がありません。
+>
+> **1.7.2 の修正**（changelog の記述）: ワークスペースを信頼するまで、同梱の JavaScript デバッガーの auto attach は、そのワークスペースのターミナルのオプションを無視します（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+
 ---
 
 ## 8. IDE 上での承認フロー
@@ -284,7 +301,7 @@ rules:
 
 > **1.0.337での改善**: 保存済みルールが機能するとKiroが検証できないコマンドでは、**Always allow** と **Always deny** を表示せず、理由をプロンプトに示します。
 
-連結したコマンド（例: `cd /path && cargo build`）は、チェーン内のサブコマンドが**それぞれ別に**承認を求められます（公式 [Permissions](https://kiro.dev/docs/permissions/)・公式ページ更新日: 2026-10-20）。
+連結したコマンド（例: `cd /path && cargo build`）は、チェーン内のサブコマンドが**それぞれ別に**承認を求められます（公式 [Permissions](https://kiro.dev/docs/permissions/#interactive-approval-flow)・公式ページ更新日: 2026-12-09）。
 
 ### 8.1 判断を保存する
 
@@ -310,6 +327,13 @@ rules:
 | `.env.local` | `.env*` または `**/.env*` |
 
 提案をそのまま使うか、**より制限的**（特定のサブコマンドだけ）にも**より緩く**（広い操作をまとめて）にも編集できます。
+
+**変数を設定するコマンドは、`*` のパターンを提案しません。** 次のコマンドでは、パターンの選択肢がそのコマンドそのものだけになります。これらに `*` のパターンを付けると、後のコマンドの動きを変えるコマンドまで承認しうるためです（公式 [Permissions](https://kiro.dev/docs/permissions/#interactive-approval-flow)）。1.7.2 の changelog は、`export` の行と PowerShell の代入について、**Always allow** がそのコマンドだけを提案するようになったと書いています（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+
+- `export`・`declare`・`typeset`・`readonly`・`local`・`env` で始まるコマンド
+- `$env:X = 1` のような PowerShell の代入、および PowerShell の `for` と `foreach` のループ（単なる変数名に対する `foreach` を除く）
+- `PATH` のように、どのコマンドが動くかを変える変数に対する `for` と `select` のループ
+- 値に引用符・`$` の展開・ほかのシェルの構文を含む `VAR=value` の代入で始まるコマンド
 
 ---
 

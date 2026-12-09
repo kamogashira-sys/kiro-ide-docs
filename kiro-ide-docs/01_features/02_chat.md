@@ -2,9 +2,9 @@
 
 **自然言語で Kiro に指示する、すべての入口になる機能です。**
 
-- **一次情報**: [Chat](https://kiro.dev/docs/ide/chat/)（公式ページ更新日: 2026-11-17。§9.2 の複数チャットの同時実行は、この更新版で確認。ほかの節は 2026-09-30 の版で確認）・[Setup & First Run（セッションの始め方。旧 Vibe vs Spec sessions ページはここに統合され、二択ピッカー自体も廃止）](https://kiro.dev/docs/ide/setup/)（更新日: 2026-09-30）・[Subagents](https://kiro.dev/docs/custom-agents/subagents/)・[Summarization](https://kiro.dev/docs/compaction/)・[Checkpoints](https://kiro.dev/docs/checkpoints/)（公式ページ更新日: 2026-11-17。§8.3 の Fork conversation は、この更新版で確認）・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-11-18。§11.1・§11.4 のチャットを移す操作は、この更新版で確認。ほかの節は 2026-10-13 の版で確認）・[Slash commands](https://kiro.dev/docs/ide/chat/slash-commands/)（公式ページ更新日: 2026-10-13）
+- **一次情報**: [Chat](https://kiro.dev/docs/ide/chat/)（公式ページ更新日: 2026-12-09。§9 のセッションタブの並べ替えと名前の変更、§9.2 の複数チャットの同時実行は、この更新版で確認。ほかの節は 2026-09-30 の版で確認）・[Setup & First Run（セッションの始め方。旧 Vibe vs Spec sessions ページはここに統合され、二択ピッカー自体も廃止）](https://kiro.dev/docs/ide/setup/)（更新日: 2026-09-30）・[Subagents](https://kiro.dev/docs/custom-agents/subagents/)・[Summarization](https://kiro.dev/docs/compaction/)・[Checkpoints](https://kiro.dev/docs/checkpoints/)（公式ページ更新日: 2026-11-17。§8.3 の Fork conversation は、この更新版で確認）・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-11-18。§11.1・§11.4 のチャットを移す操作は、この更新版で確認。ほかの節は 2026-10-13 の版で確認）・[Slash commands](https://kiro.dev/docs/ide/chat/slash-commands/)（公式ページ更新日: 2026-10-13）
 - **1.1 以降の追加分の一次情報**: [Agent Artifacts](https://kiro.dev/docs/ide/chat/artifacts/)（公式ページ更新日: 2026-09-30）・[Workflows](https://kiro.dev/docs/workflows/)（公式ページ更新日: 2026-10-24）・[Run and manage workflows](https://kiro.dev/docs/workflows/manage/)（公式ページ更新日: 2026-11-17。§13.4 の通知行と §13.9 は、この更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Author workflows](https://kiro.dev/docs/workflows/authoring/)（公式ページ更新日: 2026-10-21）・[Terminal integration](https://kiro.dev/docs/ide/chat/terminal/)（公式ページ更新日: 2026-09-24）
-- **1.4 で追加された Memory の一次情報**: [Memory](https://kiro.dev/docs/memory/)（公式ページ更新日: 2026-11-18。§16.1 のレベルの名前と設定の場所、§16.2 の自動更新は、この更新版で確認。§16.2 の並べ替えと絞り込み、§16.4 のサブエージェントからの参照は、2026-11-17 の更新版で確認。§16.2 のバッジの説明は、2026-10-29 の更新版で確認）。モデルのフォールバック通知は [Models](https://kiro.dev/docs/models/)（公式ページ更新日: 2026-10-24）の該当節
+- **1.4 で追加された Memory の一次情報**: [Memory](https://kiro.dev/docs/memory/)（公式ページ更新日: 2026-12-09。§16 の冒頭の表・§16.1〜§16.4、§16.5 の同期、§16.6 の取り込みと書き出しは、この更新版で確認）。モデルのフォールバック通知は [Models](https://kiro.dev/docs/models/)（公式ページ更新日: 2026-10-24）の該当節
 
 > **これは何か**: コードについて質問する・複雑なロジックの説明を求める・新機能を生成する・厄介な問題をデバッグする・
 > 繰り返し作業を自動化する — これらを**プロジェクトの文脈を保ったまま**自然言語で行えます。
@@ -125,6 +125,8 @@ Kiro は**エディタで開いているファイル**（依存関係と構造�
 ```
 
 **全14種の一覧と書き方の注意**は [04_reference/04_context-providers.md](../04_reference/04_context-providers.md) にまとめています。
+
+> 1.6.32 で、インストールやビルドを実行したときに、Kiro が既定で無視するフォルダー（`node_modules` など）に作られたファイルが、`#File` と `#Folder` の一覧に出なくなりました（[1.6.32](../02_update/01_changelog.md#v1-6-32) の changelog の記述。公式の Chat ページに該当の記述は見つからない）。
 
 ---
 
@@ -324,6 +326,8 @@ Kiro はサブエージェントを起動するとき、**`description` フィ�
 
 > Kiro CLI で同じ目的に使うのは `/rewind` コマンドです（公式 Checkpoints ページ。CLI 側の仕様は本サイトでは扱いません）。
 
+> **要約されたターンと Fork conversation（1.7.2 の changelog）**: 1.7.2 で、Kiro が要約（compaction）したターンからも会話を分岐できるようになりました。要約したセッションを再読み込みまたは分岐すると、「Conversation above has been summarized」の区切りと要約のカードが表示されます（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。公式の Checkpoints ページ（2026-11-17 更新）と Compaction ページ（2026-12-08 更新）には、この2点の記述がありません。
+
 ---
 
 ## 9. セッションの管理
@@ -334,6 +338,10 @@ Kiro はサブエージェントを起動するとき、**`description` フィ�
 | **セッションを切り替える**（公式の表記 **Switch between Sessions**） | タブスイッチャー |
 | **履歴を見る**（公式の表記 **View History**） | **History** ボタン |
 | **タスクの進捗を追う**（公式の表記 **Task Tracking**） | **Task list** ボタン |
+| **セッションタブを並べ替える**（公式の表記 **Reorder session tabs**・1.7.2 以降） | セッションのタブを、タブバーの新しい位置へドラッグする。ほかのタブの左半分か右半分、または最後のタブの後ろの空いた所に落とす。ウィンドウを再読み込みしても、新しい並びは保たれる |
+| **Sessions ビューでセッションの名前を変える**（公式の表記 **Rename a session from the Sessions view**・1.7.2 以降） | アクティビティバーの **Sessions** ビューを開き、このコンピューターのセッションを右クリックして **Rename Session** を選ぶ。新しい名前を入力して Enter を押す。cloud session と、クラウドにも写しがあるローカルのセッションには **Rename Session** を使えない。それらは、チャットパネルでそのタブを右クリックして名前を変える |
+
+タブの並べ替えと、Sessions ビューからの名前の変更は、1.7.2 で加わりました（公式 [Chat](https://kiro.dev/docs/ide/chat/#managing-sessions)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
 
 ### 9.1 実行履歴
 
@@ -698,7 +706,7 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 | 項目 | 内容（公式） |
 |------|------------|
 | 記録の形 | 1件のメモリは、タイトル・説明・内容を持つ記録。過去の会話のコピーではない |
-| 保存先 | **ユーザーアカウント単位**でローカルに保存される（ワークスペース単位ではない）。同じマシンの Kiro IDE と Kiro CLI は保存済みのメモリを共有するが、**Memory の設定はアプリごとに別** |
+| 保存先 | **ユーザーアカウント単位**でローカルに保存される（ワークスペース単位ではない）。同じマシンの Kiro IDE と Kiro CLI は保存済みのメモリを共有する。**Kiro IDE 1.6.2 以降と Kiro CLI 3.8.0 以降は、Memory の設定も1つを共有する**（公式 Memory ページの記述。[1.6.2](../02_update/01_changelog.md#v1-6-2) の changelog には、設定の共有の記述はない。本サイトの 1.5.49 対応版までの本ページは、Memory の設定はアプリごとに別と書いていた）。メモリの同期をオンにすると、メモリは Kiro アカウントにも保持され、サインインするすべての端末と Kiro Web で使える（[§16.5](#165-メモリを端末間で同期する162-で追加)） |
 | Steering との違い | Memory は作業から Kiro が学び、あとで思い出すコンテキスト。常に守らせたいルールは Steering に書く（公式の案内） |
 
 ### 16.1 設定と学習・参照のレベル
@@ -715,12 +723,26 @@ IDE では **Memory のレベル**（アクセスレベル）で Memory を制�
 
 1.4.236 より前は、Memory settings の歯車を選び、**Kiro Agent: Memory** 設定でアクセスレベルを選びました。1.4.236 では、この **Kiro Agent: Memory** 設定は非推奨で、上のメニューへ案内されます（[1.4.236](../02_update/01_changelog.md#v1-4-236)）。
 
+**1.5.11 以降、メニューのレベルは3つです。** コマンドパレットから **Kiro: Change Memory Setting** を実行して選ぶこともできます（公式 [Memory](https://kiro.dev/docs/memory/#control-learning-and-recall)。1.5.11 の changelog には、この変更の記述がありません）。
+
+**1.5.11 より前**は、メニューのレベルは次の4つです。
+
 | アクセスレベル（1.4.215 以降の名前） | 1.4.215 より前の名前 | 内容（公式） |
 |--------------|----------------|------------|
 | **Use and create automatically** | Use and learn | メモリを使い、権限の範囲で変更もできる。メモリの作成と改善も自動で行う |
 | **Use and create when asked** | Use but don't learn | メモリを使い、あなたが頼んだときに権限の範囲で変更できる。メモリを自動では作成・更新しない |
 | **Use but don't create** | Use only | 既存のメモリを使うだけで、頼まれても作成・更新・削除をしない（読み取り専用） |
 | **Don't use** | Off | メモリを使わず、変更もしない（既定） |
+
+**1.5.11 以降**の3つのレベルは次のとおりです。
+
+| アクセスレベル（1.5.11 以降） | 内容（公式） |
+|--------------|------------|
+| **Use and create new memories** | メモリを使い、新しいメモリを自動で、または頼まれたときに作る |
+| **Use but don't create** | 既存のメモリを使うが、新しいメモリを作らない |
+| **Don't use** | メモリを使わない（既定） |
+
+それより前の版で **Use and create automatically** か **Use and create when asked** を選んでいた場合、1.5.11 はそれを **Use and create new memories** と表示します。本サイトの 1.5.49 対応版までの本ページは、1.5.11 以降も上の4つのレベルを書いていました。
 
 - Memory のオンとオフの切り替え、および **Use but don't create** への出入りは、**新しいセッションから**適用されます。IDE は「Memory settings updated. The change applies to new sessions.」と **Start new session** の操作を表示します。**Use and create automatically** と **Use and create when asked** の間の切り替えは、開いているローカルセッションで即時に有効になります。
 - Memory は**ユーザー設定**です。ワークスペース設定に書いた値は効果がありません。
@@ -745,6 +767,10 @@ IDE では **Memory のレベル**（アクセスレベル）で Memory を制�
 
 **Use but don't create** のときでも、Memory ビューからメモリを削除できます。メモリの内容を直したいときはチャットで Kiro に頼みます。Kiro が変更できるのは、**Use and create automatically** または **Use and create when asked** で、信頼したワークスペースの場合だけです。
 
+> ⚠️ **公式の記述に食い違いがあります。** 1.6.2 の changelog は、Kiro がメモリを使った回数や最近使った順で並べ替えられ、上限に対して何件保存しているかが見えると書いています（[1.6.2](../02_update/01_changelog.md#v1-6-2)）。公式 Memory ページ（2026-12-09 更新。1.6.2 の公開日 2026-11-30 より後）の [Review what Kiro remembers](https://kiro.dev/docs/memory/#review-what-kiro-remembers) は、**Sort** の並べ替えを作成日の新しい順・古い順とだけ書き、フッターの例は「3 of 12 memories」です。本サイトは更新日の新しい公式ページに従って上の表を書いています。使った回数による並べ替えと上限の表示は、公式ページに記述がないため未確認です。
+>
+> 1.7.2 では、リポジトリとその親のリポジトリの間のフォルダーを読めないときに、そのリポジトリのメモリが親のリポジトリに入ってしまう問題が修正されました（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+
 ### 16.3 セッション中の表示
 
 Kiro がメモリを使うと、チャットはその動作を折りたためる項目にまとめて表示します。
@@ -761,6 +787,54 @@ Kiro がメモリを使うと、チャットはその動作を折りたためる
 ### 16.4 サブエージェントからの参照（1.4.121 で追加）
 
 Kiro が起動するサブエージェントは、親のセッションで使えるローカルのメモリを**読めます**。メモリの追加・変更・削除はできません（公式 [Memory](https://kiro.dev/docs/memory/)・[1.4.121](../02_update/01_changelog.md#v1-4-121)）。サブエージェント一般の動作は [§7](#7-サブエージェント並列実行と委譲) を参照してください。
+
+### 16.5 メモリを端末間で同期する（1.6.2 で追加）
+
+**メモリの同期は、メモリを Kiro アカウントに保持し、1台のマシンで Kiro が学んだことを、サインインするほかのマシンと Kiro Web でも使えるようにします**（公式 [Memory](https://kiro.dev/docs/memory/#sync-memories-across-devices)・[1.6.2](../02_update/01_changelog.md#v1-6-2)）。同期には別の同意が必要で、既定はオフです。同期したメモリを Kiro Crew で使うには、Crew の Kiro Memory Preview をオンにします。
+
+同期は**アカウント全体で1つの設定**です。Kiro CLI でオンにすると、Kiro IDE と、そのアカウントでサインインしたほかのすべての端末でもオンになり、オフにしたときも同じです。同期するのは Memory をオンにしている端末だけです。
+
+| 順（1.6.2 以降） | 操作（公式） |
+|----|------------|
+| 1 | アクティビティバーの **Memories** アイコンを選び、Memories ビューを開く |
+| 2 | ビューのタイトルバーの歯車を選ぶ |
+| 3 | **Sync memories across your account** を選ぶ。チェックマークが付いていれば同期はオン |
+
+- コマンドパレットから **Kiro: Change Memory Sync** を実行し、On か Off を選んでも切り替えられます
+- ビューの上部に、同期の状態（たとえば **Up to date** と最後に同期した時刻）が表示されます。すぐに同期するには、ビューのタイトルバーの **Sync Memories** を選びます
+
+| 項目 | 内容（公式） |
+|------|------------|
+| 同期のタイミング | セッションの開始時と、実行中は約5分ごと。ほかの端末が同期したメモリは、開いているセッションではなく、次のセッションでエージェントに届く。ある端末で加えたメモリは、ほかの端末の次の同期で届く |
+| 同期できないとき | **Memory is off on this device.**（この端末で Memory がオフ。Memory をオンにする）・**You are not signed in.**（Kiro にサインインする。Kiro CLI では、API キーでサインインしていると同期を使えない）・**Your organization has not allowed memory sync.**（下の行） |
+| 組織の許可 | Enterprise Management の適用を使うプロファイルでは、`cloud_memory.enabled` の既定が `false` で、同期を止める。管理者は、Kiro コンソールで **Cloud Memory** をオンにするか、Enterprise Management で `cloud_memory.enabled` を `true` にして、ユーザーが同期を選べるようにする。これで同期がオンになるわけではなく、各ユーザーの同意の既定は `false` のままで、各ユーザーが自分でオンにする。IDE では設定に **Managed by your organization** と表示される（Kiro CLI では **Disabled by your organization**）。変更は管理者に頼む |
+| クラウドに保存するもの | 同期がオンのとき、いまの実装は、各メモリのタイトル・要約・内容・type・scope と、作成時刻、該当するときはセッション ID をアップロードする。使用状況のメタデータは、有効なときにアップロードされる。メタデータと内容は AWS KMS で保存時に暗号化される。クラウドの Memory サービスは US East (N. Virginia)（`us-east-1`）と Europe (Frankfurt)（`eu-central-1`）で動く。メモリに有効期限はない |
+| ローカルの保存先 | 同期したメモリは `~/.kiro/identities/<user>/memories/`、ローカルだけのメモリは `~/.kiro/memories/` |
+| 削除 | 同期がオンのときに削除すると、クラウドとその端末から消え、ほかの端末は次の同期で写しを消す。同期がオフのときの削除はその端末だけに効き、クラウドとほかの端末の写しは変わらない。オフの間の削除は、同期をオンに戻してもアップロードされない。クラウドの写しを消すには、そのメモリが残っていて同期がオンの端末を使うか、Kiro Web で消す |
+| オフにする・オンに戻す | オフにすると、そのアカウントでサインインしたすべての端末で同期が止まる。クラウドとローカルの既存のメモリは残り、オフの間の新しいメモリと編集はローカルに残る。オンに戻すと、オフの間の新しいメモリと編集はアップロードされるが、オフの間の削除はアップロードされない |
+
+> 1.6.2 の changelog は、IAM Identity Center または外部の ID プロバイダーのプロファイルでは、先に管理者が許可すると書いています。公式 Memory ページ（2026-12-09 更新）は、管理者の許可が要る対象を「Enterprise Management の適用を使うプロファイル」と書いています。本サイトは公式ページに従って上の表を書いています。
+>
+> 1.7.2 で、メモリの同期が Remote SSH のウィンドウと、SSH ホストの dev container でも動くようになりました（[1.7.2](../02_update/01_changelog.md#v1-7-2)。リモート開発は [10_editor.md の §10](10_editor.md#10-リモート開発1511-で追加)）。
+
+### 16.6 メモリを取り込む・書き出す（1.6.2 で追加）
+
+**ほかの AI アシスタント（Claude Code・Codex・Kiro Crew など）のメモリを Kiro に取り込んだり、Kiro のメモリをファイルに保存したりできます。** Kiro IDE 1.6.2 以降と Kiro CLI 3.8.0 以降で使え、Memory がオフでも使えます（公式 [Memory](https://kiro.dev/docs/memory/#import-and-export-memories)・[1.6.2](../02_update/01_changelog.md#v1-6-2)）。
+
+| 順（取り込み） | 操作（公式） |
+|----|------------|
+| 1 | Memories ビューの歯車を選び、**Import memories…** を選ぶ |
+| 2 | **Export** で **Copy prompt** を選び、そのプロンプトをほかのアシスタントで実行する。メモリは Downloads フォルダーの `.jsonl` ファイルに保存されるか、コピーできるように表示される。プロンプトは、機密の内容を除くように編集してよい。**Next: upload** を選ぶ |
+| 3 | **Upload** で **Upload file…** を選んでファイルを選ぶか、ファイルの行を入力欄に貼り付ける。**Add to memory** を選ぶ |
+| 4 | **Review** で、**Added memories** と、加えられなかった行とそれぞれの理由を確かめ、**Done** を選ぶ |
+
+- Kiro は、各行の形式・scope・秘密情報・重複を確かめます。メモリが何を書いているかは確かめないので、取り込む前にファイルを読みます。同じファイルを2回取り込んでも、2回目は何も加わりません
+- 取り込みは 1,000 件で止まります。**1.7.2 以降**は、その後も Kiro は自分でメモリを保存し続けます。1,000 件からは、新しいメモリが、Kiro が有用性が低いと判断したメモリと置き換わることがあり、Kiro 自身のメモリで合計が 1,200 件を超えることはありません（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。空きを作るには、要らないメモリを削除します
+- 取り込んだメモリは、同期がオンなら、ほかのメモリと同じように同期されます
+
+**書き出し**: IDE では、Memories ビューの歯車を選び、**Export memories…** を選びます。公式は手順を「IDE:」と「CLI:」に分けて書いており、Kiro CLI では `/memories` で export を選び、**Copy to clipboard**・**Save to Downloads**・**Save to another folder** のどれかを選ぶと、ファイルを `kiro-memories.jsonl` として保存します（CLI の操作は本サイトでは扱いません）。IDE で書き出すファイルの名前は、公式に記述がなく未確認です。
+
+> 1.6.32 では、Memory Manager（changelog の表記）の Export と Import の一覧で、速くスクロールすると行が遅れて表示されたり跳んだりする問題が修正されました（[1.6.32](../02_update/01_changelog.md#v1-6-32)）。
 
 ---
 
