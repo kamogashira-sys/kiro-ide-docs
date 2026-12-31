@@ -2,7 +2,7 @@
 
 **目的に特化したエージェントを Markdown ファイル1枚で作り、チームで共有できます。1.0 で導入されました。**
 
-- **一次情報**: [Custom agents](https://kiro.dev/docs/custom-agents/)（公式ページ更新日: 2026-08-04）・[Creating custom agents](https://kiro.dev/docs/custom-agents/creating/)・[Agent configuration reference](https://kiro.dev/docs/custom-agents/configuration-reference/)（公式ページ更新日: 2026-11-06。§7.1 の `file://` リソースは、この更新版で確認）
+- **一次情報**: [Custom agents](https://kiro.dev/docs/custom-agents/)（公式ページ更新日: 2026-08-04）・[Creating custom agents](https://kiro.dev/docs/custom-agents/creating/)・[Agent configuration reference](https://kiro.dev/docs/custom-agents/configuration-reference/)（公式ページ更新日: 2026-12-22。§7.1 の `file://` リソースと §7.2 の `resources` の書き方は、この更新版で確認）
 - **ファイルの置き場所**: [04_reference/01_kiro-directory.md](../04_reference/01_kiro-directory.md#6-カスタムエージェント--kiroagentsmd)
 - **導入バージョン**: **1.0**（2026-06-25）
 
@@ -208,6 +208,8 @@ MCP の詳細は [08_mcp.md](08_mcp.md) を参照してください。
 
 > **サブエージェント内では Specs にアクセスできず、Hooks も発火しません。**
 > ステアリングと MCP はメインエージェントと同じように動きます。
+>
+> 1.7.76 以降は、自分で書いたサブエージェントが、ツールの呼び出しで、そのエージェントのプロファイルのフックを実行します（[1.7.76](../02_update/01_changelog.md#v1-7-76) の changelog の記述。[05_hooks.md の §8](05_hooks.md#8-制約と注意点)）。
 
 > **Workflows を有効にした場合（1.2.4 以降）**: メインセッションの委譲は Workflows（`run_workflow`）経由になり、
 > 1つのカスタムエージェントをバックグラウンドで動かすときは `run_workflow(agent://<name>)` を使います。
@@ -234,6 +236,47 @@ MCP の詳細は [08_mcp.md](08_mcp.md) を参照してください。
 **サブエージェントとして動くカスタムエージェント**が自分の `file://` リソースを宣言しているときは、親エージェントの `file://` リソースの代わりに、その宣言したファイルを読み込みます。`file://` リソースを宣言しないサブエージェントは、これまでどおり親エージェントの `file://` リソースを引き継ぎます。
 
 > 公式は、同じ上限を Kiro CLI 3.1.0 以降にも書いています（数値は同じ）。本サイトは IDE を扱うため、CLI の記述は取り上げません。
+
+### 7.2 `resources` に書けるもの（ホームフォルダーの書き方は 1.7.76 で追加）
+
+**`resources` は、エージェントが使えるローカルのリソースを決めるフィールドです。** リソースには、ファイル・スキル・ナレッジベースがあります（公式 [Agent configuration reference](https://kiro.dev/docs/custom-agents/configuration-reference/#resources-field)・公式ページ更新日: 2026-12-22）。
+
+```json
+{
+  "resources": [
+    "file://README.md",
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ]
+}
+```
+
+| URI スキーム（公式） | 内容 |
+|--------------------|------|
+| `file://` | 開始時にコンテキストへ直接読み込まれるファイル（上限は §7.1） |
+| `skill://` | 開始時には名前と説明だけを読み込み、全文はエージェントが必要と判断したときに読み込むスキル |
+
+どちらのスキームでも、次の書き方ができます。
+
+- 特定のパス: `file://README.md` や `skill://my-skill.md`
+- glob パターン: `file://.kiro/**/*.md` や `skill://.kiro/skills/**/SKILL.md`
+- 絶対パスまたは相対パス
+- `~` で始まるパス。ホームフォルダーから解決されます。**Kiro IDE 1.7.76 以降は、`$HOME` または `${HOME}` で始まるパスも、ホームフォルダーから解決されます**（公式の同じ節・[1.7.76](../02_update/01_changelog.md#v1-7-76)）
+
+スキルのファイルは、`name` と `description` を持つ YAML front matter で始める必要があります。エージェントが全文を読み込むかどうかを確実に判断できるよう、説明は具体的に書きます。
+
+**ナレッジベースのリソース**: 公式は、同じ節に、インデックスしたドキュメントをエージェントが検索できる `knowledgeBase` のリソースを書いています。公式の記述には、この種類を使える製品の限定がなく、Kiro IDE で使えるかは、本サイトでは確認できていません（未確認）。公式の **Fields:** は次のとおりです。
+
+| フィールド | 必須 | 内容（公式） |
+|-----------|------|------------|
+| `type` | 必須 | `"knowledgeBase"` にする |
+| `source` | 必須 | インデックスするパス。ローカルのパスには `file://` を付ける |
+| `name` | 必須 | ナレッジベースの表示名 |
+| `description` | 任意 | 内容の短い説明 |
+| `indexType` | 任意 | インデックスの方式。`"best"`（既定。品質が高い）または `"fast"`（インデックスが速い） |
+| `autoUpdate` | 任意 | エージェントが起動するとき、インデックスし直す。既定は `false` |
+
+公式の **Use cases:** は、チームのドキュメントをエージェント間で共有する、仕様・決定事項・議事録のようなプロジェクト固有の文脈をエージェントに渡す、大きなコードベースとドキュメントをインデックスする、`autoUpdate: true` でエージェントの知識を最新に保つ、です。
 
 ---
 

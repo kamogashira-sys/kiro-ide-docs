@@ -2,7 +2,7 @@
 
 **Kiro の設定ファイルがどこに置かれ、どんな形式なのかをまとめた辞書です。**
 
-- **一次情報**: [Specs](https://kiro.dev/docs/specs/)（公式ページ更新日: 2026-10-15）・[Hooks](https://kiro.dev/docs/hooks/)・[Steering](https://kiro.dev/docs/steering/)・[Custom agents](https://kiro.dev/docs/custom-agents/)・[MCP Configuration](https://kiro.dev/docs/mcp/configuration/)・[Permissions](https://kiro.dev/docs/permissions/)・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第12節）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Agent Skills](https://kiro.dev/docs/skills/)（公式ページ更新日: 2026-12-09。第7節のスキルの使い方・MCP サーバのスキル・インポートは、この更新版で確認）・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)
+- **一次情報**: [Specs](https://kiro.dev/docs/specs/)（公式ページ更新日: 2026-10-15）・[Hooks](https://kiro.dev/docs/hooks/)・[Steering](https://kiro.dev/docs/steering/)・[Custom agents](https://kiro.dev/docs/custom-agents/)・[MCP Configuration](https://kiro.dev/docs/mcp/configuration/)・[Permissions](https://kiro.dev/docs/permissions/)・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第12節）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Agent Skills](https://kiro.dev/docs/skills/)（公式ページ更新日: 2026-12-22。第7節のスキルの使い方・MCP サーバのスキル・インポートは、この更新版で確認）・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)
 
 > **このページの方針**: 引くときにリンクを往復しなくて済むよう、**IDE 版で完結**して書いています。
 > 各項目には Kiro CLI 版の対応ページも併記します。
@@ -129,7 +129,7 @@ inclusion: always
 ---
 ```
 
-すべてのやり取りに自動的に読み込まれます。技術スタック・コーディング規約・基本的な設計原則など、全体に効かせたい標準に向きます。
+すべてのやり取りに自動的に読み込まれます。技術スタック・コーディング規約・基本的な設計原則など、全体に効かせたい標準に向きます。1.7.25 以降は、自分で書いた always のファイルが大きすぎるとき、チャット入力欄のコンテキスト使用量の表示に警告が出ます（1ファイルが 40,000 文字、合計が 100,000 文字を超えるとき。[06_steering.md の §5.1](../01_features/06_steering.md#51-always常に含める既定)・[1.7.25](../02_update/01_changelog.md#v1-7-25)）。
 
 **(b) 条件付きで含める**
 
@@ -234,7 +234,7 @@ Kiro は [AGENTS.md](https://agents.md/) 標準によるステアリング指示
 | **`name`** | string | **必須** | — | テレメトリに表示される識別子 |
 | `description` | string | 任意 | — | ドキュメント目的のみ |
 | **`trigger`** | string | **必須** | — | フックが発火する契機 |
-| `matcher` | 正規表現の文字列 | 任意 | 常に一致 | ツール名またはファイルパスで絞り込む |
+| `matcher` | 正規表現の文字列（`SessionStart` では、`session_type` を持つオブジェクトも書ける） | 任意 | 常に一致 | ツール名またはファイルパスで絞り込む。`SessionStart` のフックを実行するセッションの種類（`main`・`subagent`・`workflow_step`）は、1.7.76 以降 `session_type` で選べる（[05_hooks.md の §2.5](../01_features/05_hooks.md#25-session-start-のフックを実行するセッションを選ぶ1776-で追加)・[1.7.76](../02_update/01_changelog.md#v1-7-76)） |
 | **`action`** | object | **必須** | — | `{ "type": "command", "command": "..." }` または `{ "type": "agent", "prompt": "..." }` |
 | `timeout` | 整数（秒） | 任意 | **60** | **0 でタイムアウト無効**。agent アクションでは無視される |
 | `enabled` | boolean | 任意 | **true** | `false` にすると削除せずスキップできる |
@@ -270,6 +270,8 @@ Kiro は [AGENTS.md](https://agents.md/) 標準によるステアリング指示
 
 > **ワークスペースのエージェントは、そのワークスペースが信頼されている場合のみ読み込まれます。**
 > `.kiro/agents/` を持つワークスペースを初めて開くと、Kiro が信頼するかを確認します。
+
+1.7.76 以降は、agents ディレクトリの下に置いたスキルのフォルダーが、カスタムエージェントとして読み込まれず、エージェントのエラーも報告しなくなりました（[1.7.76](../02_update/01_changelog.md#v1-7-76) の changelog の記述。公式の機能ページに該当の記述は見つからない）。エージェントの `resources` の書き方は [07_custom-agents.md の §7.2](../01_features/07_custom-agents.md#72-resources-に書けるものホームフォルダーの書き方は-1776-で追加) を参照してください。
 
 使い方の解説は [01_features/07_custom-agents.md](../01_features/07_custom-agents.md) を参照してください。
 
@@ -313,7 +315,7 @@ skills/<スキル名>/
 
 スキル名の後に文字を足すと（例: `/explain-file src/api/client.ts`）、追加のコンテキストとしてエージェントに渡されます。スキルの本文への `$ARGUMENTS` と `${N}` のプレースホルダの置き換えは、いまは CLI だけです。スキルは、Kiro パネルの **Agent Steering & Skills** で確認・管理します。
 
-**MCP サーバが提供するスキル（1.7.2 以降）**: MCP サーバが提供するスキルも **Agent Steering & Skills** に表示されます。各スキルには、サーバの名前、または Power がそのサーバを届けているときは Power の名前に続けて **(Power)** が表示されます。スキルにカーソルを合わせると、どのサーバが提供しているかが見えます。MCP のスキルにはローカルのファイルがないため、選ぶとファイルを開く代わりにサーバの名前を示すメッセージが出て、**Delete Skill** も表示されません（公式 [Agent Skills](https://kiro.dev/docs/skills/#using-skills)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
+**MCP サーバが提供するスキル（1.7.2 以降）**: MCP サーバが提供するスキルも **Agent Steering & Skills** に表示されます。各スキルには、サーバの名前、または Power がそのサーバを届けているときは Power の名前に続けて **(Power)** が表示されます。スキルにカーソルを合わせると、どのサーバが提供しているかが見えます。MCP のスキルにはローカルのファイルがないため、選ぶとファイルを開く代わりにサーバの名前を示すメッセージが出て、**Delete Skill** も表示されません（公式 [Agent Skills](https://kiro.dev/docs/skills/#using-skills)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。**1.7.76 以降**は、読み込んだ MCP のスキルが補助のファイルを含められ、Kiro はそのスキルが読み込まれている間、補助のファイルを MCP サーバから読みます（公式の同じ節・[1.7.76](../02_update/01_changelog.md#v1-7-76)。changelog の項目のリンク先 `#using-skills/ide` は、公式ページに見出しがなく、記述は `#using-skills` の節にあります）。
 
 ---
 

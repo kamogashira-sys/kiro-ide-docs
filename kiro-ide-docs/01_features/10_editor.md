@@ -2,7 +2,7 @@
 
 **Code OSS 由来の画面と、Kiro が加えたエディタ側の機能をまとめます。**
 
-- **一次情報**: [Kiro Interface](https://kiro.dev/docs/ide/editor/interface/)（公式ページ更新日: 2026-09-30）・[Codebase indexing（単独ページは廃止。IDE概要ページの Editor 項目内で言及）](https://kiro.dev/docs/ide/)・[Source Control](https://kiro.dev/docs/ide/editor/source-control/)（公式ページ更新日: 2026-10-29。コミットメッセージ生成の読む変更の節は 1.4.51 に関わる箇所のみ再照合）・[Markdown Review](https://kiro.dev/docs/ide/editor/markdown-review/)（公式ページ更新日: 2026-10-29。§9.2 のコメントの流れとキーボード操作は、この更新版で確認）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)・[Remote development](https://kiro.dev/docs/ide/remote-development/)・[Connect with Remote SSH](https://kiro.dev/docs/ide/remote-development/ssh/)（公式ページ更新日: 2026-12-09。§10.1 は、この更新版で確認）・[Develop in Dev Containers](https://kiro.dev/docs/ide/remote-development/dev-containers/)（公式ページ更新日: 2026-12-09。§10.2 は、この更新版で確認）・[Open Cloud Sessions in the IDE](https://kiro.dev/docs/ide/remote-development/cloud-sessions/)（公式ページ更新日: 2026-11-20）（§6.1・§10 のリモート開発は、この3ページで確認）
+- **一次情報**: [Kiro Interface](https://kiro.dev/docs/ide/editor/interface/)（公式ページ更新日: 2026-12-18。§1.4 のステータスバーは、この更新版で確認。ほかの節は 2026-09-30 の版で確認）・[Codebase indexing（単独ページは廃止。IDE概要ページの Editor 項目内で言及）](https://kiro.dev/docs/ide/)・[Source Control](https://kiro.dev/docs/ide/editor/source-control/)（公式ページ更新日: 2026-10-29。コミットメッセージ生成の読む変更の節は 1.4.51 に関わる箇所のみ再照合）・[Markdown Review](https://kiro.dev/docs/ide/editor/markdown-review/)（公式ページ更新日: 2026-10-29。§9.2 のコメントの流れとキーボード操作は、この更新版で確認）・[Kiroignore](https://kiro.dev/docs/kiroignore/)・[Multi-root Workspaces](https://kiro.dev/docs/ide/editor/multi-root-workspaces/)・[Remote development](https://kiro.dev/docs/ide/remote-development/)・[Connect with Remote SSH](https://kiro.dev/docs/ide/remote-development/ssh/)（公式ページ更新日: 2026-12-09。§10.1 は、この更新版で確認）・[Develop in Dev Containers](https://kiro.dev/docs/ide/remote-development/dev-containers/)（公式ページ更新日: 2026-12-15。§10.2 は、この更新版で確認）・[Open Cloud Sessions in the IDE](https://kiro.dev/docs/ide/remote-development/cloud-sessions/)（公式ページ更新日: 2026-11-20）（§6.1・§10 のリモート開発は、この3ページで確認）
 
 > **前提**: Kiro IDE は **VS Code の基盤（Code OSS）のフォーク**です。エディタの基本操作は VS Code と同じで、
 > **AI 機能が全体に統合されている**点が違います。VS Code からの移行は
@@ -77,6 +77,8 @@
 | エラーと警告の件数 |
 | **エージェントの状態表示** |
 
+**Tab Autocomplete の廃止（1.7.54 以降）**: Kiro IDE 1.7.54 以降では、Tab Autocomplete は廃止されました。ステータスバーに Autocomplete の項目はなく、入力中にコードの補完候補がインラインで現れなくなりました。Tab Autocomplete をオンにしていた場合、Kiro は `settings.json` の `kiroAgent.enableTabAutocomplete` を無視するので、変更は要りません。この設定は削除してもかまいません（公式 [Kiro Interface](https://kiro.dev/docs/ide/editor/interface/#status-bar)・[1.7.54](../02_update/01_changelog.md#v1-7-54)）。
+
 ### 1.5 Command Palette
 
 `Cmd+Shift+P` / `Ctrl+Shift+P` で開きます。
@@ -135,11 +137,13 @@
 | **設定** | プロジェクトの設定ファイルとマニフェスト |
 | **依存関係** | パッケージ定義と依存情報 |
 
+1.7.54 の changelog は、Go と Rust のファイルでコードの索引化が動くようになったと説明しています（[1.7.54](../02_update/01_changelog.md#v1-7-54)。公式の機能ページに該当の記述は見つからない）。
+
 **索引データが可能にする機能**: 賢いコード補完／ファイル横断のナビゲーション／文脈に応じた提案／ドキュメントの参照／リファクタリング支援。
 
 ### 2.5 エディタの検索結果と一致（1.0.288 で改善）
 
-**`grep_search` と `file_search` が IDE 自身の検索機能を経由するようになりました。** これにより、エージェントの検索結果がエディタで実際に見える内容と一致します。
+**`grep_search` と `file_search` が IDE 自身の検索機能を経由するようになりました。** これにより、エージェントの検索結果がエディタで実際に見える内容と一致します。1.7.25 で、`grep_search` は、非常に長い文脈の行を短くするようになり、一致した行が結果に収まります（[1.7.25](../02_update/01_changelog.md#v1-7-25) の changelog の記述。公式の機能ページに該当の記述は見つからない）。
 
 ### 2.6 検索結果へのread権限・ignoreルールの適用（1.0.337）
 
@@ -561,6 +565,8 @@ Kiro のローカルレンダラーを常に使うには、次の設定をオフ
 
 Kiro を使う前に、いつもの SSH クライアントでつなげることを確かめます。
 
+1.7.54 の changelog は、Remote SSH が RHEL 8 と Debian 10 のホストで起動するようになったと説明しています（[1.7.54](../02_update/01_changelog.md#v1-7-54)。公式の Connect with Remote SSH ページに、この2つのホストの記述は見つからない）。
+
 | 順 | 操作（公式） |
 |----|------------|
 | 1 | コマンドパレットを開く |
@@ -615,6 +621,10 @@ Kiro は、対応するリモートのコンポーネントをホストに入れ
 | 3 | コマンドパレットで **Dev Containers: Reopen in Container** を選ぶ |
 | 4 | ワークスペースの信頼を承認する。Kiro が `initializeCommand` を示したら、承認の前に確認する（自分のコンピューターか SSH ホストの、コンテナの外で動くため） |
 | 5 | Kiro がコンテナを構築または起動するのを待つ。進み具合は **Dev Containers: Show Container Log** で見る |
+
+**開くことの提案（1.7.43 以降）**: 開いているフォルダーに Dev Container の設定があると、Kiro は、通知の **Reopen in Container** で、コンテナで開き直すことを提案します。提案は、ウィンドウを開いたときと、あとで設定がフォルダーに加わったとき（たとえば Kiro のエージェントが書いたとき）に出ます。ウィンドウごとに1回だけ出ます。そのフォルダーの提案を止めるには、**Don't Show Again** を選びます（公式 [Develop in Dev Containers](https://kiro.dev/docs/ide/remote-development/dev-containers/#open-a-local-project-in-a-container)・[1.7.43](../02_update/01_changelog.md#v1-7-43)）。
+
+**Docker Desktop の起動（1.7.43 以降）**: Kiro が使うエンジンが Docker Desktop で、起動していないとき、Kiro はコンテナを開く前に Docker Desktop を起動し、進行状況の通知に **Starting Docker Desktop** と表示します。Docker Desktop は入っているが、使っているエンジンかどうか Kiro が判断できないときは、先に尋ねて **Start Docker Desktop** を提示します。Kiro が自分で Docker Desktop を起動しないようにするには、`kiroDevContainers.startDockerDesktop` をオフにします。オフのとき、Kiro は Docker Desktop が動いていないことを伝え、**Start Docker Desktop** を提示します。Docker が応答しないままのとき、Kiro は見つけた状況を伝え、次の1つの操作を提示します（公式の同じ節・[1.7.43](../02_update/01_changelog.md#v1-7-43)）。
 
 **Kiro パネルから開く（1.7.2 以降）**: Kiro パネルの **Remote Environments** の節を開きます。開いているフォルダーに Dev Container の設定があると、この節に **Dev Containers** のグループが現れ、設定ごとに1行が並びます。各行は `.devcontainer/<name>` のフォルダー名かプロジェクトのフォルダー名で呼ばれ、設定ファイルのパスを示します。使いたい行にカーソルを合わせ、**Open in Current Window** か **Open in New Window** を選びます。Kiro は、**Dev Containers: Reopen in Container** と同じ信頼の承認を求め、同じ Docker の確認をします。設定を加えたり消したりすると、グループが更新されます（公式 [Develop in Dev Containers](https://kiro.dev/docs/ide/remote-development/dev-containers/#open-a-local-project-in-a-container)・[1.7.2](../02_update/01_changelog.md#v1-7-2)）。1.7.2 の changelog は、これでコマンドパレットで正しい設定を探す必要がなくなったと説明しています。
 

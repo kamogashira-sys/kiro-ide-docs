@@ -2,7 +2,7 @@
 
 **Kiro IDE にサインインする5つの方法と、その選び方を扱います。**
 
-- **一次情報**: [Authentication](https://kiro.dev/docs/getting-started/authentication/)（公式ページ更新日: 2026-10-17）・[IDE Troubleshooting](https://kiro.dev/docs/ide/troubleshooting/)（公式ページ更新日: 2026-10-20。第5節）・公式 changelog [1.3.11](https://kiro.dev/changelog/ide/1-3-11/)・[1.4.0](https://kiro.dev/changelog/ide/1-4/)（第2.6節）
+- **一次情報**: [Authentication](https://kiro.dev/docs/getting-started/authentication/)（公式ページ更新日: 2026-10-17）・[IDE Troubleshooting](https://kiro.dev/docs/ide/troubleshooting/)（公式ページ更新日: 2026-12-10。第5.1節の Getting help は、この更新版で確認。第5節の表は 2026-10-20 の版で確認）・公式 changelog [1.3.11](https://kiro.dev/changelog/ide/1-3-11/)・[1.4.0](https://kiro.dev/changelog/ide/1-4/)（第2.6節）
 
 > **前提**: Kiro は AWS のアプリケーションですが、**AWS アカウントを用意しなくても単体で使えます**。
 > ダウンロードして外部アカウントの設定なしにすぐ使い始められる、というのが公式の説明です。
@@ -77,6 +77,8 @@ IDE 1.3.11 で、次の2点が変わりました（[1.3.11](../02_update/01_chan
 - ブラウザを開けないとき、IAM Identity Center のサインインが無言で待機していた問題を修正しました。Kiro は失敗を表示し、再試行できます
 - Kiro プロファイルを複数持つエンタープライズアカウントで、保存されたプロファイルがないときに最初のプロファイルが割り当てられていた問題を修正しました。Kiro は **Choose a Kiro profile to continue** を表示し、選べます。プロファイルが1つだけのときは、従来どおり自動で選択されます
 
+IDE 1.7.76 で、選んでいた IAM Identity Center または外部 ID プロバイダーのプロファイルが削除されたとき、Kiro は、残っているプロファイルに切り替えるか、選ぶよう求めるようになりました。以前は、リクエストが失敗していました（[1.7.76](../02_update/01_changelog.md#v1-7-76) の changelog の記述。公式の機能ページに該当の記述は見つからない）。
+
 ### 2.8 サインアウト
 
 IDE のコマンドパレットで **Kiro: Sign Out** を実行します（現行の Authentication ページの記述）。
@@ -133,6 +135,16 @@ IDE のコマンドパレットで **Kiro: Sign Out** を実行します（現�
 | 組織の一部の利用者だけが接続できない。サインイン後に「No profiles available」と表示される | TLS インスペクションを行う社内のファイアウォールが、Kiro のエンドポイントへの接続を妨げることが、よくある原因として挙げられている。影響を受ける利用者が `curl -v https://runtime.us-east-1.kiro.dev` と `curl -v https://management.us-east-1.kiro.dev` で接続を確認する |
 | Windows でブラウザにリダイレクトされない | 管理者として開いたコマンドプロンプトで `--enable-logging` を付けて起動し、ログを確認する |
 | macOS でブラウザにリダイレクトされない | **Help → Toggle Developer Tools** の Console タブでエラーを確認する。`ioreg` コマンドが PATH にないことが、よくある原因として挙げられている |
+
+### 5.1 Kiro からフィードバックを送る（1.7.25 で追加）
+
+**上の対処でも解決しないときは、公式の [Getting help](https://kiro.dev/docs/ide/troubleshooting/#getting-help)（公式ページ更新日: 2026-12-10）に従って、Kiro からフィードバックを送れます**（[1.7.25](../02_update/01_changelog.md#v1-7-25)）。公式は、先に FAQ を確認し、コミュニティの Discord で助けを求める手段も挙げています。
+
+1. **Help > Give Feedback** を選びます。ステータスバーの **Give Feedback** を選ぶか、コマンドパレットから **Give Feedback** を実行してもかまいません
+2. フィードバックのフォームが開きます。バグの報告か機能の要望は **Continue on GitHub** を選び、GitHub の対応する issue のフォームを開きます。バグの報告では、OS と Kiro の版が、最初から入力されています。すでに試した手順と、エラーメッセージを足します
+3. 一般的なフィードバックは **Submit Feedback** を選び、フォームから送ります
+
+1.7.25 の changelog は、Help の **Report Issue / Suggest Idea...** と、組み込みの拡張機能の **Report Issue** も **Give Feedback** を開き、サードパーティの拡張機能の **Report Issue** は、その拡張機能自身の issue tracker を開くと説明しています（公式の Getting help に、この点の記述は見つからない）。
 
 ---
 

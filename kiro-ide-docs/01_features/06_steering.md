@@ -2,7 +2,7 @@
 
 **チャットのたびに規約を説明せずに済むよう、Markdown ファイルで恒久的な文脈を渡す仕組みです。**
 
-- **一次情報**: [Steering](https://kiro.dev/docs/steering/)（公式ページ更新日: 2026-10-06）
+- **一次情報**: [Steering](https://kiro.dev/docs/steering/)（公式ページ更新日: 2026-12-21。§5.1 の always のファイルの大きさの警告は、この更新版で確認。ほかの節は 2026-10-06 の版で確認）
 - **ファイルの置き場所**: [04_reference/01_kiro-directory.md](../04_reference/01_kiro-directory.md#4-ステアリング--kirosteeringmd)
 
 > **これは何か**: ステアリングは Markdown ファイルを通じて、**ワークスペースについての持続的な知識**を
@@ -95,7 +95,13 @@ inclusion: always
 
 **すべてのやり取りに自動的に読み込まれます。**
 
-**向くもの**: ワークスペース全体の標準・技術の好み・**セキュリティポリシー**・普遍的に適用されるコーディング規約。
+**向くもの**（公式の `Best for:`）: ワークスペース全体の標準・技術の好み・**セキュリティポリシー**・普遍的に適用されるコーディング規約。
+
+**大きすぎる always のファイルの警告（1.7.25 で追加）**: always のファイルは、すべてのやり取りでコンテキストを使うので、短く保ちます。Kiro IDE と Kiro for VS Code は、自分で書いた always のファイル1つが 40,000 文字を超えるとき、または always のファイルの合計が 100,000 文字を超えるときに、警告します。どちらのエディタでも、警告はチャット入力欄のコンテキスト使用量の表示に現れます。表示にカーソルを合わせて **Context Usage** を開くと、**Large always-included steering** の警告が見えます。解消するには、ファイルを短くするか、auto の読み込みに切り替えて説明を加えます（公式 [Steering](https://kiro.dev/docs/steering/#always-included-default)・[1.7.25](../02_update/01_changelog.md#v1-7-25)）。
+
+- **警告を隠す**: Kiro IDE では `kiroAgent.steering.sizeWarnings` を、Kiro for VS Code では `kiroExtension.steering.sizeWarnings` をオフにします。すでに開いているチャットは、開き直すと変更が適用されます（[1.7.43](../02_update/01_changelog.md#v1-7-43) の changelog は、IDE の設定として `kiroAgent.steering.sizeWarnings` を挙げています）
+- **数えるもの**: 自分で書いたステアリングファイルだけです。Power・MCP サーバ・組織のステアリングは数えません
+- Kiro CLI の V3 セッションは、同じ上限をプロンプトの上と `/context show` で警告します（CLI の操作は本サイトでは扱いません）
 
 ### 5.2 `fileMatch`（条件付きで含める）
 

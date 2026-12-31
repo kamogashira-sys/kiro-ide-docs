@@ -3,7 +3,7 @@
 **エージェントに何がどこまで許されるか・ネットワークで許可すべき URL・データがどこに保存されるかを扱います。**
 
 - **一次情報**: [Privacy and security](https://kiro.dev/docs/privacy-and-security/)・[Configuring a firewall, proxy server, or data perimeter](https://kiro.dev/docs/privacy-and-security/firewalls/)（公式ページ更新日: 2026-11-18。第4.2節の全製品で必須の URL の表と、第4.3節のテレメトリの行は、この更新版で確認。ほかの節は 2026-10-16 の版で確認）・[Data protection](https://kiro.dev/docs/privacy-and-security/data-protection/)・[Code references](https://kiro.dev/docs/privacy-and-security/code-references/)
-- **追記分の一次情報**: [Web tools](https://kiro.dev/docs/tools/web/)（公式ページ更新日: 2026-10-09。第8節）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第7.2節）・公式 changelog [1.2.37](https://kiro.dev/changelog/ide/1-2/)・[1.2.56](https://kiro.dev/changelog/ide/1-2-56/)・[1.4.5](https://kiro.dev/changelog/ide/1-4/)（第5.6節・第8節）・[1.4.121](https://kiro.dev/changelog/ide/1-4-121/)・[1.4.154](https://kiro.dev/changelog/ide/1-4-154/)（第5.5節・第8.3節）
+- **追記分の一次情報**: [Web tools](https://kiro.dev/docs/tools/web/)（公式ページ更新日: 2026-12-22。第8節の取得のモードは、この更新版で確認。ほかは 2026-10-09 の版で確認）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。第7.2節）・公式 changelog [1.2.37](https://kiro.dev/changelog/ide/1-2/)・[1.2.56](https://kiro.dev/changelog/ide/1-2-56/)・[1.4.5](https://kiro.dev/changelog/ide/1-4/)（第5.6節・第8節）・[1.4.121](https://kiro.dev/changelog/ide/1-4-121/)・[1.4.154](https://kiro.dev/changelog/ide/1-4-154/)（第5.5節・第8.3節）
 
 > **本ページの範囲**: これらの公式ページは **IDE/CLI 共有**ですが、内容は URL ツリーごとに描画が変わります。
 > 本ページの記述は **IDE ツリー（`/docs/privacy-and-security/...`）の表示内容**に基づいています。
@@ -400,7 +400,7 @@ GitHub や Google の認証で Kiro を使う場合、エージェントは利�
 
 Web ツールは組織側で無効化できます（[04_enterprise.md](04_enterprise.md) §4）。
 
-> 出典: [Web tools](https://kiro.dev/docs/tools/web/)（公式ページ更新日: 2026-10-09）・[1.2.56](../02_update/01_changelog.md#v1-2-56)
+> 出典: [Web tools](https://kiro.dev/docs/tools/web/)（公式ページ更新日: 2026-12-22。取得のモードは、この更新版で確認。ほかは 2026-10-09 の版で確認）・[1.2.56](../02_update/01_changelog.md#v1-2-56)
 
 ### 8.1 URL の扱い（IDE）
 
@@ -428,7 +428,7 @@ Web ツールは組織側で無効化できます（[04_enterprise.md](04_enterp
 | 最大リダイレクト数 | 10 |
 | コンテンツタイプ | text/HTML のみ |
 
-取得のモードは `selective`（既定。検索語に一致した箇所の周辺を最大 8,000 文字）・`truncated`（先頭 8,000 文字）・`full`（全体。最大 10 MB）です。特定の内容を求めないときは `truncated` になります。
+取得のモードは `selective`（検索語に一致した箇所の周辺を最大 8,000 文字）・`truncated`（既定。先頭 8,192 文字）・`full`（全体。最大 10 MB）です。特定の内容を求めないときは `truncated` になります（公式 [Web tools](https://kiro.dev/docs/tools/web/)・公式ページ更新日: 2026-12-22）。本サイトの 1.7.2 対応版までの本ページは、`selective` を既定、`truncated` を先頭 8,000 文字と書いていました。1.7.76 の changelog は、`web_fetch` の `truncated` のモードが、長いページの先頭 8,192 文字を返すようになった（以前は 4,096 文字で止まっていた）と説明しています（[1.7.76](../02_update/01_changelog.md#v1-7-76)）。
 
 **1.4.121・1.4.154 での変更**（公式 Web tools ページ（2026-10-09）には記述が見つからず、各版の changelog に基づきます）:
 

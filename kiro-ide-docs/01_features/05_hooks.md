@@ -2,7 +2,7 @@
 
 **ファイル保存やツール呼び出しなどのイベントで、自動的に処理を走らせる仕組みです。**
 
-- **一次情報**: [Hooks](https://kiro.dev/docs/hooks/)（公式ページ更新日: 2026-10-10）・[Hook types](https://kiro.dev/docs/hooks/types/)（公式ページ更新日: 2026-11-30。§2.3 の Permission Request と、§2 の IDE の対応の数は、この更新版で確認。§2 の Pre Compaction・Post Compaction は 2026-11-17 の版で確認。ほかの節は 2026-10-10 の版で確認）・[Hook actions](https://kiro.dev/docs/hooks/actions/)・[Hook management](https://kiro.dev/docs/hooks/management/)（公式ページ更新日: 2026-08-21）・[What's new in IDE 1.0: Hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/)（公式ページ更新日: 2026-08-21）
+- **一次情報**: [Hooks](https://kiro.dev/docs/hooks/)（公式ページ更新日: 2026-10-10）・[Hook types](https://kiro.dev/docs/hooks/types/)（公式ページ更新日: 2026-12-22。§2.4 の Post Tool Use と §2.5 の Session Start は、この更新版で確認。§2 の IDE の対応の数（13種）は、この更新版の表で確認。§2.3 の Permission Request は 2026-11-30 の版で、§2 の Pre Compaction・Post Compaction は 2026-11-17 の版で確認。ほかの節は 2026-10-10 の版で確認）・[Hook actions](https://kiro.dev/docs/hooks/actions/)・[Hook management](https://kiro.dev/docs/hooks/management/)（公式ページ更新日: 2026-08-21）・[What's new in IDE 1.0: Hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/)（公式ページ更新日: 2026-08-21）
 - **ファイル形式**: [04_reference/01_kiro-directory.md](../04_reference/01_kiro-directory.md#5-フック--kirohooksjson)
 - **1.0 で形式が変わりました**（`.hook` → **v1 JSON**）。移行は [02_update/03_migration-to-1.0.md](../02_update/03_migration-to-1.0.md)
 
@@ -67,10 +67,10 @@
 
 | トリガー | 発火するとき | `matcher` の対象 | **ブロックできるか** |
 |---------|------------|---------------|-----------------|
-| `SessionStart` | セッション開始時 | — | ❌ |
+| `SessionStart` | セッション開始時 | — （1.7.76 以降は、`matcher` に `session_type` を書けます。§2.5） | ❌ |
 | `Stop` | **エージェントがターンを完了したとき** | — | ❌ |
 | **`PreToolUse`** | **ツール実行の前** | **ツール名（ツール ID・カテゴリ・セレクタ・正規表現。§2.1）** | **✅ できる** |
-| `PostToolUse` | ツール実行の後 | ツール名（§2.1 と同じ） | ❌ |
+| `PostToolUse` | ツール実行の後 | ツール名（§2.1 と同じ） | ❌（実行の後なので、ツールの呼び出しは取り消せません。1.7.25 以降は、所見を返せます。§2.4） |
 | **`PreTaskExec`** | spec タスクの開始前 | — | **✅ できる** |
 | `PostTaskExec` | spec タスクの終了後 | — | ❌ |
 | **`UserPromptSubmit`** | **ユーザーがプロンプトを送信したとき** | — | **✅ できる** |
@@ -169,6 +169,41 @@
 > ⚠ **v1 JSON の `trigger` の値は未確認です。** 公式 Hook types ページは、IDE については Hook エディタの **Permission Request** の選択と、Hook Event の `hook_event_name` だけを示し、`.kiro/hooks/*.json` に書く `trigger` の値を示していません。IDE ではエディタの一覧から選んでください。
 
 > **SubagentStop について**: 1.5.11（[1.5.11](../02_update/01_changelog.md#v1-5-11)）の changelog は、「SubagentStop hooks now run when a dispatched subagent stops」（SubagentStop のフックが、起動したサブエージェントが止まったときに実行されるようになった）と書いています。一方、公式 Hook types ページ（2026-11-30）の「Availability by surface」の表は、Subagent Stop の IDE を「—」（対応なし）、Kiro CLI を V3 としています。**IDE のトリガーとしては載せません。** 食い違いの存在を、ここに記録します。
+
+### 2.4 Post Tool Use のフックで所見を返す（1.7.25 で追加）
+
+**Post Tool Use のフックは、エージェントがツールを呼び出した後に実行され、ツールの結果を使えます。** 1.7.25 以降の Kiro IDE では、終了コード `0` で終わる **Run Command** のフックが、ツールの実行後に、標準出力へ JSON を1つ出力して所見を報告できます（公式 [Hook types](https://kiro.dev/docs/hooks/types/#post-tool-use)・[1.7.25](../02_update/01_changelog.md#v1-7-25)）。
+
+```json
+{"decision": "block", "reason": "Fix the invalid JSON in config.json.", "systemMessage": "config.json failed validation."}
+```
+
+| フィールド | 内容（公式） |
+|-----------|------------|
+| `reason` | ツールの結果の隣でエージェントに届く。エージェントは所見に対応できる。Kiro が `reason` を読むのは、`decision` が `block` のときだけ |
+| `systemMessage` | あなたに向けて、Hook のカードに表示される。エージェントには届かない |
+
+`block` の判断を使わずに、エージェントに文脈を渡すには、代わりに `{"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "Use npm test to check this file."}}` を出力します。`block` の判断は、ツールの呼び出しを取り消しません。ツールはすでに実行されているためです。
+
+用途（公式）: 監査のためにツールの呼び出しを記録する／「書き込み」のツールの後に、更新されたファイルを整形または確認する／ツールの応答に加えて、追加の指示をエージェントに与える。
+
+### 2.5 Session Start のフックを実行するセッションを選ぶ（1.7.76 で追加）
+
+**`SessionStart` のフックは、`matcher` がないと、メインのセッションだけで実行されます**（Kiro IDE 1.7.76 以降・Kiro CLI 3.12.0 以降。公式 [Hook types](https://kiro.dev/docs/hooks/types/#select-sessions-for-session-start-and-session-end-hooks)・[1.7.76](../02_update/01_changelog.md#v1-7-76)）。以前は、サブエージェントのセッションとワークフローのステップでも実行されていました。既存のフックをそこでも実行し続けるには、そのセッションの種類を指定する `matcher` を足します。選んだ種類のセッションで実行するには、`session_type` の `matcher` を使います。
+
+```json
+{
+  "matcher": {
+    "session_type": ["main", "subagent"]
+  }
+}
+```
+
+- 有効な値は `main`・`subagent`・`workflow_step` です。`SessionStart` または `SessionEnd` のフックの定義に足します（`SessionEnd` は Kiro CLI V3 のトリガーで、IDE が実行するのは Session Start のフックだけです）
+- 1つの種類だけで実行したいときは、値を1つだけ書いてもかまいません
+- 文字列の `matcher` は、これらのフックが実行されるセッションを変えません
+- `session_type` に無効な値があると、そのファイルのフックはすべてスキップされます
+- IDE では、フックの `.kiro/hooks/` のファイルに `matcher` を足します。Hook エディタには、この `matcher` の欄がありませんが、フックを保存しても残ります。エディタでフックのトリガーを変えると、取り除かれます
 
 ---
 
@@ -386,6 +421,9 @@ Kiro パネルの **Agent Hooks** セクションから操作します。
 | 4 | **`timeout` は agent アクションでは無視されます**（command アクションのみ有効） |
 | 5 | **v1 JSON に manual トリガーはありません。** IDE 0.x で作った manual フックは legacy として残り、有効なものは実行できますが、新規には作れません。新しいオンデマンドの作業は manual ステアリングファイルで行います（[06_steering.md](06_steering.md)） |
 | 6 | **`~/.kiro/hooks/` への書き込みも常に確認が求められます**（公式 Permissions ページの 2026-10-20 更新版では、ワークスペースの `.kiro` と `~/.kiro` の両方の `hooks` ディレクトリが対象） |
+| 7 | **1.7.25 の変更**（[1.7.25](../02_update/01_changelog.md#v1-7-25) の changelog の記述。公式 Hook types ページに該当の記述は見つからない）: ① ホームフォルダーがワークスペースで、シンボリックリンクを通して届くとき、`~/.kiro/hooks` のフックが2回実行されなくなった。② **Restricted Mode** ではフックを実行しない。そこでフックを実行しようとすると、ワークスペースを信頼するよう求めるメッセージが出る |
+| 8 | **1.7.76 で、Hook エディタでフックを保存するとき、フォームに表示されない設定（確認のプロンプトやコマンドのタイムアウトなど）が残る**ようになりました（[1.7.76](../02_update/01_changelog.md#v1-7-76) の changelog の記述） |
+| 9 | **1.7.76 で、自分で書いたサブエージェントが、ツールの呼び出しで、そのエージェントのプロファイルのフックを実行する**ようになりました。呼び出したエージェントのフックではありません。上の 1 の「発火しません」は、この場合を除きます（[1.7.76](../02_update/01_changelog.md#v1-7-76) の changelog の記述。公式 Hook types ページに、この点の記述は見つからない） |
 
 ### 8.1 1.1 での信頼性の改善
 
