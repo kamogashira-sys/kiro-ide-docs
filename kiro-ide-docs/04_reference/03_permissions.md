@@ -2,7 +2,7 @@
 
 **エージェントに何を許すかを決める仕組みの辞書です。**
 
-- **一次情報**: [Permissions](https://kiro.dev/docs/permissions/)（公式ページ更新日: 2026-12-09。§6 のシェルコマンドの解析と §8.2 の変数を設定するコマンドの提案は、この更新版で確認。§1.1 の `evaluate` は 2026-11-13 の更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。`sandbox_network` の項目）
+- **一次情報**: [Permissions](https://kiro.dev/docs/permissions/)（公式ページ更新日: 2026-12-25。§7.2 の信頼していないワークスペースの節（Workspace trust）は、この更新版で確認。§6 のシェルコマンドの解析と §8.2 の変数を設定するコマンドの提案は、2026-12-09 の版で確認。§1.1 の `evaluate` は 2026-11-13 の版で確認。ほかの節は 2026-10-20 の版で確認）・[Local command sandbox](https://kiro.dev/docs/sandbox/)（公式ページ更新日: 2026-10-15。`sandbox_network` の項目）
 - **収録件数**: capability **15種**
 - **導入バージョン**: **1.0**（0.x から更新する場合は [02_update/03_migration-to-1.0.md](../02_update/03_migration-to-1.0.md) を参照）
 
@@ -260,7 +260,7 @@ rules:
 
 ### 7.2 信頼していないワークスペース（Workspace trust）
 
-**開いたリポジトリの中には、エージェントの振る舞いを変える入力があります**（`.kiro/agents/` のカスタムエージェント・`.kiro/steering/` の Steering・ワークスペースの MCP サーバ構成・Skills・Workflow のファイル）。クローンしたリポジトリがこれらを使ってエージェントの振る舞いを変えられるため、**Kiro はワークスペースを信頼するまで「信頼していない」ものとして扱います**。信頼の判断はワークスペースの外に保存されるので、**リポジトリが自分の信頼状態を変えることはできません**。
+**開いたリポジトリの中には、エージェントの振る舞いを変える入力があります**（公式 [Permissions](https://kiro.dev/docs/permissions/#workspace-trust)・公式ページ更新日: 2026-12-25）（`.kiro/agents/` のカスタムエージェント・`.kiro/steering/` の Steering・ワークスペースの MCP サーバ構成・Skills・Workflow のファイル）。クローンしたリポジトリがこれらを使ってエージェントの振る舞いを変えられるため、**Kiro はワークスペースを信頼するまで「信頼していない」ものとして扱います**。信頼の判断はワークスペースの外に保存されるので、**リポジトリが自分の信頼状態を変えることはできません**。
 
 **信頼するまでの間、Kiro は次のように動きます**（公式の全項目）:
 
@@ -273,6 +273,8 @@ rules:
 | 5 | ワークスペースと `~/.kiro` の両方で、`.kiro/steering`・`.kiro/skills`・`.kiro/extensions`、および Kiro が宣言していない `.kiro` ディレクトリへの書き込みの前に確認する（`agents`・`hooks`・`workflows`・`powers` への書き込みは、どのワークスペースでも確認する） |
 | 6 | `~/.kiro/memories/` のメモリデータベースと、エージェントのセッションストア（既定は `~/.kiro/sessions/`）への書き込みを、**確認なしで拒否する**（信頼していないセッションが他のセッションの状態を書き換えられないようにする） |
 | 7 | エージェントがメモリ・ナレッジベース・リモートの学習内容を追加・変更・削除できない（読み取りはできる） |
+| 8 | **Kiro IDE 1.7.76 以降**と Kiro CLI の ACP セッションでは、**自分の MCP サーバも開始しない**。自分の `mcp.json`・Power・自分のエージェントのサーバが対象で、それぞれ失敗と表示され、`Kiro starts this MCP server after you trust this workspace.` と案内される。Kiro に同梱された MCP サーバは、これまでどおり開始する（[1.7.76](../02_update/01_changelog.md#v1-7-76)） |
+| 9 | Kiro CLI 3.7.1 以降は、上の 5 の確認が、ワークスペースとホームフォルダーの `.agents/skills` も対象にする（公式の同じ節。CLI の記述で、本サイトは IDE を扱う） |
 
 利用者・管理・エージェント・セッションのルールはこの間も適用されます。`~/.kiro/workspace-roots/` のワークスペースごとのストアもリポジトリの外にあるため、信頼の有無にかかわらず読み込まれます。
 
@@ -282,6 +284,21 @@ rules:
 
 > **ワークスペースを信頼する IDE の操作手順**は、公式 Permissions ページに記載がありません（**未確認**）。
 
+**Kiro CLI でワークスペースを信頼する方法**（参考。公式の同じ節。CLI の操作は本サイトでは扱いません）:
+
+| 項目 | 内容（公式） |
+|------|------------|
+| 確認の画面（CLI 2.33 以降の対話型 V3） | フォルダーで初めて Kiro CLI を起動するとき、フォルダーの hooks・agents・MCP サーバ・steering・workflows・言語サーバの設定を読み込む前に、**Trust this workspace?** の画面が出る。**Trust, continue** で読み込んで開始し、**Don't trust, exit** で終了する。終了すると、フォルダーから何も読み込まず、`Not trusted: <folder>. Kiro exited without loading this folder.` と表示する |
+| 保存 | 信頼した答えは、`~/.kiro/workspace-roots/` の下のワークスペースごとの権限ファイルに `workspaceTrusted` として保存される。ホームフォルダーの答えは、そのセッションだけに効き、保存されず、起動のたびに尋ねる |
+| 1回だけ信頼 | CLI 2.34 以降の `--trust-workspace`。画面を飛ばし、`workspaceTrusted` を保存しない。非対話の実行では `--workspace-trust=trusted` と同じ |
+| 画面がない実行 | `--no-interactive`・`--output-format stream-json`・パイプ入力の実行と、V1・V2 のセッションには、画面がなく、既定でワークスペースの設定を尋ねずに読み込む。非対話の実行を始めると、その実行についてフォルダーを信頼することになる。`--trust-tools` と `--trust-all-tools` は、信頼を変えない |
+| 信頼しない実行 | CLI 3.11.0 以降の `kiro-cli chat --no-interactive --workspace-trust=untrusted`。フォルダーの MCP サーバ・カスタムエージェント・hooks・言語サーバの設定・Workflows・Steering・AGENTS.md・Skills・プロンプトを読み込まず、フォルダーの `.kiro/settings/cli.json` も無視する。ホームの `~/.kiro` にある自分の hooks を含め、フックを一切実行しないので、`PreToolUse` のガードのフックも動かない。自分のユーザーレベルの設定（自分の MCP サーバとエージェント）は読み込み、権限ルールを適用する。サンドボックスではない。V3 のエージェントだけで動き、`--v2`・保存された `chat.agentEngine` の v2・V2 のセッションの `--resume-id` が選ばれると、始まる前にエラーで終了する（`--v3` を渡すなど）。`--agent` でフォルダー自身のエージェントを指すと、終了コード 4 で止まる。信頼はセッションに保存されないので、`--resume` と `--resume-id` のたびに指定する。クラウドセッション（`--cloud`・`--repo`・クラウドセッションの `--resume-id`）はこのフラグを拒否する。`--trust-workspace` との同時指定は、使い方の誤り |
+| `kiro-cli acp` | ACP クライアントが起動する `kiro-cli acp` には、画面がない。Kiro CLI 3.9.0 以降は、クライアントが V3 の起動に `--workspace-trust=trusted` または `--workspace-trust=untrusted` を渡す。フラグがないときは、信頼する |
+| 標準エラー出力 | フォルダーにワークスペースの設定があるとき、信頼しない実行は、スキップしたものを挙げる `workspace-trust:` で始まる行を、標準エラーに1行出す。自分の有効な MCP サーバが、コマンドに `npx`・`uvx`・`bunx`・`pnpm`・`pnpx`・`yarn` を使うときは、ランナーと数を挙げる2行目も出す（サーバの名前は出さない）。`sh -c "npx ..."` のように、別のプログラムを通して起動したランナーは報告されない。スクリプトが標準エラーを標準出力に混ぜる（`2>&1`）か、標準エラーへの出力を失敗とみなすなら、標準エラーを別に読むか、`workspace-trust:` で始まる行を許す |
+| 取り消し | 画面が示したファイルから `workspaceTrusted` の行を消す。次の起動で、また画面が出る |
+
+> **1.7.43 の修正**（changelog の記述）: ワークスペースを信頼すると、そのウィンドウですでに開いているチャットにも、信頼が適用されます（[1.7.43](../02_update/01_changelog.md#v1-7-43)）。公式 Permissions ページの Workspace trust の節には、この点の記述がありません。
+>
 > **1.6.32 の修正**（changelog の記述）: ワークスペースの設定が、信頼の確認に答える前に Workspace Trust の保護をオフにできなくなりました。また、Workspace Trust の設定が不正な値のときも、Workspace Trust はオンのままになります（[1.6.32](../02_update/01_changelog.md#v1-6-32)）。公式 Permissions ページの Workspace trust の節には、この2点の記述がありません。
 >
 > **1.7.2 の修正**（changelog の記述）: ワークスペースを信頼するまで、同梱の JavaScript デバッガーの auto attach は、そのワークスペースのターミナルのオプションを無視します（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。

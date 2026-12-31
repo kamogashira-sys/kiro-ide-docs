@@ -2,9 +2,9 @@
 
 **自然言語で Kiro に指示する、すべての入口になる機能です。**
 
-- **一次情報**: [Chat](https://kiro.dev/docs/ide/chat/)（公式ページ更新日: 2026-12-09。§9 のセッションタブの並べ替えと名前の変更、§9.2 の複数チャットの同時実行は、この更新版で確認。ほかの節は 2026-09-30 の版で確認）・[Setup & First Run（セッションの始め方。旧 Vibe vs Spec sessions ページはここに統合され、二択ピッカー自体も廃止）](https://kiro.dev/docs/ide/setup/)（更新日: 2026-09-30）・[Subagents](https://kiro.dev/docs/custom-agents/subagents/)・[Summarization](https://kiro.dev/docs/compaction/)・[Checkpoints](https://kiro.dev/docs/checkpoints/)（公式ページ更新日: 2026-11-17。§8.3 の Fork conversation は、この更新版で確認）・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-11-18。§11.1・§11.4 のチャットを移す操作は、この更新版で確認。ほかの節は 2026-10-13 の版で確認）・[Slash commands](https://kiro.dev/docs/ide/chat/slash-commands/)（公式ページ更新日: 2026-10-13）
-- **1.1 以降の追加分の一次情報**: [Agent Artifacts](https://kiro.dev/docs/ide/chat/artifacts/)（公式ページ更新日: 2026-09-30）・[Workflows](https://kiro.dev/docs/workflows/)（公式ページ更新日: 2026-10-24）・[Run and manage workflows](https://kiro.dev/docs/workflows/manage/)（公式ページ更新日: 2026-11-17。§13.4 の通知行と §13.9 は、この更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Author workflows](https://kiro.dev/docs/workflows/authoring/)（公式ページ更新日: 2026-10-21）・[Terminal integration](https://kiro.dev/docs/ide/chat/terminal/)（公式ページ更新日: 2026-09-24）
-- **1.4 で追加された Memory の一次情報**: [Memory](https://kiro.dev/docs/memory/)（公式ページ更新日: 2026-12-09。§16 の冒頭の表・§16.1〜§16.4、§16.5 の同期、§16.6 の取り込みと書き出しは、この更新版で確認）。モデルのフォールバック通知は [Models](https://kiro.dev/docs/models/)（公式ページ更新日: 2026-10-24）の該当節
+- **一次情報**: [Chat](https://kiro.dev/docs/ide/chat/)（公式ページ更新日: 2026-12-09。§9 のセッションタブの並べ替えと名前の変更、§9.2 の複数チャットの同時実行は、この更新版で確認。ほかの節は 2026-09-30 の版で確認）・[Setup & First Run（セッションの始め方。旧 Vibe vs Spec sessions ページはここに統合され、二択ピッカー自体も廃止）](https://kiro.dev/docs/ide/setup/)（更新日: 2026-09-30）・[Subagents](https://kiro.dev/docs/custom-agents/subagents/)・[Summarization](https://kiro.dev/docs/compaction/)（公式ページ更新日: 2026-12-22。§6 の自動要約の閾値の設定は、この更新版で確認）・[Checkpoints](https://kiro.dev/docs/checkpoints/)（公式ページ更新日: 2026-11-17。§8.3 の Fork conversation は、この更新版で確認）・[Export sessions](https://kiro.dev/docs/ide/chat/chat-export/)・[Dockable chat](https://kiro.dev/docs/ide/chat/chat-in-editor/)（公式ページ更新日: 2026-11-18。§11.1・§11.4 のチャットを移す操作は、この更新版で確認。ほかの節は 2026-10-13 の版で確認）・[Slash commands](https://kiro.dev/docs/ide/chat/slash-commands/)（公式ページ更新日: 2026-10-13）
+- **1.1 以降の追加分の一次情報**: [Agent Artifacts](https://kiro.dev/docs/ide/chat/artifacts/)（公式ページ更新日: 2026-09-30）・[Workflows](https://kiro.dev/docs/workflows/)（公式ページ更新日: 2026-10-24）・[Run and manage workflows](https://kiro.dev/docs/workflows/manage/)（公式ページ更新日: 2026-11-17。§13.4 の通知行と §13.9 は、この更新版で確認。ほかの節は 2026-10-20 の版で確認）・[Author workflows](https://kiro.dev/docs/workflows/authoring/)（公式ページ更新日: 2026-12-22。§13.5 の `include` ノードは、この更新版で確認。ほかの節は 2026-10-21 の版で確認）・[Terminal integration](https://kiro.dev/docs/ide/chat/terminal/)（公式ページ更新日: 2026-09-24）
+- **1.4 で追加された Memory の一次情報**: [Memory](https://kiro.dev/docs/memory/)（公式ページ更新日: 2026-12-21。§16.2 の Memory ビューの一覧と、§16.6 の取り込みの手順は、この更新版で確認。§16 の冒頭の表・§16.1・§16.3〜§16.5 は、2026-12-09 の版で確認）。モデルのフォールバック通知は [Models](https://kiro.dev/docs/models/)（公式ページ更新日: 2026-10-24）の該当節
 
 > **これは何か**: コードについて質問する・複雑なロジックの説明を求める・新機能を生成する・厄介な問題をデバッグする・
 > 繰り返し作業を自動化する — これらを**プロジェクトの文脈を保ったまま**自然言語で行えます。
@@ -144,6 +144,17 @@ Kiro は会話中の**過去のメッセージすべて**をコンテキスト�
 | 挙動 | **会話中の全メッセージを自動的に要約**して、コンテキスト長を上限より下に戻す |
 | 確認方法 | チャットパネルの**コンテキスト使用量メーター**で、上限の何%を使っているか分かる |
 
+**自動要約の閾値を設定で変える（1.7.76 以降）**: 設定 `kiroAgent.compaction.autoCompactionThreshold` で、自動要約が始まる使用量の割合（0〜80）を決められます。設定を開いて `autoCompactionThreshold` を検索します（公式 [Compaction](https://kiro.dev/docs/compaction/#configuration)・[1.7.76](../02_update/01_changelog.md#v1-7-76)）。
+
+| 値（公式） | 動作 |
+|-----------|------|
+| **Unset (default):** | 設定しない。Kiro はモデルの既定の閾値を使う |
+| **A number from 0 to 80:** | 使用量がその割合に達したとき、Kiro が自動で要約する。長いチャットで早めに要約したいときは、小さい値にする。`0` は要約をオフにする値ではない |
+
+新しい値は、これから始めるチャットと開き直したチャットに適用されます。すでに動いているチャットには適用されません。
+
+> **Kiro CLI の設定は別です**（参考。公式の同じ節。CLI の操作は本サイトでは扱いません）: CLI の `compaction.autoCompactionThreshold` は、V3 セッション（Kiro CLI 3.3.0 以降）で自動要約が始まる使用量の割合で、既定は 80、0〜100 の数（小数点以下は2桁まで）です。ほかに `compaction.excludeMessages`（既定 2。そのまま残す直近のメッセージの組の最小数）と `compaction.excludeContextWindowPercent`（既定 2。直近のメッセージとして残すコンテキストウィンドウの最小の割合）があり、2つの除外の設定は一緒に評価され、大きい方の値が使われます。Kiro CLI 3.3.0 以降の V3 セッションでは `/settings` の Compaction で閾値を確かめ、**Global default** を編集できます。`kiro-cli settings compaction.autoCompactionThreshold <value>` は 0〜100 を受け付け、ワークスペースの `.kiro/settings/cli.json` に書いた値は、そのワークスペースでグローバルの既定より優先されます。
+
 > **1.1 での改善**: 要約した会話は、システム指示と要約から組み立て直されるようになり、その後のターンが適切なコンテキストを保つようになりました（[1.1.14](../02_update/01_changelog.md#v1-1-14)）。
 
 > **1.4.178 での変更（要約のあとのスキルとステアリング）**: 要約のあと、Kiro は、読み込み済みのスキルとステアリングファイルのうち要約が落としたものをエージェントに伝え、エージェントは、あなたが求めたものを読み込み直します。30,000 文字以上のスキルやステアリングファイルは、要約のあとに余裕があれば、短縮したプレビューではなく全文で読み込まれます（公式 [Compaction](https://kiro.dev/docs/compaction/#whats-preserved-vs-summarized)・[1.4.178](../02_update/01_changelog.md#v1-4-178)）。1.4.178 の changelog は、会話にすでにあるスキルは重ねて追加されないとも書いています。公式 Compaction ページには、この点の記述がありません。
@@ -205,7 +216,7 @@ Kiro は会話中の**過去のメッセージすべて**をコンテキスト�
 | **ステアリングファイル** | ✅ メインエージェントと**まったく同じように動く** |
 | **MCP サーバ** | ✅ メインエージェントと**まったく同じように動く** |
 | **Specs** | ❌ **アクセスできない** |
-| **Hooks** | ❌ **発火しない** |
+| **Hooks** | ❌ **発火しない**（1.7.76 以降は、自分で書いたサブエージェントが、ツールの呼び出しで、そのエージェントのプロファイルのフックを実行する。[05_hooks.md の §8](05_hooks.md#8-制約と注意点)・[1.7.76](../02_update/01_changelog.md#v1-7-76) の changelog の記述） |
 | **Memory**（1.4.121 以降） | 🔎 親のセッションで使えるローカルのメモリを**読める**。メモリの追加・変更・削除はできない（公式 [Memory](https://kiro.dev/docs/memory/)・[1.4.121](../02_update/01_changelog.md#v1-4-121)。[§16](#16-memory140-で追加)） |
 
 ### 7.4 カスタムサブエージェント
@@ -320,6 +331,7 @@ Kiro はサブエージェントを起動するとき、**`description` フィ�
 | 1 | チャットで、分岐したいターンを探す。最新のターンでも、前のターンでもよい |
 | 2 | そのターンのフッターで **Fork conversation** を選ぶ |
 
+- 1.7.25 で、分岐した会話は、親のチャットのモデル・effort・thinking の設定で始まるようになりました（[1.7.25](../02_update/01_changelog.md#v1-7-25) の changelog の記述。公式 Checkpoints ページに該当の記述は見つからない）
 - Kiro は、選んだターンまでの会話を引き継ぐ新しいチャットを作る。通常の IDE のウィンドウでは、Kiro がその分岐を開く。Agent Focus では元のチャットが選ばれたままなので、続ける前に新しい分岐を選ぶ
 - 確かめるには、新しいチャットが選んだターンで終わっていることを見てから、別のプロンプトを送る
 - **ローカルのチャットだけ**で使える。分岐は、元のチャットの [Artifacts](#12-agent-artifacts11-で追加) を引き継がない。**Fork conversation** は、Workflow のステップのチャット、Agent Focus の詳細パネル、1つのクラウドセッションにつながったウィンドウでは表示されない
@@ -571,6 +583,20 @@ Workflows は IDE・CLI・Web で共通の機能です（レシピは3つのク�
 
 **制限**（公式の Operational limits）: 入れ子は最大8階層、静的な `step` ノードは最大50個。すべての `repeat` は正の `maxIterations` を持ち、条件は各反復の後に評価されるため最低1回は実行されます。`parallel` は各ブランチに独自のコンテキストと結合方針（`all`・`allSettled`・`any`）を与えますが、公式は「速度ではなく分離と結合のために使う」よう案内しています。
 
+**`include` ノードで別のレシピを再利用する（1.7.76 以降）**: `include` ノードは、別のレシピのファイルを相対パスで指定できます（Kiro IDE 1.7.76 以降・Kiro CLI 3.12.0 以降・Kiro for VS Code。公式 [Author workflows](https://kiro.dev/docs/workflows/authoring/#reuse-a-recipe-with-include)・[1.7.76](../02_update/01_changelog.md#v1-7-76)）。パスは `.workflow.json`・`.workflow.yaml`・`.workflow.yml` のどれかで終わる必要があります。Kiro は、まず include を含むレシピの隣を探し、次に使えるワークスペース・ユーザー・同期されたレシピのディレクトリを探します。
+
+```json
+{
+  "type": "include",
+  "id": "publish",
+  "path": "shared/publish.workflow.yaml"
+}
+```
+
+レシピは、絶対パスのレシピのパスか `bundled://<name>` でも指定できます。レシピ名だけの指定は無効です。ノードの `id` は、静的なレシピ全体で重複できません。1つのレシピに置ける `step` ノードは最大 50 個（公式の原文は `50 step nodes`）、入れ子は最大 8 階層で、`repeat` の反復は、静的な `step` の数を増やしません。`repeat` が各反復の後に評価する確認は、`stopCondition` です。
+
+1.7.54 で、`include` ノードを使うレシピが、そのレシピのタブで「This recipe could not be loaded」と表示されなくなりました（[1.7.54](../02_update/01_changelog.md#v1-7-54) の changelog の記述。公式の機能ページに該当の記述は見つからない）。
+
 > レシピの書き方（ルートのフィールド・ノードの種類・テンプレート変数・停止条件・モデルと effort の指定・起動前の検証）は
 > 公式 [Author workflows](https://kiro.dev/docs/workflows/authoring/) に全量が掲載されています。本サイトでは扱いません。
 
@@ -753,14 +779,14 @@ IDE では **Memory のレベル**（アクセスレベル）で Memory を制�
 
 ### 16.2 Memory ビューで確認・削除する
 
-アクティビティバーの **Memories** アイコンで Memory ビューを開くと、**Global** のメモリと、現在のウィンドウで開いているリポジトリに紐づくメモリが一覧されます。
+アクティビティバーの **Memories** アイコンで Memory ビューを開くと、Kiro が保存しているメモリがすべて一覧されます。**Global** のメモリと、すべてのリポジトリのメモリで、現在のウィンドウで開いていないリポジトリのメモリも含みます（1.7.43 以降。公式 [Memory](https://kiro.dev/docs/memory/#review-what-kiro-remembers)・[1.7.43](../02_update/01_changelog.md#v1-7-43)）。本サイトの 1.7.2 対応版までの本ページは、現在のウィンドウで開いているリポジトリに紐づくメモリが一覧されると書いていました。現在のウィンドウが使うメモリだけを見るには、**Applies to** の絞り込みを **This workspace** にします。
 
 | 項目 | 内容（公式） |
 |------|------------|
 | type | メモリが持つ情報の種類。多くは **Preference** か **Fact**。IDE が名前を付けられない種類は **Other** と表示される |
 | location | メモリが適用される場所。**Global** またはリポジトリ名 |
 | 行の内容 | タイトル・作成からの経過時間・1行の要約・type・location |
-| 検索・並べ替え・絞り込み | **Search memories...** にタイトルまたは要約を入力して絞り込む。**Sort** を選ぶと、作成日の新しい順または古い順に並べ替えられる。**Filter** を選ぶと、**Type** と **Applies to**（**Global** またはリポジトリ）で絞り込める。**Clear filters** を選ぶと、すべてのメモリが再び表示される。フッターに保存されているメモリの件数を表示する（絞り込み中は「3 of 12 memories」のように表示）。本サイトの 1.4.62 対応版までの本ページは、**All memories** から TYPE または LOCATION で絞り込めると書いていた（[1.4.154](../02_update/01_changelog.md#v1-4-154)） |
+| 検索・並べ替え・絞り込み | **Search memories...** にタイトルまたは要約を入力して絞り込む。**Sort** を選ぶと、作成日の新しい順または古い順に並べ替えられる。**Filter** を選ぶと、**Type** と **Applies to** で絞り込める。**Applies to** の選択肢は、現在のウィンドウが使うメモリの **This workspace**・**Global**・リポジトリ。**Clear filters** を選ぶと、すべてのメモリが再び表示される。フッターに、一覧しているメモリの件数と全体の件数を表示する（例: `Showing 20 of 100 memories`）。本サイトの 1.4.62 対応版までの本ページは、**All memories** から TYPE または LOCATION で絞り込めると書いていた（[1.4.154](../02_update/01_changelog.md#v1-4-154)） |
 | 開く | 行を選ぶと、メモリがエディタタブで開く。type・location・作成時刻・**Summary**・**Content** と、**Delete** のボタンが表示される（1.4.215 より前は **Refresh** のボタンも表示された） |
 | バッジの説明 | タブで type または location のバッジにカーソルを合わせる（またはフォーカスする）と、意味が表示される。type は **Preference**＝「How you like Kiro to work.」、**Fact**＝「Something true about this repository.」、**Other**＝「Not a preference or a fact.」。location は **Global**＝「Used in every workspace.」、リポジトリのメモリは「Used only in」に続けてリポジトリ名（1.4.51 以降。[1.4.51](../02_update/01_changelog.md#v1-4-51)） |
 | 削除 | 行を右クリックして **Delete** を選ぶか、タブの **Delete** を選ぶ。削除の前に確認が表示される |
@@ -769,7 +795,7 @@ IDE では **Memory のレベル**（アクセスレベル）で Memory を制�
 
 **Use but don't create** のときでも、Memory ビューからメモリを削除できます。メモリの内容を直したいときはチャットで Kiro に頼みます。Kiro が変更できるのは、**Use and create automatically** または **Use and create when asked** で、信頼したワークスペースの場合だけです。
 
-> ⚠️ **公式の記述に食い違いがあります。** 1.6.2 の changelog は、各メモリに Kiro が使った回数が表示され、Kiro がメモリを使った回数や最近使った順で並べ替えられ、上限に対して何件保存しているかが見えると書いています（[1.6.2](../02_update/01_changelog.md#v1-6-2)）。公式 Memory ページ（2026-12-09 更新。1.6.2 の公開日 2026-11-30 より後）の [Review what Kiro remembers](https://kiro.dev/docs/memory/#review-what-kiro-remembers) は、各行の内容をタイトル・作成からの経過時間・1行の要約・type・location とし（使用回数は無い）、**Sort** の並べ替えを作成日の新しい順・古い順とだけ書き、フッターの例は「3 of 12 memories」です。本サイトは更新日の新しい公式ページに従って上の表を書いています。各メモリの使用回数の表示、使った回数による並べ替え、上限の表示は、公式ページに記述がないため未確認です。
+> ⚠️ **公式の記述に食い違いがあります。** 1.6.2 の changelog は、各メモリに Kiro が使った回数が表示され、Kiro がメモリを使った回数や最近使った順で並べ替えられ、上限に対して何件保存しているかが見えると書いています（[1.6.2](../02_update/01_changelog.md#v1-6-2)）。公式 Memory ページ（2026-12-21 更新。1.6.2 の公開日 2026-11-30 より後）の [Review what Kiro remembers](https://kiro.dev/docs/memory/#review-what-kiro-remembers) は、各行の内容をタイトル・作成からの経過時間・1行の要約・type・location とし（使用回数は無い）、**Sort** の並べ替えを作成日の新しい順・古い順とだけ書き、フッターの例は `Showing 20 of 100 memories` です。本サイトは更新日の新しい公式ページに従って上の表を書いています。各メモリの使用回数の表示、使った回数による並べ替え、上限の表示は、公式ページに記述がないため未確認です。
 >
 > 1.7.2 では、リポジトリとその親のリポジトリの間のフォルダーを読めないときに、そのリポジトリのメモリが親のリポジトリに入ってしまう問題が修正されました（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。
 
@@ -827,9 +853,10 @@ Kiro が起動するサブエージェントは、親のセッションで使え
 |----|------------|
 | 1 | Memories ビューの歯車を選び、**Import memories…** を選ぶ |
 | 2 | **Export** で **Copy prompt** を選び、そのプロンプトをほかのアシスタントで実行する。メモリは Downloads フォルダーの `.jsonl` ファイルに保存されるか、コピーできるように表示される。プロンプトは、機密の内容を除くように編集してよい。**Next: upload** を選ぶ |
-| 3 | **Upload** で **Upload file…** を選んでファイルを選ぶか、ファイルの行を入力欄に貼り付ける。**Add to memory** を選ぶ |
-| 4 | **Review** で、**Added memories** と、加えられなかった行とそれぞれの理由を確かめ、**Done** を選ぶ |
+| 3 | **Upload** で **Upload file…** を選んでファイルを選ぶか、ファイルの行を入力欄に貼り付ける。**Next: review** を選ぶ |
+| 4 | **Review** で、**Memories to add** と、加えられない行とそれぞれの理由を確かめる。ここまでは何も保存されていない。**Save import** を選び、**Done** を選ぶ |
 
+- **1.7.25 以降**は、取り込みに確認の手順があります。ファイルを加えるか行を貼り付けて **Next: review** を選ぶと、**Memories to add** の一覧と、Kiro が加えない行が表示されます。**Save import** を選ぶまで何も保存されないので、取り込む内容を確かめて、メモリになる前にやめられます（公式 [Memory](https://kiro.dev/docs/memory/#import-memories)・[1.7.25](../02_update/01_changelog.md#v1-7-25)）。本サイトの 1.7.2 対応版までの本ページは、**Add to memory** を選び、**Review** で **Added memories** を確かめる手順を書いていました
 - Kiro は、各行の形式・scope・秘密情報・重複を確かめます。メモリが何を書いているかは確かめないので、取り込む前にファイルを読みます。同じファイルを2回取り込んでも、2回目は何も加わりません
 - 取り込みは 1,000 件で止まります。**1.7.2 以降**は、その後も Kiro は自分でメモリを保存し続けます。1,000 件からは、新しいメモリが、Kiro が有用性が低いと判断したメモリと置き換わることがあり、Kiro 自身のメモリで合計が 1,200 件を超えることはありません（[1.7.2](../02_update/01_changelog.md#v1-7-2)）。空きを作るには、要らないメモリを削除します
 - 取り込んだメモリは、同期がオンなら、ほかのメモリと同じように同期されます
